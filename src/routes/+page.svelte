@@ -1,135 +1,103 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { data, fmtDay, ago } from '../lib/data';
+  import { data } from '../lib/data';
   import Shot from '../lib/Shot.svelte';
-  import Gallery from '../lib/Gallery.svelte';
-  import { LANG_LIST, langHome, rememberLang } from '../lib/lang';
 
   let { data: page } = $props();
-  const RELEASE_URL = 'https://github.com/WoggleSL/woggle/releases/latest';
-  const REPO = 'https://github.com/WoggleSL/woggle';
-  const SCRIPTS_URL = 'https://github.com/WoggleSL/woggle-scripts';
 
-  let os = $state<'Linux' | 'Windows' | ''>('');
-  let now = $state(Date.now());
+  let os = $state<'Linux' | 'Windows' | ''>('Linux');
   onMount(() => {
-    now = Date.now();
     const ua = navigator.userAgent;
     if (/Windows/i.test(ua)) os = 'Windows';
-    else if (/Linux|X11/i.test(ua) && !/Android/i.test(ua)) os = 'Linux';
+    else if (!/Linux|X11/i.test(ua) || /Android/i.test(ua)) os = '';
   });
 
   const latest = $derived(data.releases.find((r) => !r.prerelease) ?? data.releases[0]);
+  const target = $derived(os === 'Windows' ? page.windows : os === 'Linux' ? page.linux : null);
+
+  const features = [
+    { t: 'ScoutLink panel', d: 'Right-click a user to warn, kick or ban with a chosen time.' },
+    { t: 'Flagged messages', d: 'Word lists in Norwegian, Danish, Swedish and English mark risky lines.' },
+    { t: 'Quick chat', d: 'Ready-made messages in categories, one click away.' },
+    { t: 'Moderator coordination', d: 'Woggle users in a channel can see what the others are handling.' },
+    { t: 'Notifications', d: 'ntfy alerts when something needs a moderator.' },
+    { t: 'Chat logs', d: 'Size warnings, cleanup and export to text.' }
+  ];
 </script>
 
 <svelte:head>
-  <title>Woggle: an IRC client for ScoutLink chanops</title>
+  <title>Woggle: the IRC client for ScoutLink chanops</title>
   <meta name="description" content="Woggle is an IRC client for ScoutLink chanops, based on Halloy, for Linux and Windows." />
   <meta property="og:title" content="Woggle" />
-  <meta property="og:description" content="An IRC client for ScoutLink chanops, based on Halloy." />
+  <meta property="og:description" content="The IRC client for ScoutLink chanops, based on Halloy." />
   <meta property="og:image" content="https://wogglesl.github.io/shots/panel.webp" />
-  <link rel="preload" as="image" type="image/avif" href="/shots/panel-sm.avif" imagesrcset="/shots/panel-sm.avif 720w, /shots/panel.avif 1280w" imagesizes="(min-width: 860px) 820px, 100vw" />
+  <link rel="preload" as="image" type="image/avif" href="/shots/panel-sm.avif" imagesrcset="/shots/panel-sm.avif 720w, /shots/panel.avif 1280w" imagesizes="(min-width: 1120px) 1080px, 92vw" />
 </svelte:head>
 
-<div class="home">
-  <header class="intro">
-    <h1><img src="/favicon.svg" alt="" width="40" height="40" /> Woggle</h1>
-    <p class="lead">An IRC client for ScoutLink chanops, based on Halloy.</p>
-    <p class="dl">
-      Download {latest?.tag ?? ''}:
-      <a href={page.linux ?? RELEASE_URL} class:me={os === 'Linux'}>Linux (x86_64)</a> ·
-      <a href={page.windows ?? RELEASE_URL} class:me={os === 'Windows'}>Windows (x86_64)</a> ·
-      <a href="/releases/">All releases</a>
-    </p>
-    {#if latest}
-      <p class="small muted">Released {fmtDay(latest.publishedAt)} · GPL-3.0 · <a href={REPO}>Source on GitHub</a></p>
-    {/if}
-  </header>
+<section class="hero">
+  <img class="logo" src="/favicon.svg" alt="" width="72" height="72" />
+  <h1>Woggle</h1>
+  <p class="tag">The IRC client for ScoutLink chanops.</p>
+  <p class="tag two">Warn, kick and ban from a right-click. Flagged messages in four languages. Based on Halloy.</p>
+  <div class="cta">
+    <a class="btn" href={target ?? '/releases/'}>{os ? `Download for ${os}` : 'Download'}</a>
+    <a class="other" href="/releases/">Other downloads →</a>
+  </div>
+  <p class="facts">{latest?.tag ?? ''} · Linux, Windows · GPL-3.0</p>
+</section>
 
-  <Shot name="panel" alt="Woggle showing the ScoutLink right-click panel next to flagged chat messages" width={1280} height={800} sizes="(min-width: 860px) 820px, 100vw" priority />
-
-  <h2>Now</h2>
-  <ul class="now">
-    {#if page.next}
-      <li>
-        Next release: <a href={page.next.href}>{page.next.version}</a>, {page.next.done} of {page.next.total} items done, {page.next.open} open.
-        See the <a href="/projects/woggle-roadmap/">roadmap</a>.
-      </li>
-    {/if}
-    {#if latest}<li>Latest release: <a href="/releases/">{latest.name}</a>, {fmtDay(latest.publishedAt)}.</li>{/if}
-  </ul>
-  <h3>Recently updated issues</h3>
-  <ul class="now">
-    {#each page.recent as i}
-      <li><a href="/issues/{i.repo}/{i.number}/">{i.title}</a> <span class="muted">({i.repoName} #{i.number}, {i.state === 'OPEN' ? 'open' : 'closed'}, {ago(i.updatedAt, now)})</span></li>
-    {/each}
-  </ul>
-  <h3>Open pull requests</h3>
-  {#if page.pulls.length}
-    <ul class="now">
-      {#each page.pulls as p}
-        <li><a href="/pulls/{p.repo}/{p.number}/">{p.title}</a> <span class="muted">(#{p.number}, {ago(p.updatedAt, now)})</span></li>
-      {/each}
-    </ul>
-  {:else}
-    <p class="muted">None right now. <a href="/pulls/">All pull requests</a></p>
-  {/if}
-  <p><a href="/issues/">All issues</a> · <a href="/pulls/">All pull requests</a> · <a href="/projects/">Project boards</a></p>
-
-  <h2>Features</h2>
-  <ul>
-    <li>Right-click panel to warn, kick or ban a user with a chosen time</li>
-    <li>Quick chat: ready-made messages in categories</li>
-    <li>Flagged messages, matched against word lists in Norwegian, Danish, Swedish and English</li>
-    <li>Coordination between moderators who use Woggle</li>
-    <li>Autoreply to private messages</li>
-    <li>Nick list groups: IRCop, Ops, Voice and Users</li>
-    <li>ntfy notifications</li>
-    <li>Chat logs with size warnings, cleanup and export</li>
-    <li>Everything else comes from Halloy: IRCv3, themes, multiple servers, the configuration format</li>
-  </ul>
-  <p>Woggle runs on Linux and Windows. The <a href="/wiki/features/">features page</a> has the full list.</p>
-
-  <h2 id="screenshots">Screenshots</h2>
-  <Gallery />
-
-  <h2>Documentation</h2>
-  <ul>
-    <li><a href="/wiki/installation/">Installation</a></li>
-    <li><a href="/wiki/getting-started/">Getting started</a></li>
-    <li><a href="/wiki/features/">Features</a></li>
-    <li><a href="/wiki/flag-lists/">Flag lists</a></li>
-    <li><a href="/wiki/configuration/">Configuration</a></li>
-    <li><a href="/wiki/">All pages</a></li>
-    <li>
-      {#each LANG_LIST as l, n}{#if n > 0}{' '}·{' '}{/if}<a href={langHome(l.code)} onclick={() => rememberLang(l.code)}>{l.label}</a>{/each}
-    </li>
-  </ul>
-
-  <h2>Help and development</h2>
-  <ul>
-    <li>Found a bug or have an idea? See the <a href="/issues/">issues</a>, or <a href="{REPO}/issues/new">open one on GitHub</a>.</li>
-    <li>To help with the flag lists, start with <a href="/issues/woggle/13/">issue #13</a>.</li>
-    <li>To contribute code or docs, read <a href="{REPO}/blob/main/CONTRIBUTING.md">CONTRIBUTING</a>. Plans and progress are on the <a href="/projects/">project boards</a>.</li>
-    <li>
-      <a href={SCRIPTS_URL}>Woggle Scripts</a>: ScoutLink chanop scripts for mIRC, HexChat, WeeChat, irssi, HexDroid and Halloy,
-      based on Oppdageren's ScoutLink script.
-    </li>
-    <li>Contact: R3d on the ScoutLink IRC network.</li>
-  </ul>
+<div class="shot">
+  <Shot name="panel" alt="Woggle showing the ScoutLink right-click panel next to flagged chat messages" width={1280} height={800} sizes="(min-width: 1120px) 1080px, 92vw" priority />
 </div>
 
+<section class="features" aria-label="Features">
+  {#each features as f}
+    <div>
+      <h2>{f.t}</h2>
+      <p>{f.d}</p>
+    </div>
+  {/each}
+</section>
+
+<p class="status">
+  {#if page.next}Next: {page.next.version} — {page.next.done} of {page.next.total} done · <a href="/projects/woggle-roadmap/">Roadmap →</a> · {/if}
+  {#if latest}Latest release <a href="/releases/">{latest.tag} →</a>{/if}
+</p>
+
 <style>
-  .home { max-width: 820px; margin: 0 auto; padding: 40px 20px 0; }
-  h1 { display: flex; align-items: center; gap: 12px; font-size: 2rem; margin: 0 0 8px; }
-  h1 img { border-radius: 8px; display: block; }
-  .lead { font-size: 1.1rem; margin: 0 0 14px; color: var(--ink); }
-  .dl { margin: 0 0 4px; }
-  .dl a.me { font-weight: 700; }
-  .small { font-size: 0.88rem; margin: 0 0 24px; }
-  ul { padding-left: 1.3rem; }
-  li { margin: 0.25rem 0; }
-  h2 { margin-top: 2.2rem; }
-  .home :global(picture) { display: block; }
-  .home > :global(picture) :global(img) { width: 100%; height: auto; display: block; }
+  .hero { text-align: center; padding: 120px 20px 0; }
+  .logo { display: block; margin: 0 auto 20px; border-radius: 16px; }
+  h1 { font-size: 3.25rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 14px; }
+  .tag { margin: 0; color: var(--muted); font-size: 1.1rem; }
+  .tag.two { margin-top: 4px; font-size: 1rem; }
+  .cta { display: flex; justify-content: center; align-items: center; gap: 24px; margin: 36px 0 14px; }
+  .btn { padding: 13px 26px; font-size: 1rem; }
+  .other { color: var(--ink); text-decoration: none; }
+  .other:hover { color: var(--accent-ink); text-decoration: underline; }
+  .facts { margin: 0; font-size: 0.85rem; color: var(--muted); }
+
+  .shot { max-width: 1080px; margin: 80px auto 0; padding: 0 20px; }
+  .shot :global(img) { border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.08); }
+  :global(:root[data-theme='light']) .shot :global(img) { border-color: rgba(27, 24, 56, 0.12); }
+
+  .features { max-width: 960px; margin: 120px auto 0; padding: 0 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 48px; }
+  .features h2 { font-size: 1.05rem; margin: 0 0 6px; }
+  .features p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+  .status { max-width: 960px; margin: 120px auto 0; padding: 20px 20px 0; border-top: 1px solid var(--border-soft); color: var(--muted); font-size: 0.9rem; }
+  .status a { color: var(--ink); text-decoration: none; }
+  .status a:hover { color: var(--accent-ink); text-decoration: underline; }
+
+  @media (max-width: 800px) {
+    .hero { padding-top: 64px; }
+    h1 { font-size: 2.6rem; }
+    .features { grid-template-columns: 1fr 1fr; gap: 40px 28px; margin-top: 80px; }
+  }
+  @media (max-width: 560px) {
+    .cta { flex-direction: column; gap: 14px; }
+    .btn { width: 100%; text-align: center; }
+    .hero { padding-left: 20px; padding-right: 20px; }
+    .features { grid-template-columns: 1fr; }
+    .status { margin-top: 80px; }
+  }
 </style>
