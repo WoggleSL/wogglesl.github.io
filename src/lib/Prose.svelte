@@ -6,6 +6,8 @@
 
 <style>
   /* prose */
+  .prose :global(a) { text-decoration: underline; text-decoration-color: var(--link-line); }
+  .prose :global(a:hover) { text-decoration-color: currentColor; }
   .prose { font-size: 1rem; line-height: 1.75; }
   .prose :global(h1) { font-size: 2.2rem; margin: 0 0 1rem; }
   .prose :global(h2) { font-size: 1.5rem; margin: 2.6rem 0 0.8rem; padding-top: 0.4rem; border-top: 1px solid var(--border-soft); }

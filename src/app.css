@@ -19,7 +19,7 @@
   --border-soft: #2c257c;
   --ink: #ffffff;
   --head: #ecac00;
-  --text: #ffffff;
+  --text: #e8e6f5;
   --muted: #a9a4d6;
   --link: #ffffff;
   --link-line: rgba(236, 172, 0, 0.4);
@@ -64,8 +64,8 @@ body {
   line-height: 1.65;
 }
 
-a { color: var(--link); text-decoration-line: underline; text-decoration-color: var(--link-line); text-underline-offset: 3px; }
-a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
+a { color: var(--link); text-decoration: none; text-underline-offset: 3px; }
+a:hover { color: var(--accent-ink); text-decoration: underline; }
 
 :focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; border-radius: 2px; }
 
