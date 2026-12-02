@@ -19,7 +19,7 @@
   --border-soft: #2c257c;
   --ink: #ffffff;
   --head: #ecac00;
-  --text: #ffffff;
+  --text: #e8e6f5;
   --muted: #a9a4d6;
   --link: #ffffff;
   --link-line: rgba(236, 172, 0, 0.4);
@@ -64,8 +64,8 @@ body {
   line-height: 1.65;
 }
 
-a { color: var(--link); text-decoration-line: underline; text-decoration-color: var(--link-line); text-underline-offset: 3px; }
-a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
+a { color: var(--link); text-decoration: none; text-underline-offset: 3px; }
+a:hover { color: var(--accent-ink); text-decoration: underline; }
 
 :focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; border-radius: 2px; }
 
@@ -116,12 +116,6 @@ select, input[type='search'] { font-family: inherit; font-size: 0.9rem; padding:
 .tabs button:hover { color: var(--ink); }
 .tabs button[aria-selected='true'] { color: var(--ink); border-bottom-color: var(--yellow); }
 
-.board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 1fr); gap: 12px; overflow-x: auto; padding: 16px 0; }
-.col { background: var(--surface); border: 1px solid var(--border-soft); border-radius: 6px; padding: 10px; min-height: 120px; }
-.col h3 { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-.ticket { background: var(--bg); border: 1px solid var(--border-soft); border-radius: 4px; padding: 8px 10px; margin-bottom: 8px; font-size: 0.88rem; }
-.ticket a { font-weight: 600; }
-.ticket .chips { margin-top: 6px; }
 
 table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.88rem; }
 th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
@@ -148,5 +142,26 @@ th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-
 @media (max-width: 640px) {
   h1 { font-size: 1.7rem; }
   main.page { padding-top: 20px; }
-  .board { grid-auto-columns: 85%; }
+}
+
+/* project status colours */
+:root {
+  --st-none: #6c66b8;
+  --st-todo: #5b54b0;
+  --st-prog: #ecac00;
+  --st-review: #9f97ee;
+  --st-done: #e8e6f5;
+  --p0: #f0529f;
+  --p1: #ecac00;
+  --p2: #a9a4d6;
+}
+:root[data-theme='light'] {
+  --st-none: #8a86b3;
+  --st-todo: #8a86b3;
+  --st-prog: #d99a00;
+  --st-review: #5f55d6;
+  --st-done: #1d1756;
+  --p0: #c0136f;
+  --p1: #946400;
+  --p2: #514e78;
 }

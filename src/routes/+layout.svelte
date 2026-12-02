@@ -33,7 +33,7 @@
     }
   }
 
-  const wide = $derived(page.url.pathname.startsWith('/wiki'));
+  const wide = $derived(page.url.pathname.startsWith('/wiki') || page.url.pathname.startsWith('/projects/'));
   const home = $derived(page.url.pathname === '/');
 </script>
 
@@ -48,6 +48,9 @@
       {/each}
     </nav>
     <div class="tools">
+      <a class="icon" href={REPO_URL} aria-label="Woggle on GitHub">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z" /></svg>
+      </a>
       <button class="icon" onclick={toggleTheme} aria-label="Switch to {theme === 'dark' ? 'light' : 'dark'} theme">
         {#if theme === 'dark'}
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
@@ -55,9 +58,6 @@
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
         {/if}
       </button>
-      <a class="icon" href={REPO_URL} aria-label="Woggle on GitHub">
-        <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z" /></svg>
-      </a>
     </div>
   </div>
 </header>
@@ -76,7 +76,7 @@
       <a href="https://github.com/WoggleSL/woggle-scripts">Woggle Scripts</a> · <a href="/screenshots/">Screenshots</a> · <a href="/logo-usage/">Logo usage</a> ·
       <a href="https://github.com/WoggleSL">GitHub</a>
     </p>
-    <p>Not an official ScoutLink product. Free software under the GPL-3.0, based on <a href="https://github.com/squidowl/halloy">Halloy</a>.</p>
+    <p>Not an official ScoutLink product. GPL-3.0, based on <a href="https://github.com/squidowl/halloy">Halloy</a>.</p>
   </div>
 </footer>
 
@@ -95,7 +95,7 @@
   .icon { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; color: var(--muted); background: none; border: 0; cursor: pointer; text-decoration: none; }
   .icon:hover { color: var(--accent-ink); }
 
-  footer { margin-top: 120px; padding: 0 0 48px; font-size: 0.85rem; color: var(--muted); text-align: center; }
+  footer { margin-top: 112px; padding: 0 0 48px; font-size: 0.85rem; color: var(--muted); text-align: center; }
   footer p { margin: 6px 0; }
   footer a { color: var(--muted); text-decoration: none; }
   footer a:hover { color: var(--accent-ink); text-decoration: underline; }

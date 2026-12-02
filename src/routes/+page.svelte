@@ -65,7 +65,7 @@
 </p>
 
 <style>
-  .hero { text-align: center; padding: 120px 20px 0; }
+  .hero { text-align: center; padding: 96px 20px 0; }
   .logo { display: block; margin: 0 auto 20px; border-radius: 16px; }
   h1 { font-size: 3.25rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 14px; }
   .tag { margin: 0; color: var(--muted); font-size: 1.1rem; }
