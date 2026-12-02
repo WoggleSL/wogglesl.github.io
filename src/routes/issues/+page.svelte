@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { ago, fmtDay, labelStyle } from '../../lib/data';
+  import FileLinks from '../../lib/FileLinks.svelte';
 
   let { data } = $props();
 
@@ -8,6 +9,7 @@
   let st = $state<'OPEN' | 'CLOSED'>('OPEN');
   let q = $state('');
   let label = $state('');
+  let component = $state('');
   let now = $state(Date.now());
   onMount(() => (now = Date.now()));
 
@@ -16,10 +18,12 @@
   const labels = $derived(
     [...new Map(inRepo.flatMap((i) => i.labels).map((l) => [l.name, l])).values()].sort((a, b) => a.name.localeCompare(b.name))
   );
+  const components = $derived([...new Set(inRepo.map((i) => i.component).filter(Boolean))].sort());
   const rows = $derived(
     inRepo.filter((i) => {
       if (i.state !== st) return false;
       if (label && !i.labels.some((l) => l.name === label)) return false;
+      if (component && i.component !== component) return false;
       const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
       return terms.every((t) => i.search.includes(t));
     })
@@ -28,6 +32,7 @@
     // changing repo resets filters that may not exist there
     repo;
     label = '';
+    component = '';
   });
 
   // new issue form
@@ -92,6 +97,14 @@
     <button aria-pressed={st === 'OPEN'} onclick={() => (st = 'OPEN')}>Open <span>{count('OPEN')}</span></button>
     <button aria-pressed={st === 'CLOSED'} onclick={() => (st = 'CLOSED')}>Closed <span>{count('CLOSED')}</span></button>
   </div>
+  {#if components.length}
+    <label>Component
+      <select bind:value={component}>
+        <option value="">All</option>
+        {#each components as c}<option>{c}</option>{/each}
+      </select>
+    </label>
+  {/if}
   <label class="grow">Search
     <input type="search" placeholder="Title or text" bind:value={q} />
   </label>
@@ -113,7 +126,8 @@
       <div class="main">
         <a class="title" href="/issues/{i.repo}/{i.number}/">{i.title}</a>
         {#each i.labels as l}<span class="lbl" style={labelStyle(l.color)}>{l.name}</span>{/each}
-        <div class="meta">#{i.number} · updated <time datetime={i.updatedAt} title={fmtDay(i.updatedAt)}>{ago(i.updatedAt, now)}</time></div>
+        <div class="meta">#{i.number} · updated <time datetime={i.updatedAt} title={fmtDay(i.updatedAt)}>{ago(i.updatedAt, now)}</time>{#if i.component}{' '}· {i.component}{/if}</div>
+        {#if i.files}<div class="meta files"><FileLinks files={i.files} repo={i.repo} limit={3} /></div>{/if}
       </div>
       <div class="side">
         {#if i.assignees.length}
@@ -158,6 +172,8 @@
   .title { color: var(--ink); font-weight: 600; text-decoration: none; margin-right: 4px; }
   .title:hover { color: var(--lime); }
   .meta { flex-basis: 100%; font-size: 0.8rem; color: var(--muted); }
+  .meta.files { margin-top: -2px; }
+  .meta :global(a) { color: var(--muted); }
   .side { display: flex; gap: 12px; align-items: center; color: var(--muted); font-size: 0.82rem; flex: none; }
   .avs { display: inline-flex; }
   .avs img { border-radius: 50%; border: 2px solid var(--bg); margin-left: -6px; }

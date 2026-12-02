@@ -1,0 +1,3287 @@
+{
+  "generatedAt": "2026-12-02T15:45:59.727Z",
+  "repos": [
+    {
+      "slug": "woggle",
+      "name": "Woggle"
+    },
+    {
+      "slug": "woggle-scripts",
+      "name": "Woggle Scripts"
+    },
+    {
+      "slug": "wogglesl.github.io",
+      "name": "Website"
+    }
+  ],
+  "pulls": [
+    {
+      "repo": "woggle",
+      "number": 22,
+      "title": "Own folders for Woggle, copied once from the old halloy folders",
+      "state": "MERGED",
+      "draft": false,
+      "body": "## What and why\n\nWoggle kept its settings, bans, history and logs in Halloy's folders (`~/.config/halloy`, `~/.local/share/halloy`, `~/.cache/halloy`, `%APPDATA%\\halloy`). With a real Halloy installed next to it, the two shared and overwrote each other's config.\n\n- Woggle now uses its own folders, named `woggle` in the same places (and under the new app id for Flatpak).\n- **Migration:** on the first start, Woggle copies what's in the old `halloy` folders into the new ones.\n  - Files that already exist in the new folder are kept, so a config the Woggle Scripts installer wrote first isn't replaced.\n  - Lock files and the old IPC address are skipped.\n  - The old folders aren't changed or deleted.\n  - A `.migrated-from-halloy` marker makes sure it only happens once, so a Halloy installed later is never pulled in.\n  - What was copied is written to the log.\n- `WOGGLE_PORTABLE_DIR` works next to `HALLOY_PORTABLE_DIR`. Portable installs are not migrated.\n- Log files are named `woggle.*.log`. Old `halloy.*.log` files still count for the \"logs to keep\" cleanup.\n- Smaller renames: the startup log line, the \"another instance\" error, the default random nick (`woggle1234`) and the names of pasted temp files.\n- **About window:** \"Contact\" pointed at Halloy's email address. It now shows Woggle's issues page.\n- `PRIVACY.md` lists the new folders.\n\n## How it was tested\n\n- New unit tests in `environment.rs`:\n  - only missing files are copied, and only once, and an installer-written config is kept;\n  - a fresh install is marked, so a later Halloy isn't copied.\n- The release binary was run against a fake home folder with an old `halloy` setup and an installer-written `woggle/config.toml`:\n  - bans, history and the preview cache were copied, and the installer's config was kept;\n  - the old folders were untouched, and a second start copied nothing.\n\n## Follow-up\n\nThe Woggle Scripts installer writes Woggle's config to the new folder (separate PR there). The wiki's folder paths get updated when this is released.\n\n## Checklist\n\n- [x] One change only, branched from the latest `main`\n- [x] CI builds pass\n- [x] Unit tests, no real ScoutLink data\n- [x] `PRIVACY.md` matches the code\n\nCloses #23\n",
+      "url": "https://github.com/WoggleSL/woggle/pull/22",
+      "createdAt": "2026-12-02T13:19:55Z",
+      "updatedAt": "2026-12-02T15:43:01Z",
+      "mergedAt": "2026-12-02T13:34:09Z",
+      "closedAt": "2026-12-02T13:34:09Z",
+      "base": "main",
+      "head": "woggle-dirs",
+      "additions": 197,
+      "deletions": 41,
+      "changedFiles": 7,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [],
+      "closes": [
+        {
+          "repo": "woggle",
+          "number": 23,
+          "title": "Rename the config, data and cache folders from halloy to woggle",
+          "state": "OPEN"
+        }
+      ],
+      "files": [
+        {
+          "path": "PRIVACY.md",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "data/src/config.rs",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "data/src/environment.rs",
+          "additions": 179,
+          "deletions": 31,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "data/src/log.rs",
+          "additions": 4,
+          "deletions": 2,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "src/buffer/input_view.rs",
+          "additions": 2,
+          "deletions": 2,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "src/main.rs",
+          "additions": 8,
+          "deletions": 2,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "src/modal/about.rs",
+          "additions": 2,
+          "deletions": 2,
+          "change": "MODIFIED"
+        }
+      ],
+      "checks": {
+        "state": "SUCCESS",
+        "items": [
+          {
+            "name": "Build linux-x86_64",
+            "result": "SUCCESS",
+            "url": "https://github.com/WoggleSL/woggle/actions/runs/46890335922/job/143492402006"
+          },
+          {
+            "name": "Build windows-x86_64",
+            "result": "SUCCESS",
+            "url": "https://github.com/WoggleSL/woggle/actions/runs/46890335922/job/143492402586"
+          },
+          {
+            "name": "Release",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle/actions/runs/46890335922/job/143500500060"
+          }
+        ]
+      }
+    },
+    {
+      "repo": "woggle",
+      "number": 21,
+      "title": "Docs to the wiki, WoggleSL links, teams and CODEOWNERS",
+      "state": "MERGED",
+      "draft": false,
+      "body": "## What and why\n\nHousekeeping for the move to the WoggleSL organisation and going public.\n\n- **Docs move to the wiki.** `docs/`, `functionalities.md`, `guis.md`, `keybinds.md`, `Halloyinspired.md` and `stats.md` are removed, and their content becomes wiki pages (also shown on wogglesl.github.io). `flags/README.md` now points to the wiki's Flag Lists page. The in-app Wiki link opens the GitHub wiki, and the docs button opens the website's wiki.\n- **Contributing rules** move to a root `CONTRIBUTING.md`, which GitHub links automatically. It gains a \"Teams and permissions\" section.\n- **`.github/CODEOWNERS`**:\n  - language teams are asked to review their own flag lists and panel texts;\n  - maintainers review moderator coordination, workflows and the policy files.\n- **Stats** are written to the wiki's Stats page by the workflow, instead of being committed to `main`.\n- **Issue triage workflow**: new issues get the `triage` label and are assigned to the maintainer.\n- **Links** point to `WoggleSL/woggle`: update check, release links, security advisories, metainfo, logo usage.\n- **README** no longer says the project is private. It says where to download and where to report bugs, and links the website.\n\n## How it was tested\n\n- `cargo check -p data`.\n- Every link in the converted wiki was resolved by the conversion script; none are left pointing at removed files.\n- No references to `R3disme/woggle` or the removed docs are left outside the changelog.\n\n## Checklist\n\n- [x] One change only, branched from the latest `main`\n- [ ] CI builds pass\n- [x] `PRIVACY.md` matches the code\n- [x] No new interface text\n",
+      "url": "https://github.com/WoggleSL/woggle/pull/21",
+      "createdAt": "2026-12-02T13:04:50Z",
+      "updatedAt": "2026-12-02T13:16:19Z",
+      "mergedAt": "2026-12-02T13:16:18Z",
+      "closedAt": "2026-12-02T13:16:19Z",
+      "base": "main",
+      "head": "docs-wiki",
+      "additions": 82,
+      "deletions": 9411,
+      "changedFiles": 132,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [],
+      "closes": [],
+      "files": [
+        {
+          "path": ".github/CODEOWNERS",
+          "additions": 19,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": ".github/pull_request_template.md",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": ".github/workflows/issue-triage.yml",
+          "additions": 18,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": ".github/workflows/stats.yml",
+          "additions": 10,
+          "deletions": 11,
+          "change": "MODIFIED"
+        },
+        {
+          "path": ".gitignore",
+          "additions": 3,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "CODE_SIGNING_POLICY.md",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "additions": 18,
+          "deletions": 5,
+          "change": "RENAMED"
+        },
+        {
+          "path": "Halloyinspired.md",
+          "additions": 0,
+          "deletions": 27,
+          "change": "DELETED"
+        },
+        {
+          "path": "LOGO-USAGE.md",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "PRIVACY.md",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "README.md",
+          "additions": 2,
+          "deletions": 2,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "SECURITY.md",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "assets/linux/io.github.WoggleSL.Woggle.metainfo.xml",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "data/src/environment.rs",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "data/src/woggle_update.rs",
+          "additions": 3,
+          "deletions": 3,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/.gitignore",
+          "additions": 0,
+          "deletions": 2,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/.vitepress/config.mts",
+          "additions": 0,
+          "deletions": 247,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/.vitepress/theme/index.ts",
+          "additions": 0,
+          "deletions": 4,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/.vitepress/theme/style.css",
+          "additions": 0,
+          "deletions": 195,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/bun.lock",
+          "additions": 0,
+          "deletions": 328,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/commands.md",
+          "additions": 0,
+          "deletions": 77,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration.md",
+          "additions": 0,
+          "deletions": 32,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/actions.md",
+          "additions": 0,
+          "deletions": 339,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/buffer.md",
+          "additions": 0,
+          "deletions": 1919,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/cctp.md",
+          "additions": 0,
+          "deletions": 79,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/channel-monitor.md",
+          "additions": 0,
+          "deletions": 32,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/check-for-update-on-launch.md",
+          "additions": 0,
+          "deletions": 23,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/conditions.md",
+          "additions": 0,
+          "deletions": 78,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/config-editor.md",
+          "additions": 0,
+          "deletions": 23,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/context-menu.md",
+          "additions": 0,
+          "deletions": 34,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/display.md",
+          "additions": 0,
+          "deletions": 132,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/file-transfer.md",
+          "additions": 0,
+          "deletions": 195,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/file-upload.md",
+          "additions": 0,
+          "deletions": 55,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/font.md",
+          "additions": 0,
+          "deletions": 119,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/highlights.md",
+          "additions": 0,
+          "deletions": 203,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/keyboard.md",
+          "additions": 0,
+          "deletions": 86,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/logs.md",
+          "additions": 0,
+          "deletions": 70,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/metadata.md",
+          "additions": 0,
+          "deletions": 83,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/notifications.md",
+          "additions": 0,
+          "deletions": 182,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/pane.md",
+          "additions": 0,
+          "deletions": 121,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/platform-specific.md",
+          "additions": 0,
+          "deletions": 96,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/preview.md",
+          "additions": 0,
+          "deletions": 506,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/proxy.md",
+          "additions": 0,
+          "deletions": 185,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/runtime.md",
+          "additions": 0,
+          "deletions": 81,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/scale-factor.md",
+          "additions": 0,
+          "deletions": 17,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/servers.md",
+          "additions": 0,
+          "deletions": 1378,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/sidebar.md",
+          "additions": 0,
+          "deletions": 560,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/themes.md",
+          "additions": 0,
+          "deletions": 32,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/tooltips.md",
+          "additions": 0,
+          "deletions": 18,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/configuration/window.md",
+          "additions": 0,
+          "deletions": 29,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/get-in-touch.md",
+          "additions": 0,
+          "deletions": 13,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/getting-started.md",
+          "additions": 0,
+          "deletions": 17,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guides/command-line.md",
+          "additions": 0,
+          "deletions": 36,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guides/connect-with-soju.md",
+          "additions": 0,
+          "deletions": 115,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guides/connect-with-znc.md",
+          "additions": 0,
+          "deletions": 53,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guides/custom-themes.md",
+          "additions": 0,
+          "deletions": 155,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guides/example-server-configurations.md",
+          "additions": 0,
+          "deletions": 107,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guides/exec-command.md",
+          "additions": 0,
+          "deletions": 23,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guides/filehost.md",
+          "additions": 0,
+          "deletions": 79,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guides/flatpak-tips.md",
+          "additions": 0,
+          "deletions": 96,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guides/flatpaks.md",
+          "additions": 0,
+          "deletions": 91,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guides/internal-buffers.md",
+          "additions": 0,
+          "deletions": 41,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guides/keyring.md",
+          "additions": 0,
+          "deletions": 53,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guides/macos-application.md",
+          "additions": 0,
+          "deletions": 42,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guides/monitor-users.md",
+          "additions": 0,
+          "deletions": 30,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guides/multiple-servers.md",
+          "additions": 0,
+          "deletions": 31,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guides/optional-features.md",
+          "additions": 0,
+          "deletions": 29,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guides/password-file.md",
+          "additions": 0,
+          "deletions": 38,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guides/portable-mode.md",
+          "additions": 0,
+          "deletions": 11,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guides/pronunciation.md",
+          "additions": 0,
+          "deletions": 3,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guides/reduce-noise.md",
+          "additions": 0,
+          "deletions": 64,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guides/single-pane.md",
+          "additions": 0,
+          "deletions": 17,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guides/text-formatting.md",
+          "additions": 0,
+          "deletions": 101,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guides/tls.md",
+          "additions": 0,
+          "deletions": 66,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guides/unix-signals.md",
+          "additions": 0,
+          "deletions": 13,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guides/url-schemes.md",
+          "additions": 0,
+          "deletions": 44,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/images/animation.gif",
+          "additions": 0,
+          "deletions": 0,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/images/banner.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/images/channel-modes.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/images/chat-logs.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/images/flags.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/images/highlight-indicators/entypo-sound.svg",
+          "additions": 0,
+          "deletions": 3,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/images/highlight-indicators/fontawesome-asterisk.svg",
+          "additions": 0,
+          "deletions": 3,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/images/highlight-indicators/fontawesome-certificate.svg",
+          "additions": 0,
+          "deletions": 3,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/images/highlight-indicators/fontawesome-circle-empty.svg",
+          "additions": 0,
+          "deletions": 3,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/images/highlight-indicators/fontawesome-circle.svg",
+          "additions": 0,
+          "deletions": 3,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/images/highlight-indicators/fontawesome-dot-circled.svg",
+          "additions": 0,
+          "deletions": 3,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/images/highlight-indicators/fontawesome-lightbulb.svg",
+          "additions": 0,
+          "deletions": 3,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/images/highlight-indicators/fontawesome-star.svg",
+          "additions": 0,
+          "deletions": 3,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/images/menu.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/images/nicklist.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/images/panel.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/images/quick-chat.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/images/settings-connection.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/images/settings-flags.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/images/settings-keyboard.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/images/settings-ntfy.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/images/settings.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/images/unread-indicators/entypo-sound.svg",
+          "additions": 0,
+          "deletions": 3,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/images/unread-indicators/fontawesome-asterisk.svg",
+          "additions": 0,
+          "deletions": 3,
+          "change": "DELETED"
+        }
+      ],
+      "checks": {
+        "state": "SUCCESS",
+        "items": [
+          {
+            "name": "Build linux-x86_64",
+            "result": "SUCCESS",
+            "url": "https://github.com/WoggleSL/woggle/actions/runs/46887688286/job/143483074388"
+          },
+          {
+            "name": "Build windows-x86_64",
+            "result": "SUCCESS",
+            "url": "https://github.com/WoggleSL/woggle/actions/runs/46887688286/job/143483074775"
+          },
+          {
+            "name": "Release",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle/actions/runs/46887688286/job/143489935625"
+          }
+        ]
+      }
+    },
+    {
+      "repo": "woggle",
+      "number": 8,
+      "title": "Own app id io.github.WoggleSL.Woggle and LOGO-USAGE.md",
+      "state": "MERGED",
+      "draft": false,
+      "body": "## What and why\n\nWoggle used Halloy's app id `org.squidowl.halloy`, so it could be mixed up with a real Halloy install by desktops, notifications and package stores.\n\n- The app id is now `io.github.WoggleSL.Woggle`: window class, notifications, desktop entry, AppStream metadata (now describing Woggle), Flatpak manifest, icons, macOS bundle id and the Linux scripts. `io.github.<owner>` is the form Flathub accepts for projects hosted on GitHub, and WoggleSL owns the repository.\n- Config and data folders are not touched (they are still `halloy`), so nobody loses settings, history or bans.\n- The Inno installer script gets its own GUID, name and publisher, so a Woggle installer can never replace or uninstall Halloy.\n- `LOGO-USAGE.md` explains how the ScoutLink name and logo are used, that Woggle is not an official ScoutLink product, and what ScoutLink staff should put in an issue to have them changed or removed. Linked from the README.\n\nAfter updating, existing Linux launchers need `StartupWMClass=io.github.WoggleSL.Woggle` so the taskbar matches the window.\n\n## How it was tested\n\nMetainfo XML and Flatpak JSON validated. No references to the old id remain outside upstream's test data and links to Halloy's Flathub repository.\n\n## Checklist\n\n- [x] One change only, branched from the latest `main`\n- [ ] CI builds pass\n- [x] No new interface text\n",
+      "url": "https://github.com/WoggleSL/woggle/pull/8",
+      "createdAt": "2026-12-02T12:11:38Z",
+      "updatedAt": "2026-12-02T13:03:41Z",
+      "mergedAt": "2026-12-02T13:03:41Z",
+      "closedAt": "2026-12-02T13:03:41Z",
+      "base": "main",
+      "head": "app-id",
+      "additions": 119,
+      "deletions": 96,
+      "changedFiles": 33,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [],
+      "closes": [],
+      "files": [
+        {
+          "path": ".github/workflows/scoutlink-build.yml",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "LOGO-USAGE.md",
+          "additions": 25,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "README.md",
+          "additions": 2,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "assets/flatpak/io.github.WoggleSL.Woggle.json",
+          "additions": 3,
+          "deletions": 3,
+          "change": "RENAMED"
+        },
+        {
+          "path": "assets/linux/icons/hicolor/128x128/apps/io.github.WoggleSL.Woggle.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "RENAMED"
+        },
+        {
+          "path": "assets/linux/icons/hicolor/16x16/apps/io.github.WoggleSL.Woggle.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "RENAMED"
+        },
+        {
+          "path": "assets/linux/icons/hicolor/24x24/apps/io.github.WoggleSL.Woggle.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "RENAMED"
+        },
+        {
+          "path": "assets/linux/icons/hicolor/256x256/apps/io.github.WoggleSL.Woggle.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "RENAMED"
+        },
+        {
+          "path": "assets/linux/icons/hicolor/32x32/apps/io.github.WoggleSL.Woggle.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "RENAMED"
+        },
+        {
+          "path": "assets/linux/icons/hicolor/48x48/apps/io.github.WoggleSL.Woggle.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "RENAMED"
+        },
+        {
+          "path": "assets/linux/icons/hicolor/512x512/apps/io.github.WoggleSL.Woggle.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "RENAMED"
+        },
+        {
+          "path": "assets/linux/icons/hicolor/64x64/apps/io.github.WoggleSL.Woggle.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "RENAMED"
+        },
+        {
+          "path": "assets/linux/icons/hicolor/96x96/apps/io.github.WoggleSL.Woggle.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "RENAMED"
+        },
+        {
+          "path": "assets/linux/io.github.WoggleSL.Woggle.desktop",
+          "additions": 12,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "assets/linux/io.github.WoggleSL.Woggle.metainfo.xml",
+          "additions": 30,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "assets/linux/org.squidowl.halloy.appdata.xml",
+          "additions": 0,
+          "deletions": 35,
+          "change": "DELETED"
+        },
+        {
+          "path": "assets/linux/org.squidowl.halloy.desktop",
+          "additions": 0,
+          "deletions": 11,
+          "change": "DELETED"
+        },
+        {
+          "path": "assets/macos/Info.plist.in",
+          "additions": 4,
+          "deletions": 4,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "data/src/environment.rs",
+          "additions": 4,
+          "deletions": 4,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/configuration.md",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/configuration/file-transfer.md",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/configuration/logs.md",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/configuration/preview.md",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/configuration/servers.md",
+          "additions": 2,
+          "deletions": 2,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guides/flatpak-tips.md",
+          "additions": 16,
+          "deletions": 16,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guides/flatpaks.md",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guides/keyring.md",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "inno/halloy.iss",
+          "additions": 7,
+          "deletions": 7,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "scripts/flatpak.sh",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "scripts/generate-linux-icons.sh",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "scripts/install-linux.sh",
+          "additions": 2,
+          "deletions": 2,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "scripts/package-linux.sh",
+          "additions": 2,
+          "deletions": 2,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "scripts/release.sh",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        }
+      ],
+      "checks": {
+        "state": "SUCCESS",
+        "items": [
+          {
+            "name": "Build linux-x86_64",
+            "result": "SUCCESS",
+            "url": "https://github.com/WoggleSL/woggle/actions/runs/46886139000/job/143477774109"
+          },
+          {
+            "name": "Build windows-x86_64",
+            "result": "SUCCESS",
+            "url": "https://github.com/WoggleSL/woggle/actions/runs/46886139000/job/143477773593"
+          },
+          {
+            "name": "Release",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle/actions/runs/46886139000/job/143482283926"
+          }
+        ]
+      }
+    },
+    {
+      "repo": "woggle",
+      "number": 7,
+      "title": "Flags: allowed phrases and fewer cross-language false positives",
+      "state": "MERGED",
+      "draft": false,
+      "body": "## What and why\n\nEvery flag list applies to every message, so words that are innocent in another language were flagged everywhere.\n\n- **Allowed phrases:** a line with several words in `allow.txt` now clears flags that fall entirely inside it, while the word elsewhere is still flagged. Added: English `fan of`, `big fan`, `the date`, `up to date` and similar, and Swedish `sex` meaning six (`klockan sex`, `sex år`, …).\n- **Removed** ordinary words: `pung` (wallet in no/da), `kiks` (biscuit in da), `het` (no), `gni`, `suge`/`suga` (ordinary verbs, were severity 3), and single-word `kose` (everyday Norwegian, replaced by `kose med deg`/`meg`).\n- `pult` is now a yellow hint with the right meaning.\n- **Added** Danish and Swedish safety phrases the Norwegian list already had: real name, where do you really live, how old are you really, what do you look like, take a photo of you, account number, and a few dating phrases.\n\nLists are sorted the same way the sort workflow does.\n\n## How it was tested\n\n`cargo test -p data flags behaviour`, including a new test for allowed phrases.\n\n## Checklist\n\n- [x] One change only, branched from the latest `main`\n- [ ] CI builds pass\n- [x] New entries have a meaning and severity, checked against ordinary words\n- [x] No real ScoutLink data",
+      "url": "https://github.com/WoggleSL/woggle/pull/7",
+      "createdAt": "2026-12-02T12:11:35Z",
+      "updatedAt": "2026-12-02T12:58:27Z",
+      "mergedAt": "2026-12-02T12:58:26Z",
+      "closedAt": "2026-12-02T12:58:27Z",
+      "base": "main",
+      "head": "flag-polish",
+      "additions": 105,
+      "deletions": 13,
+      "changedFiles": 13,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [],
+      "closes": [],
+      "files": [
+        {
+          "path": "data/src/flags.rs",
+          "additions": 50,
+          "deletions": 2,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "flags/README.md",
+          "additions": 1,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "flags/allow.txt",
+          "additions": 26,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "flags/dating-da.txt",
+          "additions": 2,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "flags/dating-no.txt",
+          "additions": 3,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "flags/dating-sv.txt",
+          "additions": 3,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "flags/personal-da.txt",
+          "additions": 9,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "flags/personal-sv.txt",
+          "additions": 10,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "flags/sexual-da.txt",
+          "additions": 0,
+          "deletions": 2,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "flags/sexual-no.txt",
+          "additions": 0,
+          "deletions": 2,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "flags/sexual-sv.txt",
+          "additions": 0,
+          "deletions": 2,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "flags/swear-da.txt",
+          "additions": 0,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "flags/swear-no.txt",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        }
+      ],
+      "checks": {
+        "state": "SUCCESS",
+        "items": [
+          {
+            "name": "Build linux-x86_64",
+            "result": "SUCCESS",
+            "url": "https://github.com/WoggleSL/woggle/actions/runs/46884113969/job/143472423932"
+          },
+          {
+            "name": "Build windows-x86_64",
+            "result": "SUCCESS",
+            "url": "https://github.com/WoggleSL/woggle/actions/runs/46884113969/job/143472423408"
+          },
+          {
+            "name": "Release",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle/actions/runs/46884113969/job/143479061442"
+          }
+        ]
+      }
+    },
+    {
+      "repo": "woggle",
+      "number": 6,
+      "title": "WOGGLE coordination: trust only what the channel shows",
+      "state": "MERGED",
+      "draft": false,
+      "body": "## What and why\n\nA security review of `CTCP WOGGLE` found three ways to misuse it:\n\n- **Stats leaked to anyone.** `STATS?` was answered for any user sharing a channel, and through a CTCP reply (NOTICE) for anyone at all. Fake `STATS` replies could also add made-up moderators to the Moderation window.\n- **\"This ban is overdue\".** A `BAN` broadcast was trusted as is. An op could announce any mask, including another op's or staff's ban, with an expiry in the past, and every other Woggle op would lift it a minute later under their own name.\n- **Cancelled unbans.** `UNBAN`/`TAKEOVER` marked a ban as done without the unban happening, so an op could turn someone else's timed ban permanent.\n\nNow:\n\n- A shared ban is only taken over when this client saw the matching `MODE +b` set in the channel by the op named in it, or by ChanServ, within 10 minutes. Expiries must be at least 30 s ahead.\n- A ban only counts as lifted when the `MODE -b` is seen. `UNBAN`/`TAKEOVER` messages are only logged.\n- `STATS?` is only answered for ops/half-ops in a shared channel, and only as a CTCP request. `STATS` is only accepted as a reply from an op, within 2 minutes after we asked.\n- Claims and bans are never accepted from CTCP replies.\n\n`PRIVACY.md` now states these rules.\n\n## How it was tested\n\n`cargo test -p data woggle_mod`: 11 tests, five of them new, one per attack above plus ChanServ-set bans.\n\n## Checklist\n\n- [x] One change only, branched from the latest `main`\n- [ ] CI builds pass\n- [x] Unit tests, no real ScoutLink data\n- [x] `PRIVACY.md` matches the code\n- [x] No new interface text",
+      "url": "https://github.com/WoggleSL/woggle/pull/6",
+      "createdAt": "2026-12-02T12:11:32Z",
+      "updatedAt": "2026-12-02T12:56:17Z",
+      "mergedAt": "2026-12-02T12:56:17Z",
+      "closedAt": "2026-12-02T12:56:17Z",
+      "base": "main",
+      "head": "ctcp-hardening",
+      "additions": 267,
+      "deletions": 51,
+      "changedFiles": 3,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [],
+      "closes": [],
+      "files": [
+        {
+          "path": "PRIVACY.md",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "data/src/client.rs",
+          "additions": 35,
+          "deletions": 6,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "data/src/woggle_mod.rs",
+          "additions": 231,
+          "deletions": 44,
+          "change": "MODIFIED"
+        }
+      ],
+      "checks": {
+        "state": "SUCCESS",
+        "items": [
+          {
+            "name": "Build linux-x86_64",
+            "result": "SUCCESS",
+            "url": "https://github.com/WoggleSL/woggle/actions/runs/46884466667/job/143471821775"
+          },
+          {
+            "name": "Build windows-x86_64",
+            "result": "SUCCESS",
+            "url": "https://github.com/WoggleSL/woggle/actions/runs/46884466667/job/143471821567"
+          },
+          {
+            "name": "Release",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle/actions/runs/46884466667/job/143477373270"
+          }
+        ]
+      }
+    },
+    {
+      "repo": "woggle",
+      "number": 5,
+      "title": "Require pull requests for main and add code review rules",
+      "state": "MERGED",
+      "draft": false,
+      "body": "Expands docs/contributing.md with the branch rules GitHub now enforces on main (pull requests only, no bypass, builds must pass, threads resolved, squash merge) and a Woggle-specific code review checklist. Adds a pull request template with the same checklist, and runs the Linux and Windows builds on pull requests so they can be required checks. The release job still only runs on v* tags.",
+      "url": "https://github.com/WoggleSL/woggle/pull/5",
+      "createdAt": "2026-12-02T11:43:40Z",
+      "updatedAt": "2026-12-02T12:26:54Z",
+      "mergedAt": "2026-12-02T12:26:54Z",
+      "closedAt": "2026-12-02T12:26:54Z",
+      "base": "main",
+      "head": "pr-rules",
+      "additions": 79,
+      "deletions": 1,
+      "changedFiles": 5,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [],
+      "closes": [],
+      "files": [
+        {
+          "path": ".github/pull_request_template.md",
+          "additions": 19,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": ".github/workflows/scoutlink-build.yml",
+          "additions": 2,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": ".github/workflows/sort-lists.yml",
+          "additions": 5,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": ".github/workflows/stats.yml",
+          "additions": 5,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/contributing.md",
+          "additions": 48,
+          "deletions": 1,
+          "change": "MODIFIED"
+        }
+      ],
+      "checks": {
+        "state": "SUCCESS",
+        "items": [
+          {
+            "name": "Build linux-x86_64",
+            "result": "SUCCESS",
+            "url": "https://github.com/WoggleSL/woggle/actions/runs/46876294224/job/143443233187"
+          },
+          {
+            "name": "Build windows-x86_64",
+            "result": "SUCCESS",
+            "url": "https://github.com/WoggleSL/woggle/actions/runs/46876294224/job/143443233669"
+          },
+          {
+            "name": "Release",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle/actions/runs/46876294224/job/143448999305"
+          }
+        ]
+      }
+    },
+    {
+      "repo": "woggle",
+      "number": 4,
+      "title": "Plain section comments, drop duplicated doc line",
+      "state": "MERGED",
+      "draft": false,
+      "body": "Comment-only cleanup: section banners in behaviour.rs, woggle_mod.rs and chatlog.rs become plain headings, and a duplicated doc line on is_woggle in client.rs is removed. No code changes.",
+      "url": "https://github.com/WoggleSL/woggle/pull/4",
+      "createdAt": "2026-12-02T11:42:49Z",
+      "updatedAt": "2026-12-02T12:44:05Z",
+      "mergedAt": "2026-12-02T12:44:03Z",
+      "closedAt": "2026-12-02T12:44:04Z",
+      "base": "main",
+      "head": "comment-cleanup",
+      "additions": 21,
+      "deletions": 16,
+      "changedFiles": 5,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [],
+      "closes": [],
+      "files": [
+        {
+          "path": "data/src/behaviour.rs",
+          "additions": 4,
+          "deletions": 4,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "data/src/chatlog.rs",
+          "additions": 1,
+          "deletions": 3,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "data/src/client.rs",
+          "additions": 0,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "data/src/woggle_mod.rs",
+          "additions": 4,
+          "deletions": 4,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "irc/src/connection.rs",
+          "additions": 12,
+          "deletions": 4,
+          "change": "MODIFIED"
+        }
+      ],
+      "checks": {
+        "state": "SUCCESS",
+        "items": [
+          {
+            "name": "Build linux-x86_64",
+            "result": "SUCCESS",
+            "url": "https://github.com/WoggleSL/woggle/actions/runs/46881769197/job/143462648659"
+          },
+          {
+            "name": "Build windows-x86_64",
+            "result": "SUCCESS",
+            "url": "https://github.com/WoggleSL/woggle/actions/runs/46881769197/job/143462649508"
+          },
+          {
+            "name": "Release",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle/actions/runs/46881769197/job/143470176975"
+          }
+        ]
+      }
+    },
+    {
+      "repo": "woggle",
+      "number": 3,
+      "title": "v1.1.0: smarter flag matching, Woggle links, contributing rules",
+      "state": "MERGED",
+      "draft": false,
+      "body": "Everything for v1.1.0. See the v1.1.0 section in CHANGELOG.md.\n\n- Flag matching sees through stretched letters, split letters, leetspeak, lookalike letters and invisible characters; highlights still mark the original text\n- `word*`, `*word` and `re:` list entries (phone numbers, more age-question variants)\n- Trigram-based wrong-language detection for no/da/sv/en\n- Flag results cached for smooth scrolling\n- \"ass\" moved to the allow list; \"asshole\" still flagged\n- Menu opens Woggle docs, release/SOURCE links point to Woggle, Halloy's launch update check off\n- Contributing guide: AI tools and human review\n\nTested: `cargo test -p data` 215/215, clean release build, live on the local test server (all trick variants flagged, phone number flagged, English line in #scandinavia flagged, Norwegian line not flagged). Windows v1.0.0 build checked under Wine against the test server.\n",
+      "url": "https://github.com/WoggleSL/woggle/pull/3",
+      "createdAt": "2026-12-01T10:57:54Z",
+      "updatedAt": "2026-12-02T11:40:54Z",
+      "mergedAt": "2026-12-01T11:36:23Z",
+      "closedAt": "2026-12-01T11:36:23Z",
+      "base": "main",
+      "head": "menu-docs",
+      "additions": 1011,
+      "deletions": 140,
+      "changedFiles": 27,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [],
+      "closes": [],
+      "files": [
+        {
+          "path": ".github/workflows/sort-lists.yml",
+          "additions": 1,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "CHANGELOG.md",
+          "additions": 19,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "Cargo.lock",
+          "additions": 1,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "data/Cargo.toml",
+          "additions": 1,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "data/src/behaviour.rs",
+          "additions": 11,
+          "deletions": 31,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "data/src/config/scoutlink.rs",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "data/src/environment.rs",
+          "additions": 3,
+          "deletions": 3,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "data/src/flags.rs",
+          "additions": 465,
+          "deletions": 95,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "data/src/flags/lang.rs",
+          "additions": 127,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "data/src/flags/norm.rs",
+          "additions": 303,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "docs/contributing.md",
+          "additions": 10,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "flags/README.md",
+          "additions": 23,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "flags/allow.txt",
+          "additions": 1,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "flags/lang-sample-da.txt",
+          "additions": 7,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "flags/lang-sample-en.txt",
+          "additions": 7,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "flags/lang-sample-no.txt",
+          "additions": 7,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "flags/lang-sample-sv.txt",
+          "additions": 7,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "flags/pattern-age-da.txt",
+          "additions": 2,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "flags/pattern-age-en.txt",
+          "additions": 2,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "flags/pattern-age-no.txt",
+          "additions": 2,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "flags/pattern-age-sv.txt",
+          "additions": 2,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "flags/personal-da.txt",
+          "additions": 1,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "flags/personal-en.txt",
+          "additions": 1,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "flags/personal-no.txt",
+          "additions": 1,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "flags/personal-sv.txt",
+          "additions": 1,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "flags/swear-no.txt",
+          "additions": 0,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "src/main.rs",
+          "additions": 5,
+          "deletions": 7,
+          "change": "MODIFIED"
+        }
+      ],
+      "checks": null
+    },
+    {
+      "repo": "woggle",
+      "number": 2,
+      "title": "build(deps): bump the rust-dependencies group with 23 updates",
+      "state": "MERGED",
+      "draft": false,
+      "body": "Bumps the rust-dependencies group with 23 updates:\n\n| Package | From | To |\n| --- | --- | --- |\n| [signal-hook](https://github.com/vorner/signal-hook) | `0.3.18` | `0.4.6` |\n| [notify-rust](https://github.com/hoodie/notify-rust) | `4.18.2` | `4.19.0` |\n| [rodio](https://github.com/RustAudio/rodio) | `0.22.2` | `0.23.0` |\n| [rfd](https://github.com/PolyMeilex/rfd) | `0.15.4` | `0.16.1` |\n| [uuid](https://github.com/uuid-rs/uuid) | `1.29.0` | `1.29.3` |\n| [mundy](https://github.com/tautropfli/mundy) | `0.1.10` | `0.2.3` |\n| [zbus](https://github.com/z-galaxy/zbus) | `5.19.0` | `6.3.0` |\n| [windows_exe_info](https://github.com/MasterOfRespawn/windows_exe_info) | `0.4.2` | `0.5.3` |\n| [hashbrown](https://github.com/rust-lang/hashbrown) | `0.17.1` | `0.17.2` |\n| [bytes](https://github.com/tokio-rs/bytes) | `1.12.1` | `1.12.2` |\n| [anyhow](https://github.com/dtolnay/anyhow) | `1.0.104` | `1.0.105` |\n| [url](https://github.com/servo/rust-url) | `2.5.8` | `2.5.9` |\n| [rand](https://github.com/rust-random/rand) | `0.10.3` | `0.10.4` |\n| [uptime_lib](https://github.com/itchyny/uptime-rs) | `0.3.1` | `0.3.2` |\n| [keyring-core](https://github.com/open-source-cooperative/keyring-core) | `1.0.1` | `1.1.0` |\n| [flate2](https://github.com/rust-lang/flate2-rs) | `1.1.10` | `1.1.11` |\n| [sha2](https://github.com/RustCrypto/hashes) | `0.11.1` | `0.11.2` |\n| [toml_edit](https://github.com/toml-rs/toml) | `0.23.10+spec-1.0.0` | `0.25.9+spec-1.1.0` |\n| [fancy-regex](https://github.com/fancy-regex/fancy-regex) | `0.20.0` | `0.20.2` |\n| [walkdir](https://github.com/BurntSushi/walkdir) | `2.5.0` | `2.5.1` |\n| [html-escape](https://github.com/magiclen/html-escape) | `0.3.0` | `0.3.1` |\n| [unicode-security](https://github.com/unicode-rs/unicode-security) | `0.1.2` | `0.1.3` |\n| [apple-native-keyring-store](https://github.com/open-source-cooperative/apple-native-keyring-store) | `1.0.2` | `1.0.3` |\n\nUpdates `signal-hook` from 0.3.18 to 0.4.6\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/vorner/signal-hook/blob/master/CHANGELOG.md\">signal-hook's changelog</a>.</em></p>\n<blockquote>\n<h1>0.4.6</h1>\n<ul>\n<li>Allow registering <code>'static</code> flags in addition to Arc ones (<a href=\"https://redirect.github.com/vorner/signal-hook/issues/215\">#215</a>, <a href=\"https://redirect.github.com/vorner/signal-hook/issues/180\">#180</a>).</li>\n</ul>\n<h1>0.4.5</h1>\n<ul>\n<li><code>pipe::register_raw</code> now really sets close-on-exec (<code>FD_CLOEXEC</code>) on the file descriptor, for\nboth pipes and sockets (<a href=\"https://redirect.github.com/vorner/signal-hook/issues/206\">#206</a>).</li>\n<li>Removed the 32-bit Android <code>sigemptyset</code>/<code>sigaddset</code> fallback, which panicked in\n<code>emulate_default_handler</code> (<a href=\"https://redirect.github.com/vorner/signal-hook/issues/207\">#207</a>). Android below API 21 is no longer supported.</li>\n</ul>\n<h1>0.4.4</h1>\n<ul>\n<li>Documentation about SIGBUS (<a href=\"https://redirect.github.com/vorner/signal-hook/issues/204\">#204</a>).</li>\n</ul>\n<h1>0.4.3</h1>\n<ul>\n<li>Don't exclude .c files from release package.</li>\n</ul>\n<h1>0.4.2</h1>\n<ul>\n<li>Fix double-close on pipe unregister (<a href=\"https://redirect.github.com/vorner/signal-hook/issues/200\">#200</a>).</li>\n<li>Don't include development scripts in release package (195).</li>\n</ul>\n<h1>signal-hook-mio-0.3.0</h1>\n<h1>signal-hook-tokio-0.4.0</h1>\n<h1>signal-hook-async-std-0.4.0</h1>\n<ul>\n<li>Release to bump dependency on signal-hook.</li>\n</ul>\n<h1>0.4.1</h1>\n<ul>\n<li>Don't pin specific dependency versions accidentally.</li>\n</ul>\n<h1>0.4.0</h1>\n<ul>\n<li>Changed the <code>low_level::pipe</code> to look <code>OwnedFd</code> instead of <code>IntoRawFd</code>, to\nenforce ownership of the file descriptor (<a href=\"https://redirect.github.com/vorner/signal-hook/issues/196\">#196</a>).</li>\n</ul>\n<h1>signal-hook-registry-1.4.8</h1>\n<ul>\n<li>Restore errno on signal handler exit (<a href=\"https://redirect.github.com/vorner/signal-hook/issues/194\">#194</a>, <a href=\"https://redirect.github.com/vorner/signal-hook/issues/191\">#191</a>).</li>\n</ul>\n<h1>signal-hook-registry-1.4.7</h1>\n<ul>\n<li>Using earlier monopolization to reduce binary size (<a href=\"https://redirect.github.com/vorner/signal-hook/issues/190\">#190</a>).</li>\n</ul>\n<h1>signal-hook-mio-0.2.5</h1>\n<ul>\n<li>Allow mio 1.1</li>\n</ul>\n<!-- raw HTML omitted -->\n</blockquote>\n<p>... (truncated)</p>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/vorner/signal-hook/commit/0a1de6b932a20f6e38f0503bca6b2e9bcd12472b\"><code>0a1de6b</code></a> Version 0.4.6</li>\n<li><a href=\"https://github.com/vorner/signal-hook/commit/ae4ece5c78b8c7d449f27eff906720319e1d3dbb\"><code>ae4ece5</code></a> Merge pull request <a href=\"https://redirect.github.com/vorner/signal-hook/issues/215\">#215</a> from Frost-54/static-atomic-unsafe-trait</li>\n<li><a href=\"https://github.com/vorner/signal-hook/commit/48b56d567f285a128e23bf547f235b1b33a0d0f9\"><code>48b56d5</code></a> Deps updates</li>\n<li><a href=\"https://github.com/vorner/signal-hook/commit/fd51cde09f00805e5a681b28c55f1e83b14b3ebe\"><code>fd51cde</code></a> Allow &amp;'static AtomicBool in flag module - <a href=\"https://redirect.github.com/vorner/signal-hook/issues/213\">#213</a></li>\n<li><a href=\"https://github.com/vorner/signal-hook/commit/1ee5faa02e1ebb62c38fd9bcfd649afd21bce75e\"><code>1ee5faa</code></a> Release 0.4.5</li>\n<li><a href=\"https://github.com/vorner/signal-hook/commit/2003e57e9d23bbb0cdd6d9ce49c184fc59ed087e\"><code>2003e57</code></a> CI: Check only mio 1.x support on the BSDs</li>\n<li><a href=\"https://github.com/vorner/signal-hook/commit/5eaf0844c15a7bc83bb8866ebf9f06f97dbe7a24\"><code>5eaf084</code></a> signal-hook-mio: Drop redundant mio 0.7 dev-dependency</li>\n<li><a href=\"https://github.com/vorner/signal-hook/commit/f7ceb8ad52137d679459ccf6859a45e9f4a212a4\"><code>f7ceb8a</code></a> Use square brackets for vec! in tests</li>\n<li><a href=\"https://github.com/vorner/signal-hook/commit/4c1f6f15d79ea1302515a273c067667b3a7be244\"><code>4c1f6f1</code></a> CI: Leave out mio 0.6 from BSD checks and doc link check</li>\n<li><a href=\"https://github.com/vorner/signal-hook/commit/e52500efd67801fcc3b5eb5cf74264bf46a4a1cd\"><code>e52500e</code></a> CI: Make the registry manifest parseable by old cargo</li>\n<li>Additional commits viewable in <a href=\"https://github.com/vorner/signal-hook/compare/v0.3.18...v0.4.6\">compare view</a></li>\n</ul>\n</details>\n<br />\n\nUpdates `notify-rust` from 4.18.2 to 4.19.0\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/hoodie/notify-rust/releases\">notify-rust's releases</a>.</em></p>\n<blockquote>\n<h2>v4.19.0</h2>\n<h2>What's Changed</h2>\n<ul>\n<li>macos replies by <a href=\"https://github.com/hoodie\"><code>@​hoodie</code></a> in <a href=\"https://redirect.github.com/hoodie/notify-rust/pull/295\">hoodie/notify-rust#295</a></li>\n<li>fix(deps): bump zbus to 6 and add nightly compile check by <a href=\"https://github.com/qarmin\"><code>@​qarmin</code></a> in <a href=\"https://redirect.github.com/hoodie/notify-rust/pull/297\">hoodie/notify-rust#297</a></li>\n</ul>\n<h2>New Contributors</h2>\n<ul>\n<li><a href=\"https://github.com/qarmin\"><code>@​qarmin</code></a> made their first contribution in <a href=\"https://redirect.github.com/hoodie/notify-rust/pull/297\">hoodie/notify-rust#297</a></li>\n</ul>\n<p><strong>Full Changelog</strong>: <a href=\"https://github.com/hoodie/notify-rust/compare/v4.18.2...v4.19.0\">https://github.com/hoodie/notify-rust/compare/v4.18.2...v4.19.0</a></p>\n</blockquote>\n</details>\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/hoodie/notify-rust/blob/main/CHANGELOG.md\">notify-rust's changelog</a>.</em></p>\n<blockquote>\n<h2><a href=\"https://github.com/hoodie/notify-rust/compare/v4.18.2...v4.19.0\">v4.19.0</a> (2026-11-08)</h2>\n<h3>Features</h3>\n<ul>\n<li><strong>macos:</strong> add NsNotificationExt for close button and actions label\n(<a href=\"https://github.com/hoodie/notify-rust/commit/1ae865e469ba4fb810a7de72a4a57c67bfe142c9\">1ae865e</a>)</li>\n<li><strong>macos:</strong> add inline reply support\n(<a href=\"https://github.com/hoodie/notify-rust/commit/d311c2a78ac276e5ed4dc3fb20e2dac20688f7e8\">d311c2a</a>)</li>\n</ul>\n<h3>Fixes</h3>\n<ul>\n<li><strong>deps:</strong> bump zbus to 6 and add nightly compile check\n(<a href=\"https://github.com/hoodie/notify-rust/commit/fcf3ce700cac717b4648e5c0ec729f741c5a6b57\">fcf3ce7</a>)</li>\n<li><strong>macos:</strong> wait for click in wait_for_action/wait_for_response without\n(<a href=\"https://github.com/hoodie/notify-rust/commit/f1eec5c35735788550c09f1afc77838f43491758\">f1eec5c</a>)</li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/hoodie/notify-rust/commit/640667e0ffcbc38a7be51b34e77b3dc20855ca38\"><code>640667e</code></a> chore: bump version</li>\n<li><a href=\"https://github.com/hoodie/notify-rust/commit/c8d87180b4697c238e521b80948b3e67a70ccb16\"><code>c8d8718</code></a> Merge pull request <a href=\"https://redirect.github.com/hoodie/notify-rust/issues/297\">#297</a> from qarmin/bump-zbus</li>\n<li><a href=\"https://github.com/hoodie/notify-rust/commit/fcf3ce700cac717b4648e5c0ec729f741c5a6b57\"><code>fcf3ce7</code></a> fix(deps): bump zbus to 6 and add nightly compile check</li>\n<li><a href=\"https://github.com/hoodie/notify-rust/commit/ee6419cf764b896c7b0f9aed3515cf95982be4f4\"><code>ee6419c</code></a> Merge pull request <a href=\"https://redirect.github.com/hoodie/notify-rust/issues/295\">#295</a> from hoodie/feature/macos-replies</li>\n<li><a href=\"https://github.com/hoodie/notify-rust/commit/b1ca95bc1806366414c61a79d1beaef0100a4d6a\"><code>b1ca95b</code></a> docs: update macOS section in readme</li>\n<li><a href=\"https://github.com/hoodie/notify-rust/commit/1ae865e469ba4fb810a7de72a4a57c67bfe142c9\"><code>1ae865e</code></a> feat(macos): add NsNotificationExt for close button and actions label</li>\n<li><a href=\"https://github.com/hoodie/notify-rust/commit/d311c2a78ac276e5ed4dc3fb20e2dac20688f7e8\"><code>d311c2a</code></a> feat(macos): add inline reply support</li>\n<li><a href=\"https://github.com/hoodie/notify-rust/commit/f1eec5c35735788550c09f1afc77838f43491758\"><code>f1eec5c</code></a> fix(macos): wait for click in wait_for_action/wait_for_response without</li>\n<li><a href=\"https://github.com/hoodie/notify-rust/commit/7841a687bea2212396a0c269ef1092b78ef3a270\"><code>7841a68</code></a> chore: changelog</li>\n<li>See full diff in <a href=\"https://github.com/hoodie/notify-rust/compare/v4.18.2...v4.19.0\">compare view</a></li>\n</ul>\n</details>\n<br />\n\nUpdates `rodio` from 0.22.2 to 0.23.0\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/RustAudio/rodio/blob/v0.23.0/CHANGELOG.md\">rodio's changelog</a>.</em></p>\n<blockquote>\n<h2>Version [0.23.0] (2026-10-11)</h2>\n<p>A minimal release for users blocked on old cpal version while we are working on a bigger release.</p>\n<h3>Changed</h3>\n<ul>\n<li>Breaking: Updated <code>cpal</code> to v0.18.2. Wherever rodio exposed a cpal error type\n(<code>StreamError</code>, <code>BuildStreamError</code>, <code>PlayStreamError</code>, <code>DevicesError</code>,\n<code>DefaultStreamConfigError</code>, <code>SupportedStreamConfigsError</code>) it now uses the\nunified <code>cpal::Error</code>, re-exported as <code>CpalError</code> together with\n<code>CpalErrorKind</code>. <code>rodio::DevicesError</code> is removed.</li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/RustAudio/rodio/commit/c93a661fd667a755a251caf3c4060173d86b3e9b\"><code>c93a661</code></a> try and squeeze a release out of ci</li>\n<li><a href=\"https://github.com/RustAudio/rodio/commit/3f4dc1cddbbfb9b3351f3f47fd2d7bc93b693325\"><code>3f4dc1c</code></a> fix: replace an if/else block with <code>?</code> for clippy 1.97</li>\n<li><a href=\"https://github.com/RustAudio/rodio/commit/33077646ea764d30bd80b7dae4d10db43d5848d8\"><code>3307764</code></a> docs: changelog and upgrade notes for cpal 0.18</li>\n<li><a href=\"https://github.com/RustAudio/rodio/commit/35e6d78bc0991842428069e5df94299a9d4a87d9\"><code>35e6d78</code></a> chore: update cpal to 0.18.2</li>\n<li>See full diff in <a href=\"https://github.com/RustAudio/rodio/compare/v0.22.2...v0.23.0\">compare view</a></li>\n</ul>\n</details>\n<br />\n\nUpdates `rfd` from 0.15.4 to 0.16.1\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/PolyMeilex/rfd/releases\">rfd's releases</a>.</em></p>\n<blockquote>\n<h2>0.16.0</h2>\n<h2>What's Changed</h2>\n<ul>\n<li>fix: the <code>pick_file()</code> can return <code>None</code> when cancelled by <a href=\"https://github.com/bioinformatist\"><code>@​bioinformatist</code></a> in <a href=\"https://redirect.github.com/PolyMeilex/rfd/pull/258\">PolyMeilex/rfd#258</a></li>\n<li>fix cancel button on web backend by <a href=\"https://github.com/SocraticSauropod\"><code>@​SocraticSauropod</code></a> in <a href=\"https://redirect.github.com/PolyMeilex/rfd/pull/265\">PolyMeilex/rfd#265</a></li>\n<li>Update windows-sys to 0.60 by <a href=\"https://github.com/Legend-Master\"><code>@​Legend-Master</code></a> in <a href=\"https://redirect.github.com/PolyMeilex/rfd/pull/260\">PolyMeilex/rfd#260</a></li>\n<li>Make wayland optional and enable it by default by <a href=\"https://github.com/edwloef\"><code>@​edwloef</code></a> in <a href=\"https://redirect.github.com/PolyMeilex/rfd/pull/267\">PolyMeilex/rfd#267</a></li>\n<li>Handle dialog reject (Cancel) on wasm by <a href=\"https://github.com/rnd-ash\"><code>@​rnd-ash</code></a> in <a href=\"https://redirect.github.com/PolyMeilex/rfd/pull/266\">PolyMeilex/rfd#266</a></li>\n<li>Fix <code>AsyncFileDialog::set_file_name</code> documentation by <a href=\"https://github.com/dolezvo1\"><code>@​dolezvo1</code></a> in <a href=\"https://redirect.github.com/PolyMeilex/rfd/pull/269\">PolyMeilex/rfd#269</a></li>\n<li>Update docs by <a href=\"https://github.com/Lepidopteran\"><code>@​Lepidopteran</code></a> in <a href=\"https://redirect.github.com/PolyMeilex/rfd/pull/272\">PolyMeilex/rfd#272</a></li>\n<li>Drop the Sized bounds for WindowHandle <a href=\"https://github.com/PolyMeilex\"><code>@​PolyMeilex</code></a> in <a href=\"https://redirect.github.com/PolyMeilex/rfd/pull/275\">PolyMeilex/rfd#275</a></li>\n<li>Eliminate the overlay popup in most cases for <code>pick_file</code> on Web by <a href=\"https://github.com/kevinmehall\"><code>@​kevinmehall</code></a> in <a href=\"https://redirect.github.com/PolyMeilex/rfd/pull/273\">PolyMeilex/rfd#273</a></li>\n</ul>\n<h2>New Contributors</h2>\n<ul>\n<li><a href=\"https://github.com/SocraticSauropod\"><code>@​SocraticSauropod</code></a> made their first contribution in <a href=\"https://redirect.github.com/PolyMeilex/rfd/pull/265\">PolyMeilex/rfd#265</a></li>\n<li><a href=\"https://github.com/edwloef\"><code>@​edwloef</code></a> made their first contribution in <a href=\"https://redirect.github.com/PolyMeilex/rfd/pull/267\">PolyMeilex/rfd#267</a></li>\n<li><a href=\"https://github.com/rnd-ash\"><code>@​rnd-ash</code></a> made their first contribution in <a href=\"https://redirect.github.com/PolyMeilex/rfd/pull/266\">PolyMeilex/rfd#266</a></li>\n<li><a href=\"https://github.com/dolezvo1\"><code>@​dolezvo1</code></a> made their first contribution in <a href=\"https://redirect.github.com/PolyMeilex/rfd/pull/269\">PolyMeilex/rfd#269</a></li>\n<li><a href=\"https://github.com/Lepidopteran\"><code>@​Lepidopteran</code></a> made their first contribution in <a href=\"https://redirect.github.com/PolyMeilex/rfd/pull/272\">PolyMeilex/rfd#272</a></li>\n<li><a href=\"https://github.com/kevinmehall\"><code>@​kevinmehall</code></a> made their first contribution in <a href=\"https://redirect.github.com/PolyMeilex/rfd/pull/273\">PolyMeilex/rfd#273</a></li>\n</ul>\n<p><strong>Full Changelog</strong>: <a href=\"https://github.com/PolyMeilex/rfd/compare/0.15.4...0.16.0\">https://github.com/PolyMeilex/rfd/compare/0.15.4...0.16.0</a></p>\n</blockquote>\n</details>\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/PolyMeilex/rfd/blob/master/CHANGELOG.md\">rfd's changelog</a>.</em></p>\n<blockquote>\n<h1>Change Log</h1>\n<h2>Unreleased</h2>\n<ul>\n<li>Fix the zenity fallback returning <code>None</code> for a file name that isn't valid UTF-8. zenity's output is now kept as bytes.</li>\n<li>Return <code>None</code> instead of <code>Some(vec![])</code> when <code>pick_files</code> or <code>pick_folders</code> is cancelled in the zenity fallback, as the XDG portal backend does since <a href=\"https://redirect.github.com/PolyMeilex/rfd/issues/323\">#323</a>.</li>\n<li>Fix filter names that contain <code>|</code> in the zenity fallback, which zenity cut off at the <code>|</code>, reading the rest as file patterns. <code>|</code> in a filter name is now shown as <code>/</code>.</li>\n<li>Open the directory set with <code>set_directory</code> in the zenity fallback's open and folder dialogs, which could start on Recent with GTK's default file chooser settings. The directory is now passed with <code>--filename</code> rather than as zenity's working directory, and a directory that doesn't exist no longer stops the dialog from opening.</li>\n</ul>\n<h2>0.18.0</h2>\n<ul>\n<li>Fix some GTK3 memory leaks</li>\n<li>Add GTK4 backend behind the <code>gtk4</code> feature</li>\n<li>MSRV is now 1.92</li>\n<li>Fix macOS file dialogs ignoring <code>set_directory</code> when <code>set_file_name</code> is also used.</li>\n<li>Add <code>FileDialog::set_show_hidden_files</code> and <code>AsyncFileDialog::set_show_hidden_files</code> to control hidden file visibility. Supported on macOS, Windows, and Linux (GTK3).</li>\n<li>Honor <code>FileDialog::set_directory</code> and <code>AsyncFileDialog::set_directory</code> when using the zenity fallback backend on Linux.</li>\n<li>Fix <code>liblary</code> typo in docs</li>\n<li>Change wasm title to sanitize text contents via <code>title_el.set_text_content()</code> rather than <code>title_el.set_inner_html()</code>.</li>\n<li>Set wasm dialog styles via <code>set_text_content()</code> rather than <code>set_inner_html()</code>, so rfd no longer uses <code>innerHTML</code>.</li>\n<li>Fix GTK3 message dialogs using the description as a printf format string, which garbled text containing <code>%</code> and could crash. The description is now shown as given, so <code>%%</code> is no longer shown as <code>%</code>.</li>\n<li>Support files without an extension in GTK3 and zenity filters, as the XDG portal backend does since <a href=\"https://redirect.github.com/PolyMeilex/rfd/issues/215\">#215</a>. A match-all filter (<code>&quot;*&quot;</code>) or an empty one (<code>&quot;&quot;</code>) now uses the glob <code>&quot;*&quot;</code>, not <code>&quot;*.*&quot;</code> or <code>&quot;*.&quot;</code>, so a filter such as &quot;All files&quot; matches a name with no dot, like <code>README</code>.</li>\n<li>Zenity now returns correct paths when a name contains <code>|</code>. Also file names that start or end with a space are kept intact.</li>\n</ul>\n<h2>0.17.2</h2>\n<ul>\n<li>Lower MSRV back to 1.88 by <a href=\"https://github.com/PolyMeilex\"><code>@​PolyMeilex</code></a> in <a href=\"https://redirect.github.com/PolyMeilex/rfd/pull/303\">PolyMeilex/rfd#303</a></li>\n</ul>\n<h2>0.17.1</h2>\n<ul>\n<li>Fix aarch64 compile error and add CI by <a href=\"https://github.com/oscargus\"><code>@​oscargus</code></a> in <a href=\"https://redirect.github.com/PolyMeilex/rfd/pull/294\">PolyMeilex/rfd#294</a></li>\n<li>docs: Fixup docs post libdbus port by <a href=\"https://github.com/PolyMeilex\"><code>@​PolyMeilex</code></a> in <a href=\"https://redirect.github.com/PolyMeilex/rfd/pull/298\">PolyMeilex/rfd#298</a></li>\n<li>xdg_porta: Url decode the path by <a href=\"https://github.com/PolyMeilex\"><code>@​PolyMeilex</code></a> in <a href=\"https://redirect.github.com/PolyMeilex/rfd/pull/297\">PolyMeilex/rfd#297</a></li>\n</ul>\n<h2>0.17.0</h2>\n<ul>\n<li><code>tokio</code> and <code>async-std</code> features removed</li>\n</ul>\n<h2>0.16.0</h2>\n<ul>\n<li>Fix regressions on Wayland due to <code>ashpd</code> upgrade (<a href=\"https://redirect.github.com/PolyMeilex/rfd/issues/255\">#255</a>).</li>\n<li>The <code>pick_file()</code> method of file dialog targeted WASM now can return <code>None</code> correctly when cancelled (<a href=\"https://redirect.github.com/PolyMeilex/rfd/issues/258\">#258</a>)</li>\n<li>Update <code>windows-sys</code> to 0.60.</li>\n<li>Make <code>ashpd</code> Wayland APIs optional. These are now gated behind the <code>wayland</code> feature, which is enabled by default.</li>\n</ul>\n<h3>Changed items in the public API</h3>\n<pre lang=\"diff\"><code>-pub fn AsyncFileDialog::set_parent&lt;W: HasWindowHandle + HasDisplayHandle&gt;(self, parent: &amp;W) -&gt; Self\n+pub fn AsyncFileDialog::set_parent&lt;W: HasWindowHandle + HasDisplayHandle + ?Sized&gt;(self, parent: &amp;W) -&gt; Self\n-pub fn AsyncMessageDialog::set_parent&lt;W: HasWindowHandle + HasDisplayHandle&gt;(self, parent: &amp;W) -&gt; Self\n&lt;/tr&gt;&lt;/table&gt; \n</code></pre>\n</blockquote>\n<p>... (truncated)</p>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li>See full diff in <a href=\"https://github.com/PolyMeilex/rfd/commits\">compare view</a></li>\n</ul>\n</details>\n<br />\n\nUpdates `uuid` from 1.29.0 to 1.29.3\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/uuid-rs/uuid/releases\">uuid's releases</a>.</em></p>\n<blockquote>\n<h2>v1.29.3</h2>\n<h2>What's Changed</h2>\n<ul>\n<li>Accept byte sequences when deserializing with serde::bytes by <a href=\"https://github.com/yxshee\"><code>@​yxshee</code></a> in <a href=\"https://redirect.github.com/uuid-rs/uuid/pull/930\">uuid-rs/uuid#930</a></li>\n<li>Replace atomic crate with raw Cell on embedded targets without atomics by <a href=\"https://github.com/KodrAus\"><code>@​KodrAus</code></a> in <a href=\"https://redirect.github.com/uuid-rs/uuid/pull/931\">uuid-rs/uuid#931</a></li>\n<li>Tighten up and clean up serde::de impls by <a href=\"https://github.com/KodrAus\"><code>@​KodrAus</code></a> in <a href=\"https://redirect.github.com/uuid-rs/uuid/pull/932\">uuid-rs/uuid#932</a></li>\n<li>Prepare for 1.29.3 release by <a href=\"https://github.com/KodrAus\"><code>@​KodrAus</code></a> in <a href=\"https://redirect.github.com/uuid-rs/uuid/pull/933\">uuid-rs/uuid#933</a></li>\n</ul>\n<h2>New Contributors</h2>\n<ul>\n<li><a href=\"https://github.com/yxshee\"><code>@​yxshee</code></a> made their first contribution in <a href=\"https://redirect.github.com/uuid-rs/uuid/pull/930\">uuid-rs/uuid#930</a></li>\n</ul>\n<p><strong>Full Changelog</strong>: <a href=\"https://github.com/uuid-rs/uuid/compare/v1.29.2...v1.29.3\">https://github.com/uuid-rs/uuid/compare/v1.29.2...v1.29.3</a></p>\n<h2>v1.29.2</h2>\n<h2>What's Changed</h2>\n<ul>\n<li>Support wasm64 in the js feature by <a href=\"https://github.com/nickbabcock\"><code>@​nickbabcock</code></a> in <a href=\"https://redirect.github.com/uuid-rs/uuid/pull/928\">uuid-rs/uuid#928</a></li>\n<li>Prepare for 1.29.2 release by <a href=\"https://github.com/KodrAus\"><code>@​KodrAus</code></a> in <a href=\"https://redirect.github.com/uuid-rs/uuid/pull/929\">uuid-rs/uuid#929</a></li>\n</ul>\n<h2>New Contributors</h2>\n<ul>\n<li><a href=\"https://github.com/nickbabcock\"><code>@​nickbabcock</code></a> made their first contribution in <a href=\"https://redirect.github.com/uuid-rs/uuid/pull/928\">uuid-rs/uuid#928</a></li>\n</ul>\n<p><strong>Full Changelog</strong>: <a href=\"https://github.com/uuid-rs/uuid/compare/v1.29.1...v1.29.2\">https://github.com/uuid-rs/uuid/compare/v1.29.1...v1.29.2</a></p>\n<h2>v1.29.1</h2>\n<h2>What's Changed</h2>\n<ul>\n<li>Remove some deprecated attrs and resolve Cargo lints by <a href=\"https://github.com/KodrAus\"><code>@​KodrAus</code></a> in <a href=\"https://redirect.github.com/uuid-rs/uuid/pull/921\">uuid-rs/uuid#921</a></li>\n<li>Deprecate the <code>borsh</code> feature of <code>uuid</code> in favour of a <code>uuid</code> feature in <code>borsh</code> by <a href=\"https://github.com/KodrAus\"><code>@​KodrAus</code></a> in <a href=\"https://redirect.github.com/uuid-rs/uuid/pull/923\">uuid-rs/uuid#923</a></li>\n<li>Fix up several bugs in v7 monotonicity raised by automated scanning by <a href=\"https://github.com/KodrAus\"><code>@​KodrAus</code></a> in <a href=\"https://redirect.github.com/uuid-rs/uuid/pull/926\">uuid-rs/uuid#926</a></li>\n<li>Prepare for 1.29.1 release by <a href=\"https://github.com/KodrAus\"><code>@​KodrAus</code></a> in <a href=\"https://redirect.github.com/uuid-rs/uuid/pull/927\">uuid-rs/uuid#927</a></li>\n</ul>\n<p><strong>Full Changelog</strong>: <a href=\"https://github.com/uuid-rs/uuid/compare/v1.29.0...v1.29.1\">https://github.com/uuid-rs/uuid/compare/v1.29.0...v1.29.1</a></p>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/uuid-rs/uuid/commit/266c044a9cd9845de011251525f45a6bee341774\"><code>266c044</code></a> Merge pull request <a href=\"https://redirect.github.com/uuid-rs/uuid/issues/933\">#933</a> from uuid-rs/cargo/v1.29.3</li>\n<li><a href=\"https://github.com/uuid-rs/uuid/commit/a3ae16bb0aa3fe02e451ec450b6ed606ba4145ea\"><code>a3ae16b</code></a> prepare for 1.29.3 release</li>\n<li><a href=\"https://github.com/uuid-rs/uuid/commit/24483df449f50ec3b4ad8b571870dece22e176f9\"><code>24483df</code></a> Merge pull request <a href=\"https://redirect.github.com/uuid-rs/uuid/issues/932\">#932</a> from uuid-rs/fix/serde-formats</li>\n<li><a href=\"https://github.com/uuid-rs/uuid/commit/ea1833fcbeb7b459e8d32f02f50b9059afee6fe4\"><code>ea1833f</code></a> tighten up and clean up serde::de impls</li>\n<li><a href=\"https://github.com/uuid-rs/uuid/commit/86de51d7065e7a0c36e68687dc6e5213205535a4\"><code>86de51d</code></a> Merge pull request <a href=\"https://redirect.github.com/uuid-rs/uuid/issues/931\">#931</a> from uuid-rs/fix/v1-atomic</li>\n<li><a href=\"https://github.com/uuid-rs/uuid/commit/553f9ef613485cebd98ef68563324bbae556347f\"><code>553f9ef</code></a> Merge pull request <a href=\"https://redirect.github.com/uuid-rs/uuid/issues/930\">#930</a> from yxshee/fix/serde-bytes-seq</li>\n<li><a href=\"https://github.com/uuid-rs/uuid/commit/1c719a3231223b4463e1a02cbece132c0b4679fc\"><code>1c719a3</code></a> replace atomic crate with raw Cell on embedded targets without atomics</li>\n<li><a href=\"https://github.com/uuid-rs/uuid/commit/4f284fbe05c242bf9079dd9907575ce77bda53fe\"><code>4f284fb</code></a> Accept byte sequences when deserializing with serde::bytes</li>\n<li><a href=\"https://github.com/uuid-rs/uuid/commit/5205a6ea18425e6781f2ac09e896d88153d9cd2d\"><code>5205a6e</code></a> Merge pull request <a href=\"https://redirect.github.com/uuid-rs/uuid/issues/929\">#929</a> from uuid-rs/cargo/v1.29.2</li>\n<li><a href=\"https://github.com/uuid-rs/uuid/commit/ff39846f1e065b5428fb4e893f2b7a4c4ce139bc\"><code>ff39846</code></a> prepare for 1.29.2 release</li>\n<li>Additional commits viewable in <a href=\"https://github.com/uuid-rs/uuid/compare/v1.29.0...v1.29.3\">compare view</a></li>\n</ul>\n</details>\n<br />\n\nUpdates `mundy` from 0.1.10 to 0.2.3\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/tautropfli/mundy/releases\">mundy's releases</a>.</em></p>\n<blockquote>\n<h2>0.2.3</h2>\n<ul>\n<li>Fixed a segfault on Windows.</li>\n<li>Added a new <a href=\"https://docs.rs/mundy/0.2.3/mundy/struct.ScrollbarVisibility.html\"><code>ScrollbarVisibility</code></a> preference.</li>\n<li>Added support for Ubuntu's legacy accent colors (still used in 24.04 LTS).</li>\n<li>Updated the <code>jni</code> dependency to <code>0.22</code>.</li>\n</ul>\n<h2>0.2.2</h2>\n<ul>\n<li>Added support for the new <code>reduced-motion</code> preference from the <a href=\"https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.Settings.html\">XDG Settings portal</a>.</li>\n</ul>\n<h2>0.2.1</h2>\n<ul>\n<li>Updated <code>windows</code> to 0.62</li>\n</ul>\n<h2>0.2.0</h2>\n<ul>\n<li>Added support for Android.</li>\n<li>The MSRV was previously not explicitly defined.\nIt is now set to <code>1.80.0</code>.</li>\n<li>Removes conversions from <code>Srgba</code> to bevy and epaint color types.</li>\n<li>Add convenience methods on the preference enums\nfor easy testing such as <code>is_dark</code>, <code>is_light</code>, etc.</li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/tautropfli/mundy/blob/main/changelog.md\">mundy's changelog</a>.</em></p>\n<blockquote>\n<h2>0.2.3</h2>\n<ul>\n<li>Fixed a segfault on Windows.</li>\n<li>Added a new <a href=\"https://docs.rs/mundy/0.2.3/mundy/struct.ScrollbarVisibility.html\"><code>ScrollbarVisibility</code></a> preference.</li>\n<li>Added support for Ubuntu's legacy accent colors (still used in 24.04 LTS).</li>\n<li>Updated the <code>jni</code> dependency to <code>0.22</code>.</li>\n</ul>\n<h2>0.2.2</h2>\n<ul>\n<li>Added support for the new <code>reduced-motion</code> preference from the <a href=\"https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.Settings.html\">XDG Settings portal</a>.</li>\n</ul>\n<h2>0.2.1</h2>\n<ul>\n<li>Updated <code>windows</code> to 0.62</li>\n</ul>\n<h2>0.2.0</h2>\n<ul>\n<li>Added support for Android.</li>\n<li>The MSRV was previously not explicitly defined.\nIt is now set to <code>1.80.0</code>.</li>\n<li>Removes conversions from <code>Srgba</code> to bevy and epaint color types.</li>\n<li>Add convenience methods on the preference enums\nfor easy testing such as <code>is_dark</code>, <code>is_light</code>, etc.</li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/tautropfli/mundy/commit/608fe75c6a5eb82b14ac4539455c00ce01e774fb\"><code>608fe75</code></a> Merge pull request <a href=\"https://redirect.github.com/tautropfli/mundy/issues/24\">#24</a> from tautropfli/prepare-release</li>\n<li><a href=\"https://github.com/tautropfli/mundy/commit/03049c6e9c1f2aff2871656053519f6720b911b3\"><code>03049c6</code></a> Merge pull request <a href=\"https://redirect.github.com/tautropfli/mundy/issues/25\">#25</a> from tautropfli/scroll-bar-visibility-windows</li>\n<li><a href=\"https://github.com/tautropfli/mundy/commit/6ad92a38cbc46e22363111a7eb427f3738f1f611\"><code>6ad92a3</code></a> Clean up notes</li>\n<li><a href=\"https://github.com/tautropfli/mundy/commit/0b52d618b1893b69482bd96da185cef682d175de\"><code>0b52d61</code></a> Subscribe to changes for scroll bar auto hiding</li>\n<li><a href=\"https://github.com/tautropfli/mundy/commit/f577bac7e5d1c05d2d721d3c8180c2d64072a882\"><code>f577bac</code></a> React to more events</li>\n<li><a href=\"https://github.com/tautropfli/mundy/commit/77db0ad8c39711b3e2688fe457e88cebe1efb5be\"><code>77db0ad</code></a> Bump version &amp; update changelog</li>\n<li><a href=\"https://github.com/tautropfli/mundy/commit/ca748a0c7b577452b16c214a0360813c2fe14d8f\"><code>ca748a0</code></a> Update readme</li>\n<li><a href=\"https://github.com/tautropfli/mundy/commit/20bbca677fa220a35cb255d3f2b93a52a7eede54\"><code>20bbca6</code></a> Merge pull request <a href=\"https://redirect.github.com/tautropfli/mundy/issues/21\">#21</a> from tautropfli/scrollbar-visibility</li>\n<li><a href=\"https://github.com/tautropfli/mundy/commit/9c5eec9a97b465aacdef9c993f8f299a226cc56d\"><code>9c5eec9</code></a> Add ScrollbarVisibility preference</li>\n<li><a href=\"https://github.com/tautropfli/mundy/commit/21162a004e3ae0d2c7b3cc030565313d2b67d040\"><code>21162a0</code></a> Merge pull request <a href=\"https://redirect.github.com/tautropfli/mundy/issues/23\">#23</a> from tautropfli/fix-winrt</li>\n<li>Additional commits viewable in <a href=\"https://github.com/tautropfli/mundy/compare/0.1.10...0.2.3\">compare view</a></li>\n</ul>\n</details>\n<br />\n\nUpdates `zbus` from 5.19.0 to 6.3.0\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/z-galaxy/zbus/releases\">zbus's releases</a>.</em></p>\n<blockquote>\n<h2>zbus-6.3.0</h2>\n<h3>✨ Added</h3>\n<ul>\n<li>Hand a connection over with MessageStream::hand_over, with the new handover feature, on Linux.</li>\n<li>Take a connection over with Builder::take_over.</li>\n<li>Save and restore a Handover through zoter's traits.</li>\n<li>Add Connection::prepare_hand_over, for sends that don't wait.</li>\n<li>Add ReadHalf::can_take_unread and ReadHalf::take_unread.</li>\n<li>Add WriteHalf::can_resume_writes, for halves of your own.</li>\n<li>Resume cut-off sends, adding Connection::flush and unwritten_len.</li>\n<li>Look up the credentials of the peer of a unix socket.</li>\n<li>Add fallback interfaces to the object server. <a href=\"https://redirect.github.com/z-galaxy/zbus/issues/2112\">#2112</a></li>\n<li>Support jiff as an alternate time crate.</li>\n</ul>\n<h3>♻️ Changed</h3>\n<ul>\n<li>Write the sockets that zbus drives from the connection itself.</li>\n<li>Make Builder::build_message_stream available with the handover feature too.</li>\n<li>Keep a long message that Reader reads in the reader itself.</li>\n</ul>\n<h3>📝 Documentation</h3>\n<ul>\n<li>Describe the ConnectionStats counters as the specification does.</li>\n<li>Document when a lazily started object server misses calls.</li>\n</ul>\n<h3>🐛 Fixed</h3>\n<ul>\n<li>Convert a slice of Fds into an Array. <a href=\"https://redirect.github.com/z-galaxy/zbus/issues/1730\">#1730</a></li>\n<li>Escape the bytes of a displayed byte string. <a href=\"https://redirect.github.com/z-galaxy/zbus/issues/1813\">#1813</a></li>\n<li>Use the specified names of the ConnectionStats FD entries. <a href=\"https://redirect.github.com/z-galaxy/zbus/issues/2126\">#2126</a></li>\n<li>Close a connection before its streams end.</li>\n<li>End a connection over a unix socket or a channel on UnexpectedEof.</li>\n<li>Fail MessageStream::for_match_rule if the reader ends meanwhile.</li>\n<li>Fail a method call before it is sent once the reader ended.</li>\n<li>Make the default receive_message cancel-safe and count its fds.</li>\n<li>Leave the process descriptor out where the kernel has none.</li>\n<li>Look up all of the groups of a user, however many.</li>\n<li>Give each group of the peer of a unix socket once.</li>\n<li>Take the credentials of a peer in another PID namespace.</li>\n<li>Send a message with fds in a write of its own.</li>\n</ul>\n<h3>⚡️ Performance</h3>\n<ul>\n<li>Keep the credentials that the server handshake looked up.</li>\n<li>Take the groups of a peer from its socket on Linux.</li>\n</ul>\n<h3>✅ Testing</h3>\n<ul>\n<li>Speed up the tests of big sends through a half of your own.</li>\n<li>Subscribe before registering the fallback in a fallback test.</li>\n<li>Keep ReadinessFirst's readiness waits across polls.</li>\n</ul>\n<h2>zbus_macros-6.3.0</h2>\n<h3>♻️ Changed</h3>\n<ul>\n<li>Generate object and plain property getters in separate code paths.</li>\n</ul>\n<!-- raw HTML omitted -->\n</blockquote>\n<p>... (truncated)</p>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/z-galaxy/zbus/commit/d751b7963e78f3a719cfaf62bea937508670a76c\"><code>d751b79</code></a> 🔖 zb,zm,xmlgen: Bump versions and generate the changelogs</li>\n<li><a href=\"https://github.com/z-galaxy/zbus/commit/475e1bf42f65fbadbf2a0b1ee407a9c35dd989b2\"><code>475e1bf</code></a> Merge pull request <a href=\"https://redirect.github.com/z-galaxy/zbus/issues/2134\">#2134</a> from HarpeLm/zb-macros-hygienic-locals</li>\n<li><a href=\"https://github.com/z-galaxy/zbus/commit/7d2ece670a2ce2e57f23826b03eb90c8602b1978\"><code>7d2ece6</code></a> Merge pull request <a href=\"https://redirect.github.com/z-galaxy/zbus/issues/2133\">#2133</a> from HarpeLm/zb-array-from-fd-slice</li>\n<li><a href=\"https://github.com/z-galaxy/zbus/commit/fb63a7a288f42c6ce233b57499fe8af8d7d91f0c\"><code>fb63a7a</code></a> Merge pull request <a href=\"https://redirect.github.com/z-galaxy/zbus/issues/2132\">#2132</a> from HarpeLm/zv-escape-byte-array-display</li>\n<li><a href=\"https://github.com/z-galaxy/zbus/commit/cbd4ca5b59bbbcd08f53a3e36feb206ccd7846cf\"><code>cbd4ca5</code></a> 🐛 zm: Prefix the interface dispatch locals</li>\n<li><a href=\"https://github.com/z-galaxy/zbus/commit/f27382a1d6f886ccaa6ce76dfc2d08738cb2e7ba\"><code>f27382a</code></a> 🐛 zb: Convert a slice of Fds into an Array</li>\n<li><a href=\"https://github.com/z-galaxy/zbus/commit/d5ac3e0ae95bbd4f5b8a6db00843b348d443ffdb\"><code>d5ac3e0</code></a> 🐛 zb: Escape the bytes of a displayed byte string</li>\n<li><a href=\"https://github.com/z-galaxy/zbus/commit/8e705f83724d63eead6d6a5d676a2d2783c7011c\"><code>8e705f8</code></a> Merge pull request <a href=\"https://redirect.github.com/z-galaxy/zbus/issues/2130\">#2130</a> from HarpeLm/zb-connection-stats-fd-names</li>\n<li><a href=\"https://github.com/z-galaxy/zbus/commit/fb2b957be1193057e8ab52a85c36ff3959d53515\"><code>fb2b957</code></a> 📝 zb: Describe the ConnectionStats counters as the specification does</li>\n<li><a href=\"https://github.com/z-galaxy/zbus/commit/c9c52562778a1a6f06dbd7faae85fc0d24b415ce\"><code>c9c5256</code></a> 🐛 zb: Use the specified names of the ConnectionStats FD entries</li>\n<li>Additional commits viewable in <a href=\"https://github.com/z-galaxy/zbus/compare/zbus-5.19.0...zbus-6.3.0\">compare view</a></li>\n</ul>\n</details>\n<br />\n\nUpdates `windows_exe_info` from 0.4.2 to 0.5.3\n<details>\n<summary>Commits</summary>\n<ul>\n<li>See full diff in <a href=\"https://github.com/MasterOfRespawn/windows_exe_info/commits\">compare view</a></li>\n</ul>\n</details>\n<br />\n\nUpdates `hashbrown` from 0.17.1 to 0.17.2\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/rust-lang/hashbrown/releases\">hashbrown's releases</a>.</em></p>\n<blockquote>\n<h2>v0.17.2</h2>\n<h3>Changed</h3>\n<ul>\n<li>We now use <code>std::hash::RandomState</code> instead of <code>std::collections::hash_map::RandomState</code> (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/747\">#747</a>)</li>\n</ul>\n<h3>Fixed</h3>\n<ul>\n<li>Allocator no longer leaked when dropping an empty table (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/751\">#751</a>)</li>\n<li><code>ProbeSeq::move_next</code> now always uses wrapping arithmetic to avoid overflow (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/736\">#736</a>)</li>\n<li>More impls/methods not dependent on default hasher/allocator (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/732\">#732</a>)</li>\n</ul>\n<h3>Other</h3>\n<ul>\n<li>Internal <code>bucket_mask_to_capacity</code> now has a debug assertion to indicate capacity cannot be <code>usize::MAX</code> (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/745\">#745</a>)</li>\n<li>Internal <code>cfg_if!</code> implementation replaced with a <code>cfg_select!</code> shim (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/740\">#740</a>)</li>\n<li>Internal <code>invalid_mut</code> shim replaced with <code>ptr::without_provenance_mut</code> (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/739\">#739</a>)</li>\n<li>Various fixes: <code>clippy::elidable_lifetime_names</code> (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/742\">#742</a>), <code>clippy::manual_assert_eq</code>/<code>clippy::manual_assert</code> (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/729\">#729</a>), prelude imports (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/743\">#743</a>), <code>core</code> imports (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/731\">#731</a>)</li>\n<li>SIMD implementations are now tested in miri (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/755\">#755</a>)</li>\n<li>hashbrown now uses trusted publishing (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/753\">#753</a>)</li>\n<li>hashbrown is now a JOSH subtree of <code>rust-lang/rust</code> (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/754\">#754</a>)</li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/rust-lang/hashbrown/blob/main/CHANGELOG.md\">hashbrown's changelog</a>.</em></p>\n<blockquote>\n<h2><a href=\"https://github.com/rust-lang/hashbrown/compare/v0.17.1...v0.17.2\">0.17.2</a> - 2026-11-22</h2>\n<h3>Changed</h3>\n<ul>\n<li>We now use <code>std::hash::RandomState</code> instead of <code>std::collections::hash_map::RandomState</code> (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/747\">#747</a>)</li>\n</ul>\n<h3>Fixed</h3>\n<ul>\n<li>Allocator no longer leaked when dropping an empty table (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/751\">#751</a>)</li>\n<li><code>ProbeSeq::move_next</code> now always uses wrapping arithmetic to avoid overflow (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/736\">#736</a>)</li>\n<li>More impls/methods not dependent on default hasher/allocator (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/732\">#732</a>)</li>\n</ul>\n<h3>Other</h3>\n<ul>\n<li>Internal <code>bucket_mask_to_capacity</code> now has a debug assertion to indicate capacity cannot be <code>usize::MAX</code> (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/745\">#745</a>)</li>\n<li>Internal <code>cfg_if!</code> implementation replaced with a <code>cfg_select!</code> shim (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/740\">#740</a>)</li>\n<li>Internal <code>invalid_mut</code> shim replaced with <code>ptr::without_provenance_mut</code> (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/739\">#739</a>)</li>\n<li>Various fixes: <code>clippy::elidable_lifetime_names</code> (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/742\">#742</a>), <code>clippy::manual_assert_eq</code>/<code>clippy::manual_assert</code> (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/729\">#729</a>), prelude imports (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/743\">#743</a>), <code>core</code> imports (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/731\">#731</a>)</li>\n<li>SIMD implementations are now tested in miri (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/755\">#755</a>)</li>\n<li>hashbrown now uses trusted publishing (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/753\">#753</a>)</li>\n<li>hashbrown is now a JOSH subtree of <code>rust-lang/rust</code> (<a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/754\">#754</a>)</li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/rust-lang/hashbrown/commit/838464314d0fac9e797c9dc1da99e5a4c07c54ae\"><code>8384643</code></a> chore: release v0.17.2</li>\n<li><a href=\"https://github.com/rust-lang/hashbrown/commit/abb1581d701724eccccadfcfad6c66a8d227c9d8\"><code>abb1581</code></a> Merge pull request <a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/762\">#762</a> from clarfonthey/main</li>\n<li><a href=\"https://github.com/rust-lang/hashbrown/commit/699cdf7e3fa25e24d841395a8aee9141430f5afd\"><code>699cdf7</code></a> Update changelog</li>\n<li><a href=\"https://github.com/rust-lang/hashbrown/commit/f3e9f0fc110f55ca55d73d6eddc0bdf5e85eb223\"><code>f3e9f0f</code></a> Merge pull request <a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/754\">#754</a> from malezjaa/add-josh-sync</li>\n<li><a href=\"https://github.com/rust-lang/hashbrown/commit/f7bae3d165a3191d086a506ce6a39e516ffd5c67\"><code>f7bae3d</code></a> Merge pull request <a href=\"https://redirect.github.com/rust-lang/hashbrown/issues/759\">#759</a> from hashcatHitman/zizmor</li>\n<li><a href=\"https://github.com/rust-lang/hashbrown/commit/0a484921987c0cad069773e3da9f2acb9ea03a6e\"><code>0a48492</code></a> ci: Expand <code>toJson(needs)</code> in <code>env</code></li>\n<li><a href=\"https://github.com/rust-lang/hashbrown/commit/27b42840f78bdcdae5dbff2cbb986851ffeb8ff5\"><code>27b4284</code></a> ci: Document the <code>pull-requests: write</code> permission</li>\n<li><a href=\"https://github.com/rust-lang/hashbrown/commit/d3733bd0fefc2ce1fc460e89ba361c1d289423ee\"><code>d3733bd</code></a> ci: Document the <code>id-token: write</code> permission</li>\n<li><a href=\"https://github.com/rust-lang/hashbrown/commit/b5e6c666381f6ad7d9751fc0fd3ec2bc7c0962f1\"><code>b5e6c66</code></a> ci: Document the <code>contents: write</code> permission</li>\n<li><a href=\"https://github.com/rust-lang/hashbrown/commit/ac4c22f985da4a91cab1479d16e147606363e9ae\"><code>ac4c22f</code></a> ci: Disable all permissions by default</li>\n<li>Additional commits viewable in <a href=\"https://github.com/rust-lang/hashbrown/compare/v0.17.1...v0.17.2\">compare view</a></li>\n</ul>\n</details>\n<br />\n\nUpdates `bytes` from 1.12.1 to 1.12.2\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/tokio-rs/bytes/releases\">bytes's releases</a>.</em></p>\n<blockquote>\n<h2>Bytes v1.12.2</h2>\n<h1>1.12.2 (November 17th, 2026)</h1>\n<h3>Fixed</h3>\n<ul>\n<li>Fix sign extension in <code>try_get_int</code> and <code>try_get_int_le</code> (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/839\">#839</a>)</li>\n<li>Release shared reference when truncating <code>Bytes</code> to zero length (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/842\">#842</a>)</li>\n<li>Preserve buffer order in <code>Chain::chunks_vectored</code> (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/872\">#872</a>)</li>\n</ul>\n<h3>Changed</h3>\n<ul>\n<li>Inline <code>BytesMut::put_slice</code> (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/860\">#860</a>)</li>\n<li>Optimize <code>BytesMut::put</code> cold reuse path (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/866\">#866</a>)</li>\n<li>Only reserve in <code>BytesMut::put</code> if the source isn't contiguous (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/867\">#867</a>)</li>\n<li>Specialize <code>BytesMut::extend&lt;u8&gt;</code> when it is <code>Vec</code>-backed (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/829\">#829</a>)</li>\n<li>Inline <code>BytesMut</code>'s specialized <code>BufMut</code> methods and add <code>put_u8</code> fast paths (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/850\">#850</a>)</li>\n<li>Improve performance of <code>Writer::write_all</code> and <code>BytesMut::put_bytes</code> (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/871\">#871</a>)</li>\n<li>Assert <code>nbytes &lt;= 8</code> in <code>sign_extend</code> (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/862\">#862</a>)</li>\n<li>Simplify shared alignment assertions (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/841\">#841</a>)</li>\n<li>Raise minimum <code>serde</code> version to 1.0.70 (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/863\">#863</a>)</li>\n</ul>\n<h3>Documented</h3>\n<ul>\n<li>Correct the Panics section of <code>Bytes::slice_ref</code> (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/873\">#873</a>)</li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/tokio-rs/bytes/blob/master/CHANGELOG.md\">bytes's changelog</a>.</em></p>\n<blockquote>\n<h1>1.12.2 (November 17th, 2026)</h1>\n<h3>Fixed</h3>\n<ul>\n<li>Fix sign extension in <code>try_get_int</code> and <code>try_get_int_le</code> (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/839\">#839</a>)</li>\n<li>Release shared reference when truncating <code>Bytes</code> to zero length (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/842\">#842</a>)</li>\n<li>Preserve buffer order in <code>Chain::chunks_vectored</code> (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/872\">#872</a>)</li>\n</ul>\n<h3>Changed</h3>\n<ul>\n<li>Inline <code>BytesMut::put_slice</code> (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/860\">#860</a>)</li>\n<li>Optimize <code>BytesMut::put</code> cold reuse path (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/866\">#866</a>)</li>\n<li>Only reserve in <code>BytesMut::put</code> if the source isn't contiguous (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/867\">#867</a>)</li>\n<li>Specialize <code>BytesMut::extend&lt;u8&gt;</code> when it is <code>Vec</code>-backed (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/829\">#829</a>)</li>\n<li>Inline <code>BytesMut</code>'s specialized <code>BufMut</code> methods and add <code>put_u8</code> fast paths (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/850\">#850</a>)</li>\n<li>Improve performance of <code>Writer::write_all</code> and <code>BytesMut::put_bytes</code> (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/871\">#871</a>)</li>\n<li>Assert <code>nbytes &lt;= 8</code> in <code>sign_extend</code> (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/862\">#862</a>)</li>\n<li>Simplify shared alignment assertions (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/841\">#841</a>)</li>\n<li>Raise minimum <code>serde</code> version to 1.0.70 (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/863\">#863</a>)</li>\n</ul>\n<h3>Documented</h3>\n<ul>\n<li>Correct the Panics section of <code>Bytes::slice_ref</code> (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/873\">#873</a>)</li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/tokio-rs/bytes/commit/67edc2b999d669eb4f471aff576e213dbcb58871\"><code>67edc2b</code></a> Release bytes v1.12.2 (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/875\">#875</a>)</li>\n<li><a href=\"https://github.com/tokio-rs/bytes/commit/4ddf0fc968f9a4f5a7a74ae2e3cf21491e8c13a7\"><code>4ddf0fc</code></a> Improve perfromance in some hotspots (updated) (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/871\">#871</a>)</li>\n<li><a href=\"https://github.com/tokio-rs/bytes/commit/847ea1b51a48da779fd4ce3d79583764243e5fc4\"><code>847ea1b</code></a> Preserve buffer order in Chain::chunks_vectored (updated) (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/872\">#872</a>)</li>\n<li><a href=\"https://github.com/tokio-rs/bytes/commit/ba7d140b4b1b5cd8122951de180070901d1ee2aa\"><code>ba7d140</code></a> docs: correct the Panics section on Bytes::slice_ref (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/873\">#873</a>)</li>\n<li><a href=\"https://github.com/tokio-rs/bytes/commit/f2cf483f13c9956a0f24ce2b7527f2318b0c8a2c\"><code>f2cf483</code></a> Assert nbytes &lt;= 8 in sign_extend (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/832\">#832</a>) (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/862\">#862</a>)</li>\n<li><a href=\"https://github.com/tokio-rs/bytes/commit/b3562366c9598bfc1e5cf9ea6655acfcdd890ff7\"><code>b356236</code></a> Inline <code>BytesMut</code>'s specialized <code>BufMut</code> methods and add <code>put_u8</code> fast paths ...</li>\n<li><a href=\"https://github.com/tokio-rs/bytes/commit/07f09985e9ebdda4a57b2cd5ce2281d4e503dcae\"><code>07f0998</code></a> test: cover excluded start bound in Bytes::slice (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/864\">#864</a>)</li>\n<li><a href=\"https://github.com/tokio-rs/bytes/commit/e0cdab7e085592d238730bcab01c943043d71600\"><code>e0cdab7</code></a> Specialize <code>BytesMut::extend\\&lt;u8&gt;</code> when its Vec-backed (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/829\">#829</a>)</li>\n<li><a href=\"https://github.com/tokio-rs/bytes/commit/78a325347d7e8377d60313f3b09a55715543fbb0\"><code>78a3253</code></a> Only call reserve if the src isn't contiguous (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/867\">#867</a>)</li>\n<li><a href=\"https://github.com/tokio-rs/bytes/commit/67791d982d9e271fb60d8dd27a18609a712ff8a0\"><code>67791d9</code></a> ci: update nightly to nightly-2026-11-08 (<a href=\"https://redirect.github.com/tokio-rs/bytes/issues/869\">#869</a>)</li>\n<li>Additional commits viewable in <a href=\"https://github.com/tokio-rs/bytes/compare/v1.12.1...v1.12.2\">compare view</a></li>\n</ul>\n</details>\n<br />\n\nUpdates `anyhow` from 1.0.104 to 1.0.105\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/dtolnay/anyhow/releases\">anyhow's releases</a>.</em></p>\n<blockquote>\n<h2>1.0.105</h2>\n<ul>\n<li>Refer to Err by absolute path in ensure! (<a href=\"https://redirect.github.com/dtolnay/anyhow/issues/467\">#467</a>, thanks <a href=\"https://github.com/patrick-immometrica\"><code>@​patrick-immometrica</code></a>)</li>\n<li>Make reallocated boxed errors downcastable (<a href=\"https://redirect.github.com/dtolnay/anyhow/issues/468\">#468</a>, thanks <a href=\"https://github.com/patrick-immometrica\"><code>@​patrick-immometrica</code></a>)</li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/dtolnay/anyhow/commit/c89c9b82b155f701a20eb4a9d3609ad09df5a62f\"><code>c89c9b8</code></a> Release 1.0.105</li>\n<li><a href=\"https://github.com/dtolnay/anyhow/commit/48504309abf93bc8b7357bd07d630f6f6f56c9f2\"><code>4850430</code></a> Merge pull request <a href=\"https://redirect.github.com/dtolnay/anyhow/issues/467\">#467</a> from patrick-immometrica/ensure-err-path</li>\n<li><a href=\"https://github.com/dtolnay/anyhow/commit/3503a2c85e6370a66e96ee47d2c471c2c447adb3\"><code>3503a2c</code></a> Touch up PR 468</li>\n<li><a href=\"https://github.com/dtolnay/anyhow/commit/90d3b9c7aa16d7550136b0cca763c70cd76fd19d\"><code>90d3b9c</code></a> Format PR 468 with rustfmt</li>\n<li><a href=\"https://github.com/dtolnay/anyhow/commit/1c8e613b215c626ef584b326984e1e525b824af7\"><code>1c8e613</code></a> Merge pull request <a href=\"https://redirect.github.com/dtolnay/anyhow/issues/468\">#468</a> from patrick-immometrica/boxed-reallocate</li>\n<li><a href=\"https://github.com/dtolnay/anyhow/commit/dd0c0a655a214add8fc986df34ea3823468fa4fb\"><code>dd0c0a6</code></a> Pull in trybuild parallel frontend fix</li>\n<li><a href=\"https://github.com/dtolnay/anyhow/commit/b55388bd747e72a2886af4d7966c3f5532339bfe\"><code>b55388b</code></a> Make reallocated boxed errors downcastable</li>\n<li><a href=\"https://github.com/dtolnay/anyhow/commit/7a8cc5264864eda8081fb79109e96be48996df0a\"><code>7a8cc52</code></a> Refer to Err by absolute path in ensure!</li>\n<li><a href=\"https://github.com/dtolnay/anyhow/commit/87c8571326d60b90391d0555c9675b5ac6f044b1\"><code>87c8571</code></a> Update ui test suite to nightly-2026-11-03</li>\n<li><a href=\"https://github.com/dtolnay/anyhow/commit/bb1b0f9af0f645d5fdf1ac63a1fcbf3975ee452c\"><code>bb1b0f9</code></a> Update ui test suite to nightly-2026-10-25</li>\n<li>Additional commits viewable in <a href=\"https://github.com/dtolnay/anyhow/compare/1.0.104...1.0.105\">compare view</a></li>\n</ul>\n</details>\n<br />\n\nUpdates `url` from 2.5.8 to 2.5.9\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/servo/rust-url/commit/ad1c66cbff6e318393d872641e30589ff9687b9c\"><code>ad1c66c</code></a> Bump url to 2.5.9 and form_urlencoded to 1.2.3 (<a href=\"https://redirect.github.com/servo/rust-url/issues/1188\">#1188</a>)</li>\n<li><a href=\"https://github.com/servo/rust-url/commit/33b9b8924168a34d75cbb5caace5e74706647be4\"><code>33b9b89</code></a> Reject backslashes in port state for non-special URLs (<a href=\"https://redirect.github.com/servo/rust-url/issues/1161\">#1161</a>)</li>\n<li><a href=\"https://github.com/servo/rust-url/commit/e219288fc2702301803e72f7efb66d3c5c25c980\"><code>e219288</code></a> Fix quadratic parsing of <code>..</code> segments after a long authority (<a href=\"https://redirect.github.com/servo/rust-url/issues/1187\">#1187</a>)</li>\n<li><a href=\"https://github.com/servo/rust-url/commit/e9613c33733ef33015964ec7c1399961469983c8\"><code>e9613c3</code></a> Follow the URL Standard for the origin of <code>blob:</code> URLs (<a href=\"https://redirect.github.com/servo/rust-url/issues/1186\">#1186</a>)</li>\n<li><a href=\"https://github.com/servo/rust-url/commit/bcf5a2a98986dd5dfb252d3e977d2da380b09fda\"><code>bcf5a2a</code></a> docs: include file in set_scheme special scheme list (<a href=\"https://redirect.github.com/servo/rust-url/issues/1183\">#1183</a>)</li>\n<li><a href=\"https://github.com/servo/rust-url/commit/13b385b299238306d2601ddc1c0043afcd2f2046\"><code>13b385b</code></a> fix: prevent panic in Serializer::for_suffix by adjusting start_position (<a href=\"https://redirect.github.com/servo/rust-url/issues/1172\">#1172</a>)</li>\n<li><a href=\"https://github.com/servo/rust-url/commit/cad4a844d8de6100f18b0ca17603ac3866a13c1f\"><code>cad4a84</code></a> ci: pin zerovec-derive for the Rust 1.82 job (<a href=\"https://redirect.github.com/servo/rust-url/issues/1171\">#1171</a>)</li>\n<li><a href=\"https://github.com/servo/rust-url/commit/0a85e5e3dee27e6c7d83d4cc883718c4092364e2\"><code>0a85e5e</code></a> Update IdnaTestV2.txt to Unicode 18 (<a href=\"https://redirect.github.com/servo/rust-url/issues/1169\">#1169</a>)</li>\n<li><a href=\"https://github.com/servo/rust-url/commit/00a6ce58d02f4e0d43c5ca0702c0bedb8b1ebf3a\"><code>00a6ce5</code></a> Fix hostname preservation in file: URLs that contain drive letters (<a href=\"https://redirect.github.com/servo/rust-url/issues/1127\">#1127</a>)</li>\n<li><a href=\"https://github.com/servo/rust-url/commit/25137be1fc1d35cc8ea7d43fc0a02166b023a483\"><code>25137be</code></a> fix percent-encode of caret in path (<a href=\"https://redirect.github.com/servo/rust-url/issues/1140\">#1140</a>) (<a href=\"https://redirect.github.com/servo/rust-url/issues/1141\">#1141</a>)</li>\n<li>Additional commits viewable in <a href=\"https://github.com/servo/rust-url/compare/v2.5.8...v2.5.9\">compare view</a></li>\n</ul>\n</details>\n<br />\n\nUpdates `rand` from 0.10.3 to 0.10.4\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/rust-random/rand/blob/master/CHANGELOG.md\">rand's changelog</a>.</em></p>\n<blockquote>\n<h2>[0.10.4] — 2026-11-15</h2>\n<h3>Fixes</h3>\n<ul>\n<li>Fix possible panic due to sampling a deserialized <code>Uniform&lt;Duration&gt;</code> (<a href=\"https://redirect.github.com/rust-random/rand/issues/1841\">#1841</a>)</li>\n</ul>\n<p><a href=\"https://redirect.github.com/rust-random/rand/issues/1841\">#1841</a>: <a href=\"https://redirect.github.com/rust-random/rand/pull/1841\">rust-random/rand#1841</a></p>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/rust-random/rand/commit/c03e547d051fee1e7c8b1217ff04b11bf0ea5138\"><code>c03e547</code></a> Rand 0.10.4: reject validate UniformDuration sampler state during deserializa...</li>\n<li><a href=\"https://github.com/rust-random/rand/commit/d1cbc134a1d039cf4680b82835ac008f172c3dee\"><code>d1cbc13</code></a> Document StdRng / ThreadRng duplication concerns (<a href=\"https://redirect.github.com/rust-random/rand/issues/1844\">#1844</a>)</li>\n<li>See full diff in <a href=\"https://github.com/rust-random/rand/compare/0.10.3...0.10.4\">compare view</a></li>\n</ul>\n</details>\n<br />\n\nUpdates `uptime_lib` from 0.3.1 to 0.3.2\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/itchyny/uptime-rs/releases\">uptime_lib's releases</a>.</em></p>\n<blockquote>\n<h2>Release v0.3.2</h2>\n<ul>\n<li>Fix panic on BSD-like systems when the clock is set before boot time.</li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/itchyny/uptime-rs/commit/ee4008a718311cddfd20599d73367400445294de\"><code>ee4008a</code></a> bump up version to 0.3.2</li>\n<li><a href=\"https://github.com/itchyny/uptime-rs/commit/6d337060f3b8111507fbae559c47e542b7808508\"><code>6d33706</code></a> publish the crate to crates.io via trusted publishing on release</li>\n<li><a href=\"https://github.com/itchyny/uptime-rs/commit/1e9e872e74f929d73bfd917ee5f1983f01ac4ecf\"><code>1e9e872</code></a> lock GitHub Actions dependencies</li>\n<li><a href=\"https://github.com/itchyny/uptime-rs/commit/6012658dad46f02f96dee43e8ce561fc4adb2e82\"><code>6012658</code></a> improve README formatting and links</li>\n<li><a href=\"https://github.com/itchyny/uptime-rs/commit/9f8697df3aa2a3be5aea6b2f27203d74067fe735\"><code>9f8697d</code></a> update copyright year in LICENSE</li>\n<li><a href=\"https://github.com/itchyny/uptime-rs/commit/e3e2a5fedb3b1b9c530b9a1375cb368ed6e09ab0\"><code>e3e2a5f</code></a> update dependencies</li>\n<li><a href=\"https://github.com/itchyny/uptime-rs/commit/651195b0b30ee96bd86ac217323e7bbf39769555\"><code>651195b</code></a> build all targets per os in one job and create release with checksums</li>\n<li><a href=\"https://github.com/itchyny/uptime-rs/commit/930c34ecf331ddf5727140a10ea956ce632ae9df\"><code>930c34e</code></a> add Cargo.lock to the repository</li>\n<li><a href=\"https://github.com/itchyny/uptime-rs/commit/a159b6ffaad3fd19d8322e050da92ff13baac431\"><code>a159b6f</code></a> use cargo to extract and replace version in Makefile</li>\n<li><a href=\"https://github.com/itchyny/uptime-rs/commit/32fd3fd7cb06325c84e196df0cd3205ae4212b39\"><code>32fd3fd</code></a> fix panic on BSD-like systems when the clock is set before boot time</li>\n<li>See full diff in <a href=\"https://github.com/itchyny/uptime-rs/compare/v0.3.1...v0.3.2\">compare view</a></li>\n</ul>\n</details>\n<br />\n\nUpdates `keyring-core` from 1.0.1 to 1.1.0\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/open-source-cooperative/keyring-core/releases\">keyring-core's releases</a>.</em></p>\n<blockquote>\n<h2>v1.1.0: add named stores and store-specific entry creation</h2>\n<p>This release brings a feature that solves a lot of reported difficulties using keyring in plugins, sandboxed environments, and migration scenarios: the ability to have multiple stores active without using the store-specific APIs. There are new <code>Entry</code> methods for this:</p>\n<ul>\n<li><code>Entry::new_in_store</code>/<code>Entry::new_in_store_with_modifiers</code> which take a credential store argument and create the requested credential in that store.</li>\n<li><code>Entry::new_in_named_store</code>/<code>Entry::new_in_named_store_with_modifiers</code> which take a named credential store and create the the requested credential in that store.</li>\n</ul>\n<p>(These latter two take advantage of new entries <code>add_named_store</code> and <code>drop_named_store</code> which associate/disassociate a name with a credential store.)</p>\n<p>With these additions, it's easy for developers to build their app (or plugin) with connectors to multiple credential stores and then specify at runtime which of those stores they want to use for which credentials.</p>\n<h2>What's Changed</h2>\n<ul>\n<li>Let the pinned zizmor-action choose the zizmor version by <a href=\"https://github.com/LucaCappelletti94\"><code>@​LucaCappelletti94</code></a> in <a href=\"https://redirect.github.com/open-source-cooperative/keyring-core/pull/30\">open-source-cooperative/keyring-core#30</a></li>\n<li>Publish without re-running CI in the release workflow by <a href=\"https://github.com/LucaCappelletti94\"><code>@​LucaCappelletti94</code></a> in <a href=\"https://redirect.github.com/open-source-cooperative/keyring-core/pull/31\">open-source-cooperative/keyring-core#31</a></li>\n<li>Add designated and named stores. by <a href=\"https://github.com/brotskydotcom\"><code>@​brotskydotcom</code></a> in <a href=\"https://redirect.github.com/open-source-cooperative/keyring-core/pull/28\">open-source-cooperative/keyring-core#28</a></li>\n<li>Add a ci-success job and name the semver job cargo-semver by <a href=\"https://github.com/LucaCappelletti94\"><code>@​LucaCappelletti94</code></a> in <a href=\"https://redirect.github.com/open-source-cooperative/keyring-core/pull/33\">open-source-cooperative/keyring-core#33</a></li>\n<li>Report test coverage to Codecov by <a href=\"https://github.com/LucaCappelletti94\"><code>@​LucaCappelletti94</code></a> in <a href=\"https://redirect.github.com/open-source-cooperative/keyring-core/pull/34\">open-source-cooperative/keyring-core#34</a></li>\n<li>Require docs on public items in the docs check by <a href=\"https://github.com/LucaCappelletti94\"><code>@​LucaCappelletti94</code></a> in <a href=\"https://redirect.github.com/open-source-cooperative/keyring-core/pull/32\">open-source-cooperative/keyring-core#32</a></li>\n<li>Update docs and examples. by <a href=\"https://github.com/brotskydotcom\"><code>@​brotskydotcom</code></a> in <a href=\"https://redirect.github.com/open-source-cooperative/keyring-core/pull/40\">open-source-cooperative/keyring-core#40</a></li>\n</ul>\n<p><strong>Full Changelog</strong>: <a href=\"https://github.com/open-source-cooperative/keyring-core/compare/v1.0.1...v1.1.0\">https://github.com/open-source-cooperative/keyring-core/compare/v1.0.1...v1.1.0</a></p>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/open-source-cooperative/keyring-core/commit/7cc9023d4241217b5de010a15abfa08321d60b12\"><code>7cc9023</code></a> Update docs and examples. (<a href=\"https://redirect.github.com/open-source-cooperative/keyring-core/issues/40\">#40</a>)</li>\n<li><a href=\"https://github.com/open-source-cooperative/keyring-core/commit/2b2b3fd9f03db61e8cba1d55a22a789d6844897a\"><code>2b2b3fd</code></a> Merge branch 'main' into named-stores-collateral</li>\n<li><a href=\"https://github.com/open-source-cooperative/keyring-core/commit/9ca0468e9b61663124e6ed0114778cdb5208c2e7\"><code>9ca0468</code></a> Fix per review comments.</li>\n<li><a href=\"https://github.com/open-source-cooperative/keyring-core/commit/787aa7e3b7b3690b3243c16a3efb0b97d97224b7\"><code>787aa7e</code></a> Update docs and examples.</li>\n<li><a href=\"https://github.com/open-source-cooperative/keyring-core/commit/1871341...\n\n_Description has been truncated_",
+      "url": "https://github.com/WoggleSL/woggle/pull/2",
+      "createdAt": "2026-11-29T20:59:07Z",
+      "updatedAt": "2026-11-30T13:11:30Z",
+      "mergedAt": "2026-11-30T13:11:20Z",
+      "closedAt": "2026-11-30T13:11:20Z",
+      "base": "main",
+      "head": "dependabot/cargo/main/rust-dependencies-802f41149a",
+      "additions": 231,
+      "deletions": 187,
+      "changedFiles": 2,
+      "author": {
+        "login": "dependabot",
+        "avatar": "https://avatars.githubusercontent.com/in/29110?s=64&v=4"
+      },
+      "labels": [
+        {
+          "name": "dependencies",
+          "color": "0366d6"
+        },
+        {
+          "name": "rust",
+          "color": "000000"
+        }
+      ],
+      "closes": [],
+      "files": [
+        {
+          "path": "Cargo.lock",
+          "additions": 230,
+          "deletions": 186,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "data/Cargo.toml",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        }
+      ],
+      "checks": null
+    },
+    {
+      "repo": "woggle",
+      "number": 1,
+      "title": "build(deps): bump the github-actions group with 2 updates",
+      "state": "MERGED",
+      "draft": false,
+      "body": "Bumps the github-actions group with 2 updates: [actions/upload-artifact](https://github.com/actions/upload-artifact) and [actions/download-artifact](https://github.com/actions/download-artifact).\n\nUpdates `actions/upload-artifact` from 4 to 7\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/actions/upload-artifact/releases\">actions/upload-artifact's releases</a>.</em></p>\n<blockquote>\n<h2>v7.0.0</h2>\n<h2>v7 What's new</h2>\n<h3>Direct Uploads</h3>\n<p>Adds support for uploading single files directly (unzipped). Callers can set the new <code>archive</code> parameter to <code>false</code> to skip zipping the file during upload. Right now, we only support single files. The action will fail if the glob passed resolves to multiple files. The <code>name</code> parameter is also ignored with this setting. Instead, the name of the artifact will be the name of the uploaded file.</p>\n<h3>ESM</h3>\n<p>To support new versions of the <code>@actions/*</code> packages, we've upgraded the package to ESM.</p>\n<h2>What's Changed</h2>\n<ul>\n<li>Add proxy integration test by <a href=\"https://github.com/Link\"><code>@​Link</code></a>- in <a href=\"https://redirect.github.com/actions/upload-artifact/pull/754\">actions/upload-artifact#754</a></li>\n<li>Upgrade the module to ESM and bump dependencies by <a href=\"https://github.com/danwkennedy\"><code>@​danwkennedy</code></a> in <a href=\"https://redirect.github.com/actions/upload-artifact/pull/762\">actions/upload-artifact#762</a></li>\n<li>Support direct file uploads by <a href=\"https://github.com/danwkennedy\"><code>@​danwkennedy</code></a> in <a href=\"https://redirect.github.com/actions/upload-artifact/pull/764\">actions/upload-artifact#764</a></li>\n</ul>\n<h2>New Contributors</h2>\n<ul>\n<li><a href=\"https://github.com/Link\"><code>@​Link</code></a>- made their first contribution in <a href=\"https://redirect.github.com/actions/upload-artifact/pull/754\">actions/upload-artifact#754</a></li>\n</ul>\n<p><strong>Full Changelog</strong>: <a href=\"https://github.com/actions/upload-artifact/compare/v6...v7.0.0\">https://github.com/actions/upload-artifact/compare/v6...v7.0.0</a></p>\n<h2>v6.0.0</h2>\n<h2>v6 - What's new</h2>\n<blockquote>\n<p>[!IMPORTANT]\nactions/upload-artifact@v6 now runs on Node.js 24 (<code>runs.using: node24</code>) and requires a minimum Actions Runner version of 2.327.1. If you are using self-hosted runners, ensure they are updated before upgrading.</p>\n</blockquote>\n<h3>Node.js 24</h3>\n<p>This release updates the runtime to Node.js 24. v5 had preliminary support for Node.js 24, however this action was by default still running on Node.js 20. Now this action by default will run on Node.js 24.</p>\n<h2>What's Changed</h2>\n<ul>\n<li>Upload Artifact Node 24 support by <a href=\"https://github.com/salmanmkc\"><code>@​salmanmkc</code></a> in <a href=\"https://redirect.github.com/actions/upload-artifact/pull/719\">actions/upload-artifact#719</a></li>\n<li>fix: update <code>@​actions/artifact</code> for Node.js 24 punycode deprecation by <a href=\"https://github.com/salmanmkc\"><code>@​salmanmkc</code></a> in <a href=\"https://redirect.github.com/actions/upload-artifact/pull/744\">actions/upload-artifact#744</a></li>\n<li>prepare release v6.0.0 for Node.js 24 support by <a href=\"https://github.com/salmanmkc\"><code>@​salmanmkc</code></a> in <a href=\"https://redirect.github.com/actions/upload-artifact/pull/745\">actions/upload-artifact#745</a></li>\n</ul>\n<p><strong>Full Changelog</strong>: <a href=\"https://github.com/actions/upload-artifact/compare/v5.0.0...v6.0.0\">https://github.com/actions/upload-artifact/compare/v5.0.0...v6.0.0</a></p>\n<h2>v5.0.0</h2>\n<h2>What's Changed</h2>\n<p><strong>BREAKING CHANGE:</strong> this update supports Node <code>v24.x</code>. This is not a breaking change per-se but we're treating it as such.</p>\n<ul>\n<li>Update README.md by <a href=\"https://github.com/GhadimiR\"><code>@​GhadimiR</code></a> in <a href=\"https://redirect.github.com/actions/upload-artifact/pull/681\">actions/upload-artifact#681</a></li>\n<li>Update README.md by <a href=\"https://github.com/nebuk89\"><code>@​nebuk89</code></a> in <a href=\"https://redirect.github.com/actions/upload-artifact/pull/712\">actions/upload-artifact#712</a></li>\n<li>Readme: spell out the first use of GHES by <a href=\"https://github.com/danwkennedy\"><code>@​danwkennedy</code></a> in <a href=\"https://redirect.github.com/actions/upload-artifact/pull/727\">actions/upload-artifact#727</a></li>\n<li>Update GHES guidance to include reference to Node 20 version by <a href=\"https://github.com/patrikpolyak\"><code>@​patrikpolyak</code></a> in <a href=\"https://redirect.github.com/actions/upload-artifact/pull/725\">actions/upload-artifact#725</a></li>\n<li>Bump <code>@actions/artifact</code> to <code>v4.0.0</code></li>\n<li>Prepare <code>v5.0.0</code> by <a href=\"https://github.com/danwkennedy\"><code>@​danwkennedy</code></a> in <a href=\"https://redirect.github.com/actions/upload-artifact/pull/734\">actions/upload-artifact#734</a></li>\n</ul>\n<!-- raw HTML omitted -->\n</blockquote>\n<p>... (truncated)</p>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/actions/upload-artifact/commit/cf430e030ddbb5b0abf93d22962f4752f3646cd9\"><code>cf430e0</code></a> Merge pull request <a href=\"https://redirect.github.com/actions/upload-artifact/issues/822\">#822</a> from actions/tunc-d-prepare-upload-v7-0-2</li>\n<li><a href=\"https://github.com/actions/upload-artifact/commit/c2acdedd35a8824a1552c7137f8c18288c3ea469\"><code>c2acded</code></a> chore: prepare v7.0.2 release</li>\n<li><a href=\"https://github.com/actions/upload-artifact/commit/4687c1bbaa0a58abb517d90b4bbade6754c80c1a\"><code>4687c1b</code></a> Merge pull request <a href=\"https://redirect.github.com/actions/upload-artifact/issues/821\">#821</a> from actions/tunc-d-upload-artifact-package-bump</li>\n<li><a href=\"https://github.com/actions/upload-artifact/commit/8cbe1bebdb858105d8fdd88f81404d4de4595719\"><code>8cbe1be</code></a> Bump <code>@​actions/artifact</code> to 6.3.1</li>\n<li><a href=\"https://github.com/actions/upload-artifact/commit/043fb46d1a93c77aae656e7c1c64a875d1fc6a0a\"><code>043fb46</code></a> Merge pull request <a href=\"https://redirect.github.com/actions/upload-artifact/issues/797\">#797</a> from actions/yacaovsnc/update-dependency</li>\n<li><a href=\"https://github.com/actions/upload-artifact/commit/634250c1388765ea7ed0f053e636f1f399000b94\"><code>634250c</code></a> Include changes in typespec/ts-http-runtime 0.3.5</li>\n<li><a href=\"https://github.com/actions/upload-artifact/commit/e454baaac2be505c9450e11b8f3215c6fc023ce8\"><code>e454baa</code></a> Readme: bump all the example versions to v7 (<a href=\"https://redirect.github.com/actions/upload-artifact/issues/796\">#796</a>)</li>\n<li><a href=\"https://github.com/actions/upload-artifact/commit/74fad66b98a6d799dc004d3353ccd0e6f6b2530e\"><code>74fad66</code></a> Update the readme with direct upload details (<a href=\"https://redirect.github.com/actions/upload-artifact/issues/795\">#795</a>)</li>\n<li><a href=\"https://github.com/actions/upload-artifact/commit/bbbca2ddaa5d8feaa63e36b76fdaad77386f024f\"><code>bbbca2d</code></a> Support direct file uploads (<a href=\"https://redirect.github.com/actions/upload-artifact/issues/764\">#764</a>)</li>\n<li><a href=\"https://github.com/actions/upload-artifact/commit/589182c5a4cec8920b8c1bce3e2fab1c97a02296\"><code>589182c</code></a> Upgrade the module to ESM and bump dependencies (<a href=\"https://redirect.github.com/actions/upload-artifact/issues/762\">#762</a>)</li>\n<li>Additional commits viewable in <a href=\"https://github.com/actions/upload-artifact/compare/v4...v7\">compare view</a></li>\n</ul>\n</details>\n<br />\n\nUpdates `actions/download-artifact` from 4 to 8\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/actions/download-artifact/releases\">actions/download-artifact's releases</a>.</em></p>\n<blockquote>\n<h2>v8.0.0</h2>\n<h2>v8 - What's new</h2>\n<blockquote>\n<p>[!IMPORTANT]\nactions/download-artifact@v8 has been migrated to an ESM module. This should be transparent to the caller but forks might need to make significant changes.</p>\n</blockquote>\n<blockquote>\n<p>[!IMPORTANT]\nHash mismatches will now error by default. Users can override this behavior with a setting change (see below).</p>\n</blockquote>\n<h3>Direct downloads</h3>\n<p>To support direct uploads in <code>actions/upload-artifact</code>, the action will no longer attempt to unzip all downloaded files. Instead, the action checks the <code>Content-Type</code> header ahead of unzipping and skips non-zipped files. Callers wishing to download a zipped file as-is can also set the new <code>skip-decompress</code> parameter to <code>true</code>.</p>\n<h3>Enforced checks (breaking)</h3>\n<p>A previous release introduced digest checks on the download. If a download hash didn't match the expected hash from the server, the action would log a warning. Callers can now configure the behavior on mismatch with the <code>digest-mismatch</code> parameter. To be secure by default, we are now defaulting the behavior to <code>error</code> which will fail the workflow run.</p>\n<h3>ESM</h3>\n<p>To support new versions of the @actions/* packages, we've upgraded the package to ESM.</p>\n<h2>What's Changed</h2>\n<ul>\n<li>Don't attempt to un-zip non-zipped downloads by <a href=\"https://github.com/danwkennedy\"><code>@​danwkennedy</code></a> in <a href=\"https://redirect.github.com/actions/download-artifact/pull/460\">actions/download-artifact#460</a></li>\n<li>Add a setting to specify what to do on hash mismatch and default it to <code>error</code> by <a href=\"https://github.com/danwkennedy\"><code>@​danwkennedy</code></a> in <a href=\"https://redirect.github.com/actions/download-artifact/pull/461\">actions/download-artifact#461</a></li>\n</ul>\n<p><strong>Full Changelog</strong>: <a href=\"https://github.com/actions/download-artifact/compare/v7...v8.0.0\">https://github.com/actions/download-artifact/compare/v7...v8.0.0</a></p>\n<h2>v7.0.0</h2>\n<h2>v7 - What's new</h2>\n<blockquote>\n<p>[!IMPORTANT]\nactions/download-artifact@v7 now runs on Node.js 24 (<code>runs.using: node24</code>) and requires a minimum Actions Runner version of 2.327.1. If you are using self-hosted runners, ensure they are updated before upgrading.</p>\n</blockquote>\n<h3>Node.js 24</h3>\n<p>This release updates the runtime to Node.js 24. v6 had preliminary support for Node 24, however this action was by default still running on Node.js 20. Now this action by default will run on Node.js 24.</p>\n<h2>What's Changed</h2>\n<ul>\n<li>Update GHES guidance to include reference to Node 20 version by <a href=\"https://github.com/patrikpolyak\"><code>@​patrikpolyak</code></a> in <a href=\"https://redirect.github.com/actions/download-artifact/pull/440\">actions/download-artifact#440</a></li>\n<li>Download Artifact Node24 support by <a href=\"https://github.com/salmanmkc\"><code>@​salmanmkc</code></a> in <a href=\"https://redirect.github.com/actions/download-artifact/pull/415\">actions/download-artifact#415</a></li>\n<li>fix: update <code>@​actions/artifact</code> to fix Node.js 24 punycode deprecation by <a href=\"https://github.com/salmanmkc\"><code>@​salmanmkc</code></a> in <a href=\"https://redirect.github.com/actions/download-artifact/pull/451\">actions/download-artifact#451</a></li>\n<li>prepare release v7.0.0 for Node.js 24 support by <a href=\"https://github.com/salmanmkc\"><code>@​salmanmkc</code></a> in <a href=\"https://redirect.github.com/actions/download-artifact/pull/452\">actions/download-artifact#452</a></li>\n</ul>\n<h2>New Contributors</h2>\n<ul>\n<li><a href=\"https://github.com/patrikpolyak\"><code>@​patrikpolyak</code></a> made their first contribution in <a href=\"https://redirect.github.com/actions/download-artifact/pull/440\">actions/download-artifact#440</a></li>\n<li><a href=\"https://github.com/salmanmkc\"><code>@​salmanmkc</code></a> made their first contribution in <a href=\"https://redirect.github.com/actions/download-artifact/pull/415\">actions/download-artifact#415</a></li>\n</ul>\n<p><strong>Full Changelog</strong>: <a href=\"https://github.com/actions/download-artifact/compare/v6.0.0...v7.0.0\">https://github.com/actions/download-artifact/compare/v6.0.0...v7.0.0</a></p>\n<h2>v6.0.0</h2>\n<!-- raw HTML omitted -->\n</blockquote>\n<p>... (truncated)</p>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/actions/download-artifact/commit/9000827ccba6bdab643e8b6fd33ac0654aef8333\"><code>9000827</code></a> Merge pull request <a href=\"https://redirect.github.com/actions/download-artifact/issues/493\">#493</a> from actions/tunc-d-prepare-download-v8-0-2</li>\n<li><a href=\"https://github.com/actions/download-artifact/commit/e455989ae00f5bdd4054f05d3e972c6bf8a62dc5\"><code>e455989</code></a> Prepare download-artifact v8.0.2</li>\n<li><a href=\"https://github.com/actions/download-artifact/commit/a00b90c4a2f01d73a8c89552caabca6ea3b43137\"><code>a00b90c</code></a> Merge pull request <a href=\"https://redirect.github.com/actions/download-artifact/issues/492\">#492</a> from actions/tunc-d-download-artifact-package-bump</li>\n<li><a href=\"https://github.com/actions/download-artifact/commit/29bb7ce6af5345aeab5bb4774ce7249ee3ccc27f\"><code>29bb7ce</code></a> Update <code>@​actions/artifact</code> to 6.3.1</li>\n<li><a href=\"https://github.com/actions/download-artifact/commit/484a0b528fb4d7bd804637ccb632e47a0e638317\"><code>484a0b5</code></a> Update the readme (<a href=\"https://redirect.github.com/actions/download-artifact/issues/473\">#473</a>)</li>\n<li><a href=\"https://github.com/actions/download-artifact/commit/3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c\"><code>3e5f45b</code></a> Add regression tests for CJK characters (<a href=\"https://redirect.github.com/actions/download-artifact/issues/471\">#471</a>)</li>\n<li><a href=\"https://github.com/actions/download-artifact/commit/e6d03f67377d4412c7aa56a8e2e4988e6ec479dd\"><code>e6d03f6</code></a> Add a regression test for artifact name + content-type mismatches (<a href=\"https://redirect.github.com/actions/download-artifact/issues/472\">#472</a>)</li>\n<li><a href=\"https://github.com/actions/download-artifact/commit/70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3\"><code>70fc10c</code></a> Merge pull request <a href=\"https://redirect.github.com/actions/download-artifact/issues/461\">#461</a> from actions/danwkennedy/digest-mismatch-behavior</li>\n<li><a href=\"https://github.com/actions/download-artifact/commit/f258da9a506b755b84a09a531814700b86ccfc62\"><code>f258da9</code></a> Add change docs</li>\n<li><a href=\"https://github.com/actions/download-artifact/commit/ccc058e5fbb0bb2352213eaec3491e117cbc4a5c\"><code>ccc058e</code></a> Fix linting issues</li>\n<li>Additional commits viewable in <a href=\"https://github.com/actions/download-artifact/compare/v4...v8\">compare view</a></li>\n</ul>\n</details>\n<br />\n\n\nDependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.\n\n[//]: # (dependabot-automerge-start)\n[//]: # (dependabot-automerge-end)\n\n---\n\n<details>\n<summary>Dependabot commands and options</summary>\n<br />\n\nYou can trigger Dependabot actions by commenting on this PR:\n- `@dependabot rebase` will rebase this PR\n- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it\n- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency\n- `@dependabot ignore <dependency name> major version` will close this group update PR and stop Dependabot creating any more for the specific dependency's major version (unless you unignore this specific dependency's major version or upgrade to it yourself)\n- `@dependabot ignore <dependency name> minor version` will close this group update PR and stop Dependabot creating any more for the specific dependency's minor version (unless you unignore this specific dependency's minor version or upgrade to it yourself)\n- `@dependabot ignore <dependency name>` will close this group update PR and stop Dependabot creating any more for the specific dependency (unless you unignore this specific dependency or upgrade to it yourself)\n- `@dependabot unignore <dependency name>` will remove all of the ignore conditions of the specified dependency\n- `@dependabot unignore <dependency name> <ignore condition>` will remove the ignore condition of the specified dependency and ignore conditions\n\n\n</details>",
+      "url": "https://github.com/WoggleSL/woggle/pull/1",
+      "createdAt": "2026-11-29T20:51:01Z",
+      "updatedAt": "2026-11-30T12:31:59Z",
+      "mergedAt": "2026-11-30T12:31:49Z",
+      "closedAt": "2026-11-30T12:31:49Z",
+      "base": "main",
+      "head": "dependabot/github_actions/main/github-actions-985357984d",
+      "additions": 2,
+      "deletions": 2,
+      "changedFiles": 1,
+      "author": {
+        "login": "dependabot",
+        "avatar": "https://avatars.githubusercontent.com/in/29110?s=64&v=4"
+      },
+      "labels": [
+        {
+          "name": "dependencies",
+          "color": "0366d6"
+        },
+        {
+          "name": "github_actions",
+          "color": "000000"
+        }
+      ],
+      "closes": [],
+      "files": [
+        {
+          "path": ".github/workflows/scoutlink-build.yml",
+          "additions": 2,
+          "deletions": 2,
+          "change": "MODIFIED"
+        }
+      ],
+      "checks": null
+    },
+    {
+      "repo": "woggle-scripts",
+      "number": 11,
+      "title": "Woggle Scripts: new name and home in WoggleSL",
+      "state": "MERGED",
+      "draft": false,
+      "body": "## What and why\n\nThe repository moved from `R3disme/Red-Scripts---Scoutlink` to `WoggleSL/woggle-scripts` and is now called **Woggle Scripts**.\n\n- `installer.yml` points to `WoggleSL/woggle-scripts`, so the generated scripts, the installer config and the guides fetch updates from the new address.\n- Clients that are already installed keep working: GitHub redirects the old address (checked for release downloads and the releases API, with redirects followed the same way mIRC, Python and curl do). They switch to the new address with this update.\n- The README credits Oppdageren's ScoutLink script, which these scripts are based on, and links to WoggleSL and Woggle.\n- The Woggle part of the installer downloads from `WoggleSL/woggle`, finds the icon under Woggle's new app id (or the old one for older source), and the launcher gets `StartupWMClass=io.github.WoggleSL.Woggle`.\n\n## How it was tested\n\n`python tools/build.py` (all generated files up to date) and `python tools/test_clients.py`: all 80 client checks pass. `installer/setup.py` compiles.\n\nMerging releases a new version to everyone.",
+      "url": "https://github.com/WoggleSL/woggle-scripts/pull/11",
+      "createdAt": "2026-12-02T12:59:27Z",
+      "updatedAt": "2026-12-02T13:00:09Z",
+      "mergedAt": "2026-12-02T13:00:09Z",
+      "closedAt": "2026-12-02T13:00:09Z",
+      "base": "main",
+      "head": "woggle-scripts",
+      "additions": 60,
+      "deletions": 52,
+      "changedFiles": 19,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [],
+      "closes": [],
+      "files": [
+        {
+          "path": "README.md",
+          "additions": 6,
+          "deletions": 2,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/hexchat/scoutlink.py",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/hexdroid/scoutlink.hex",
+          "additions": 2,
+          "deletions": 2,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/installer-config.json",
+          "additions": 5,
+          "deletions": 5,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/irssi/scoutlink.pl",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/mirc-install.txt",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/mirc/scoutlink.mrc",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/weechat/scoutlink-weechat.py",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/da.md",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/en.md",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/no.md",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/sv.md",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/da.md",
+          "additions": 7,
+          "deletions": 7,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/en.md",
+          "additions": 7,
+          "deletions": 7,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/no.md",
+          "additions": 7,
+          "deletions": 7,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/sv.md",
+          "additions": 7,
+          "deletions": 7,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "installer.yml",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "installer/setup.py",
+          "additions": 8,
+          "deletions": 4,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "tools/testircd.py",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        }
+      ],
+      "checks": {
+        "state": "SUCCESS",
+        "items": [
+          {
+            "name": "scripts",
+            "result": "SUCCESS",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46886725659/job/143479763054"
+          },
+          {
+            "name": "installers",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46886725659/job/143479866753"
+          },
+          {
+            "name": "release",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46886725659/job/143479868143"
+          }
+        ]
+      }
+    },
+    {
+      "repo": "woggle-scripts",
+      "number": 10,
+      "title": "Woggle v1.0.0: ikke lenger testversjon",
+      "state": "MERGED",
+      "draft": false,
+      "body": "Woggle er sluppet som v1.0.0 (vanlig release, ikke pre-release). Fjerner «test» fra Woggle-tekstene i installer.yml, installasjonsprogrammet og README på alle fire språk. Den er fortsatt privat og krever tilgang. docs/ er bygget på nytt; test_clients.py: 80/80.",
+      "url": "https://github.com/WoggleSL/woggle-scripts/pull/10",
+      "createdAt": "2026-12-01T09:49:37Z",
+      "updatedAt": "2026-12-01T10:02:47Z",
+      "mergedAt": "2026-12-01T10:02:46Z",
+      "closedAt": "2026-12-01T10:02:46Z",
+      "base": "main",
+      "head": "woggle-v1",
+      "additions": 66,
+      "deletions": 66,
+      "changedFiles": 12,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [],
+      "closes": [],
+      "files": [
+        {
+          "path": "README.md",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/installer-config.json",
+          "additions": 16,
+          "deletions": 16,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/da.md",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/en.md",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/no.md",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/sv.md",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/da.md",
+          "additions": 4,
+          "deletions": 4,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/en.md",
+          "additions": 4,
+          "deletions": 4,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/no.md",
+          "additions": 4,
+          "deletions": 4,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/sv.md",
+          "additions": 4,
+          "deletions": 4,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "installer.yml",
+          "additions": 13,
+          "deletions": 13,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "installer/texts.yml",
+          "additions": 16,
+          "deletions": 16,
+          "change": "MODIFIED"
+        }
+      ],
+      "checks": {
+        "state": "SUCCESS",
+        "items": [
+          {
+            "name": "scripts",
+            "result": "SUCCESS",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46620405845/job/142548343978"
+          },
+          {
+            "name": "installers",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46620405845/job/142548437526"
+          },
+          {
+            "name": "release",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46620405845/job/142548438515"
+          }
+        ]
+      }
+    },
+    {
+      "repo": "woggle-scripts",
+      "number": 9,
+      "title": "Woggle i støttenivå-tabellene (fra installer.yml)",
+      "state": "MERGED",
+      "draft": false,
+      "body": "PR #8 endret de genererte filene direkte, og byggeroboten skrev dem tilbake (cbb183e). Nå ligger endringen i kilden:\n\n- installer.yml: nytt nivå 💎 Diamant og Woggle som egen klient øverst, med skjermbilde og tilgangsinfo. Woggle-steget er flyttet ut av Halloy.\n- tools/build.py: nivåforklaringene følger rekkefølgen i installer.yml, og ukjente nivåer gir en tydelig feilmelding.\n- docs/ er bygget på nytt med tools/build.py (--check er grønn, test_clients.py: 80/80).",
+      "url": "https://github.com/WoggleSL/woggle-scripts/pull/9",
+      "createdAt": "2026-11-30T13:16:11Z",
+      "updatedAt": "2026-11-30T13:16:14Z",
+      "mergedAt": "2026-11-30T13:16:14Z",
+      "closedAt": "2026-11-30T13:16:14Z",
+      "base": "main",
+      "head": "woggle-sync",
+      "additions": 90,
+      "deletions": 13,
+      "changedFiles": 11,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [],
+      "closes": [],
+      "files": [
+        {
+          "path": "docs/guide/da.md",
+          "additions": 2,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/en.md",
+          "additions": 2,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/images/12-woggle.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "docs/guide/no.md",
+          "additions": 2,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/sv.md",
+          "additions": 2,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/da.md",
+          "additions": 13,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/en.md",
+          "additions": 13,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/no.md",
+          "additions": 13,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/sv.md",
+          "additions": 13,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "installer.yml",
+          "additions": 26,
+          "deletions": 4,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "tools/build.py",
+          "additions": 4,
+          "deletions": 5,
+          "change": "MODIFIED"
+        }
+      ],
+      "checks": {
+        "state": "SUCCESS",
+        "items": [
+          {
+            "name": "scripts",
+            "result": "SUCCESS",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46426696743/job/141875371057"
+          },
+          {
+            "name": "installers",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46426696743/job/141875450439"
+          },
+          {
+            "name": "release",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46426696743/job/141875451889"
+          }
+        ]
+      }
+    },
+    {
+      "repo": "woggle-scripts",
+      "number": 8,
+      "title": "Woggle i støttenivå-tabellen",
+      "state": "MERGED",
+      "draft": false,
+      "body": "Woggle flyttes fra en egen reklameseksjon i README inn i støttenivå-tabellene (guide og installasjon, no/da/sv/en).\n\n- Nytt nivå øverst: 💎 Diamant (test). Alt i Gull, og ScoutLink er bygget inn i klienten: flagg, varsel på mobilen (ntfy), ChanServ for alt.\n- Egen Woggle-seksjon i installasjonssidene (flyttet fra punkt 5 under Halloy), med tilgangsinfo.\n- README: reklameseksjonen og Woggle/Halloy-tabellen er fjernet; Woggle i klientlisten lenker til installasjonsseksjonen.\n\nKun dokumentasjon, ingen endring i script eller installasjonsprogram.",
+      "url": "https://github.com/WoggleSL/woggle-scripts/pull/8",
+      "createdAt": "2026-11-30T13:05:37Z",
+      "updatedAt": "2026-11-30T13:06:21Z",
+      "mergedAt": "2026-11-30T13:06:21Z",
+      "closedAt": "2026-11-30T13:06:21Z",
+      "base": "main",
+      "head": "woggle-support-table",
+      "additions": 57,
+      "deletions": 25,
+      "changedFiles": 9,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [],
+      "closes": [],
+      "files": [
+        {
+          "path": "README.md",
+          "additions": 1,
+          "deletions": 21,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/da.md",
+          "additions": 2,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/en.md",
+          "additions": 2,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/no.md",
+          "additions": 2,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/sv.md",
+          "additions": 2,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/da.md",
+          "additions": 12,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/en.md",
+          "additions": 12,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/no.md",
+          "additions": 12,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/sv.md",
+          "additions": 12,
+          "deletions": 1,
+          "change": "MODIFIED"
+        }
+      ],
+      "checks": {
+        "state": "SUCCESS",
+        "items": [
+          {
+            "name": "scripts",
+            "result": "SUCCESS",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46424919689/job/141869302776"
+          },
+          {
+            "name": "installers",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46424919689/job/141869407188"
+          },
+          {
+            "name": "release",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46424919689/job/141869409377"
+          }
+        ]
+      }
+    },
+    {
+      "repo": "woggle-scripts",
+      "number": 7,
+      "title": "Halloy (ScoutLink) heter nå Woggle",
+      "state": "MERGED",
+      "draft": false,
+      "body": "Testversjonen har fått eget navn, Woggle, og repoet heter nå R3disme/woggle. Installasjonen laster ned både nye (woggle-*) og gamle (halloy-scoutlink-*) utgivelser, installerer som woggle og fjerner den gamle menyoppføringen/snarveien. 80 tester passerer. Ny Woggle-utgivelse bør tagges etter at denne er merget.",
+      "url": "https://github.com/WoggleSL/woggle-scripts/pull/7",
+      "createdAt": "2026-11-30T09:42:57Z",
+      "updatedAt": "2026-11-30T10:32:15Z",
+      "mergedAt": "2026-11-30T10:32:15Z",
+      "closedAt": "2026-11-30T10:32:15Z",
+      "base": "main",
+      "head": "woggle-rename",
+      "additions": 110,
+      "deletions": 69,
+      "changedFiles": 9,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [],
+      "closes": [],
+      "files": [
+        {
+          "path": "README.md",
+          "additions": 7,
+          "deletions": 7,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/da.md",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/en.md",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/no.md",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/sv.md",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "installer.yml",
+          "additions": 4,
+          "deletions": 4,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "installer/setup.py",
+          "additions": 46,
+          "deletions": 23,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "installer/texts.yml",
+          "additions": 28,
+          "deletions": 28,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "tools/test_clients.py",
+          "additions": 21,
+          "deletions": 3,
+          "change": "MODIFIED"
+        }
+      ],
+      "checks": {
+        "state": "SUCCESS",
+        "items": [
+          {
+            "name": "scripts",
+            "result": "SUCCESS",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46393165374/job/141760406681"
+          },
+          {
+            "name": "installers",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46393165374/job/141760490000"
+          },
+          {
+            "name": "release",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46393165374/job/141760490320"
+          }
+        ]
+      }
+    },
+    {
+      "repo": "woggle-scripts",
+      "number": 6,
+      "title": "Halloy (ScoutLink): finn nyeste testversjon, også forhåndsutgivelser",
+      "state": "MERGED",
+      "draft": false,
+      "body": "Testversjonene publiseres som forhåndsutgivelser, og `gh release download` uten tagg finner bare \"latest\" (som aldri er en forhåndsutgivelse), så nedlastingen feilet med \"release not found\". Installasjonen slår nå opp nyeste tagg med `gh release list` først. Testet mot v0.1.0: Linux-arkivet installeres med ikon, menyoppføring og konfig, Windows-zip pakkes ut med .exe og .ico. 76 tester passerer.",
+      "url": "https://github.com/WoggleSL/woggle-scripts/pull/6",
+      "createdAt": "2026-11-30T05:53:58Z",
+      "updatedAt": "2026-11-30T09:05:26Z",
+      "mergedAt": "2026-11-30T09:05:26Z",
+      "closedAt": "2026-11-30T09:05:26Z",
+      "base": "main",
+      "head": "installer-prerelease-fix",
+      "additions": 27,
+      "deletions": 2,
+      "changedFiles": 2,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [],
+      "closes": [],
+      "files": [
+        {
+          "path": "installer/setup.py",
+          "additions": 14,
+          "deletions": 2,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "tools/test_clients.py",
+          "additions": 13,
+          "deletions": 0,
+          "change": "MODIFIED"
+        }
+      ],
+      "checks": {
+        "state": "SUCCESS",
+        "items": [
+          {
+            "name": "scripts",
+            "result": "SUCCESS",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46362650775/job/141661075377"
+          },
+          {
+            "name": "installers",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46362650775/job/141661144357"
+          },
+          {
+            "name": "release",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46362650775/job/141661144775"
+          }
+        ]
+      }
+    },
+    {
+      "repo": "woggle-scripts",
+      "number": 5,
+      "title": "Halloy (ScoutLink) for Windows, hurtigchat, ban med valgt tid og ikon",
+      "state": "MERGED",
+      "draft": false,
+      "body": "Resten av #4 som ikke kom med i squash-mergen: Windows-installasjon av testversjonen, hurtigchat og /slban med valgt varighet i alle klienter, og ikon for Halloy (ScoutLink) på Linux og Windows. 74 tester passerer.",
+      "url": "https://github.com/WoggleSL/woggle-scripts/pull/5",
+      "createdAt": "2026-11-29T21:58:21Z",
+      "updatedAt": "2026-11-29T21:58:32Z",
+      "mergedAt": "2026-11-29T21:58:32Z",
+      "closedAt": "2026-11-29T21:58:32Z",
+      "base": "main",
+      "head": "installer-followup",
+      "additions": 3995,
+      "deletions": 143,
+      "changedFiles": 24,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [],
+      "closes": [],
+      "files": [
+        {
+          "path": "dist/halloy/scoutlink-halloy.toml",
+          "additions": 116,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/hexchat/scoutlink.py",
+          "additions": 389,
+          "deletions": 7,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/hexdroid/scoutlink.hex",
+          "additions": 354,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/installer-config.json",
+          "additions": 124,
+          "deletions": 4,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/irssi/scoutlink.pl",
+          "additions": 674,
+          "deletions": 9,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/mirc/scoutlink.mrc",
+          "additions": 1060,
+          "deletions": 56,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/weechat/scoutlink-weechat.py",
+          "additions": 367,
+          "deletions": 9,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/da.md",
+          "additions": 24,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/en.md",
+          "additions": 24,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/no.md",
+          "additions": 24,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/sv.md",
+          "additions": 24,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/da.md",
+          "additions": 1,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/en.md",
+          "additions": 1,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/no.md",
+          "additions": 1,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/sv.md",
+          "additions": 1,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "installer.yml",
+          "additions": 68,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "installer/setup.py",
+          "additions": 101,
+          "deletions": 20,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "installer/texts.yml",
+          "additions": 12,
+          "deletions": 4,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "scripts.yaml",
+          "additions": 204,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "tools/build.py",
+          "additions": 166,
+          "deletions": 14,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "tools/templates/hexchat_plugin.py",
+          "additions": 85,
+          "deletions": 3,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "tools/templates/irssi_script.pl",
+          "additions": 56,
+          "deletions": 5,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "tools/templates/weechat_script.py",
+          "additions": 63,
+          "deletions": 5,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "tools/test_clients.py",
+          "additions": 56,
+          "deletions": 6,
+          "change": "MODIFIED"
+        }
+      ],
+      "checks": {
+        "state": "SUCCESS",
+        "items": [
+          {
+            "name": "scripts",
+            "result": "SUCCESS",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46315096960/job/141510082272"
+          },
+          {
+            "name": "installers",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46315096960/job/141510139199"
+          },
+          {
+            "name": "release",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46315096960/job/141510139094"
+          }
+        ]
+      }
+    },
+    {
+      "repo": "woggle-scripts",
+      "number": 4,
+      "title": "Flere samtalestartere og Halloy (ScoutLink) testversjon i installasjonsprogrammet",
+      "state": "MERGED",
+      "draft": false,
+      "body": "- 10 nye samtalestartere per språk (da, no, sv, en)\n- Nytt valg i installasjonsprogrammet (bare Linux): privat testversjon av Halloy, via gh release eller bygging med cargo\n- Skriver ~/.local/bin/halloy-scoutlink, .desktop-fil og [scoutlink]-seksjon i Halloy-konfigurasjonen\n- Uten tilgang vises en oversatt melding om hvordan man ber om det\n- Tekster i texts.yml, docs/install og nye tester (53 sjekker)",
+      "url": "https://github.com/WoggleSL/woggle-scripts/pull/4",
+      "createdAt": "2026-11-29T20:28:01Z",
+      "updatedAt": "2026-11-29T20:43:16Z",
+      "mergedAt": "2026-11-29T20:43:16Z",
+      "closedAt": "2026-11-29T20:43:16Z",
+      "base": "main",
+      "head": "halloy-scoutlink-installer",
+      "additions": 873,
+      "deletions": 22,
+      "changedFiles": 15,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [],
+      "closes": [],
+      "files": [
+        {
+          "path": "dist/halloy/scoutlink-halloy.toml",
+          "additions": 40,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/hexchat/scoutlink.py",
+          "additions": 44,
+          "deletions": 4,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/hexdroid/scoutlink.hex",
+          "additions": 80,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/installer-config.json",
+          "additions": 72,
+          "deletions": 4,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/irssi/scoutlink.pl",
+          "additions": 88,
+          "deletions": 8,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/mirc/scoutlink.mrc",
+          "additions": 250,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/weechat/scoutlink-weechat.py",
+          "additions": 44,
+          "deletions": 4,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/da.md",
+          "additions": 2,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/en.md",
+          "additions": 2,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/no.md",
+          "additions": 2,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/sv.md",
+          "additions": 2,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "installer/setup.py",
+          "additions": 174,
+          "deletions": 2,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "installer/texts.yml",
+          "additions": 28,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "scripts.yaml",
+          "additions": 40,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "tools/test_clients.py",
+          "additions": 5,
+          "deletions": 0,
+          "change": "MODIFIED"
+        }
+      ],
+      "checks": {
+        "state": "SUCCESS",
+        "items": [
+          {
+            "name": "scripts",
+            "result": "SUCCESS",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46306658190/job/141483445843"
+          },
+          {
+            "name": "installers",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46306658190/job/141483501322"
+          },
+          {
+            "name": "release",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46306658190/job/141483500819"
+          }
+        ]
+      }
+    },
+    {
+      "repo": "woggle-scripts",
+      "number": 3,
+      "title": "Halloy: ScoutLink-server og installasjon av Halloy",
+      "state": "MERGED",
+      "draft": false,
+      "body": "## Hva\n- Installasjonsprogrammet legger nå en `[servers.scoutlink]`-blokk i Halloys `config.toml`: `chat.scoutlink.net:6697` med TLS, uten passord.\n- Autojoin velges etter språk, hentet fra scoutlink.net/irc/channels/: no/da/sv får #scandinavia og #help, en får #english og #help. Dataene ligger i `installer.yml` (`halloy:`).\n- Kallenavn: nytt felt på innstillingssiden, ellers brukernavnet på maskinen. Ved oppdatering beholdes kallenavnet fra forrige gang.\n- Blokken legges bare til hvis ingen server allerede peker til ScoutLink. Den ligger mellom egne merkelinjer, så oppdatering og avinstallering fjerner bare det vi la til. Sikkerhetskopi som før (`config.toml.bak-scoutlink`).\n- Mangler Halloy, vises et valg på klientsiden: Linux installerer med `flatpak install --user -y flathub org.squidowl.halloy` (viser kommandoen hvis Flatpak mangler), Windows laster ned nyeste .msi fra GitHub og kjører `msiexec /passive`, macOS viser nedlastingslenke. Installasjonen kjører i egen tråd.\n- Nye tekster på norsk, dansk, svensk og engelsk. Hurtiginstallasjonen for Halloy nevner dette.\n\n## Testet\n- `python3 tools/build.py`, `--check` og `tools/test_clients.py` (50 sjekker) går gjennom, inkludert sammenslåing, nytt kjør, eget ScoutLink-oppsett, navnekonflikt, sikkerhetskopi og fjerning i midlertidig HOME uten nett.\n- Veiviseren startet og klientside/innstillingsside tegnet i midlertidig HOME.\n\nBruk **Squash and merge**",
+      "url": "https://github.com/WoggleSL/woggle-scripts/pull/3",
+      "createdAt": "2026-11-29T16:31:10Z",
+      "updatedAt": "2026-11-29T20:12:42Z",
+      "mergedAt": "2026-11-29T20:12:42Z",
+      "closedAt": "2026-11-29T20:12:42Z",
+      "base": "main",
+      "head": "halloy-setup",
+      "additions": 458,
+      "deletions": 9,
+      "changedFiles": 15,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [],
+      "closes": [],
+      "files": [
+        {
+          "path": "README.md",
+          "additions": 22,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/installer-config.json",
+          "additions": 83,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/da.md",
+          "additions": 2,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/en.md",
+          "additions": 2,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/no.md",
+          "additions": 2,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/sv.md",
+          "additions": 2,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/da.md",
+          "additions": 1,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/en.md",
+          "additions": 1,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/no.md",
+          "additions": 1,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/sv.md",
+          "additions": 1,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "installer.yml",
+          "additions": 24,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "installer/setup.py",
+          "additions": 206,
+          "deletions": 8,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "installer/texts.yml",
+          "additions": 52,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "tools/build.py",
+          "additions": 13,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "tools/test_clients.py",
+          "additions": 46,
+          "deletions": 0,
+          "change": "MODIFIED"
+        }
+      ],
+      "checks": {
+        "state": "SUCCESS",
+        "items": [
+          {
+            "name": "scripts",
+            "result": "SUCCESS",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46305191790/job/141478811127"
+          },
+          {
+            "name": "installers",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46305191790/job/141478854709"
+          },
+          {
+            "name": "release",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46305191790/job/141478855746"
+          }
+        ]
+      }
+    },
+    {
+      "repo": "woggle-scripts",
+      "number": 2,
+      "title": "Flere klienter, støttenivå, rask installasjon og tryggere mIRC",
+      "state": "MERGED",
+      "draft": false,
+      "body": "## Endringer\n- **Nye klienter:** WeeChat og irssi (sølv: alle kommandoer, ban før kick, autosvar og oppdateringer) og Halloy (bronse: korte kommandoer som aliaser, med ScoutLink-tema). Installasjonsprogrammet finner og installerer dem.\n- **mIRC:** installasjonslinjen venter ikke lenger fast 8 sekunder, den laster scriptet når nedlastingen er ferdig. Ban settes før kick også når mIRC ikke kjenner adressen.\n- **Språk:** alle beskjeder fra scriptet i mIRC og ZoiteChat/HexChat finnes på dansk, norsk, svensk og engelsk.\n- **Dokumentasjon:** støttenivå (🥇 gull, 🥈 sølv, 🥉 bronse) og rask installasjon på alle fire språk. README er bare lenker, utviklerdelen ligger i `docs/CONTRIBUTING.md`.\n- **Bilder:** innstillingsbildet finnes på alle språk. Der det mangler ekte skjermbilder, står det en plassholder i stedet for en tegning.\n- **Test:** `tools/test_clients.py` kjører i workeren og sjekker at kommandoene sender riktige linjer.\n\n## Testet\n- Mot `tools/testircd.py` i ekte klienter: mIRC 7.86, WeeChat 4.10, irssi 1.4.5 og Halloy 2026.10. Detaljer i `docs/PLAN.md`.\n- `python tools/build.py --check` og `python tools/test_clients.py` (30 sjekker) er grønne.\n\nBruk **Squash and merge**, så blir det én commit på `main`.\n",
+      "url": "https://github.com/WoggleSL/woggle-scripts/pull/2",
+      "createdAt": "2026-11-29T14:37:04Z",
+      "updatedAt": "2026-11-29T15:42:38Z",
+      "mergedAt": "2026-11-29T15:42:37Z",
+      "closedAt": "2026-11-29T15:42:37Z",
+      "base": "main",
+      "head": "more-clients",
+      "additions": 4493,
+      "deletions": 232,
+      "changedFiles": 42,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [],
+      "closes": [],
+      "files": [
+        {
+          "path": ".github/workflows/build.yml",
+          "additions": 15,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "README.md",
+          "additions": 9,
+          "deletions": 113,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/halloy/scoutlink-halloy.toml",
+          "additions": 117,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "dist/halloy/themes/scoutlink-dark.toml",
+          "additions": 88,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "dist/halloy/themes/scoutlink-light.toml",
+          "additions": 88,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "dist/hexchat/scoutlink.py",
+          "additions": 63,
+          "deletions": 12,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/installer-config.json",
+          "additions": 78,
+          "deletions": 18,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/irssi/scoutlink.pl",
+          "additions": 852,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "dist/mirc-install.txt",
+          "additions": 1,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/mirc/scoutlink.mrc",
+          "additions": 127,
+          "deletions": 7,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/weechat/scoutlink-weechat.py",
+          "additions": 663,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "docs/CONTRIBUTING.md",
+          "additions": 75,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "docs/GUIDE.md",
+          "additions": 4,
+          "deletions": 4,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/PLAN.md",
+          "additions": 26,
+          "deletions": 19,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/da.md",
+          "additions": 19,
+          "deletions": 2,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/en.md",
+          "additions": 19,
+          "deletions": 2,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/images/07-settings-da.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "docs/guide/images/07-settings-en.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "docs/guide/images/07-settings-no.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "docs/guide/images/07-settings-sv.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "docs/guide/images/07-settings.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guide/images/09-phone.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guide/images/11-halloy.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "docs/guide/no.md",
+          "additions": 19,
+          "deletions": 2,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/sv.md",
+          "additions": 19,
+          "deletions": 2,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/install/da.md",
+          "additions": 94,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "docs/install/en.md",
+          "additions": 94,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "docs/install/no.md",
+          "additions": 94,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "docs/install/sv.md",
+          "additions": 94,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "extras/halloy/themes/scoutlink-dark.toml",
+          "additions": 88,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "extras/halloy/themes/scoutlink-light.toml",
+          "additions": 88,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "installer.yml",
+          "additions": 225,
+          "deletions": 2,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "installer/setup.py",
+          "additions": 167,
+          "deletions": 6,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "installer/texts.yml",
+          "additions": 8,
+          "deletions": 8,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "scripts.yaml",
+          "additions": 54,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "tools/build.py",
+          "additions": 236,
+          "deletions": 20,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "tools/build_installer.py",
+          "additions": 4,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "tools/release.py",
+          "additions": 4,
+          "deletions": 1,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "tools/templates/hexchat_plugin.py",
+          "additions": 19,
+          "deletions": 12,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "tools/templates/irssi_script.pl",
+          "additions": 352,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "tools/templates/weechat_script.py",
+          "additions": 352,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "tools/test_clients.py",
+          "additions": 238,
+          "deletions": 0,
+          "change": "ADDED"
+        }
+      ],
+      "checks": {
+        "state": "SUCCESS",
+        "items": [
+          {
+            "name": "scripts",
+            "result": "SUCCESS",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46273821219/job/141380433142"
+          },
+          {
+            "name": "installers",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46273821219/job/141380485375"
+          },
+          {
+            "name": "release",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46273821219/job/141380484811"
+          }
+        ]
+      }
+    },
+    {
+      "repo": "woggle-scripts",
+      "number": 1,
+      "title": "ScoutLink-farger i installasjonsprogrammet, ekte skjermbilder i guiden og testserver",
+      "state": "MERGED",
+      "draft": false,
+      "body": "## Endringer\r\n- Installasjonsprogrammet bruker fargene og logoen fra scoutlink.net (lys og mørk modus).\r\n- Guiden har ekte skjermbilder fra mIRC, ett for hvert tema. Bildene vises i full størrelse i installasjonsprogrammet.\r\n- `tools/testircd.py` er en liten IRC-server med ChanServ for lokal testing, også med TLS for ZoiteChat/HexChat. README forklarer hvordan den brukes.\r\n- mIRC spør ikke lenger om «Run initialization commands?» når scriptet lastes. Oppdateringssjekken starter når du kobler til.\r\n- `/sl update` sier «du har nyeste versjon» eller feilmeldingen på språket du har valgt.\r\n- `docs/PLAN.md` har testresultater og neste steg.\r\n- Funksjonsliste øverst i guiden på norsk, dansk, svensk og engelsk (fra `features:` i `installer.yml`), lenket fra README.\r\n\r\nBruk **Squash and merge**, så blir det én commit på `main`.\r\n\r\n## Testet\r\n- Testet i mIRC 7.86 mot testserveren: installasjonslinjen fra README, høyreklikkmenyen (advar, kick, ban, feil kanal, start en prat, innstillinger), korte kommandoer og `/sl update`.\r\n- Testet i HexChat 2.16 mot testserveren over TLS: alle korte kommandoer, ScoutLink-menyen og `/sl update`.\r\n- `python tools/build.py --check` er grønn.\r\n",
+      "url": "https://github.com/WoggleSL/woggle-scripts/pull/1",
+      "createdAt": "2026-11-28T09:53:06Z",
+      "updatedAt": "2026-11-28T10:08:53Z",
+      "mergedAt": "2026-11-28T10:08:02Z",
+      "closedAt": "2026-11-28T10:08:02Z",
+      "base": "main",
+      "head": "installer-theme-and-tests",
+      "additions": 807,
+      "deletions": 91,
+      "changedFiles": 35,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [],
+      "closes": [],
+      "files": [
+        {
+          "path": "README.md",
+          "additions": 14,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/hexchat/scoutlink.py",
+          "additions": 10,
+          "deletions": 2,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/installer-config.json",
+          "additions": 18,
+          "deletions": 10,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "dist/mirc/scoutlink.mrc",
+          "additions": 20,
+          "deletions": 3,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/PLAN.md",
+          "additions": 29,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "docs/guide/da.md",
+          "additions": 28,
+          "deletions": 10,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/en.md",
+          "additions": 28,
+          "deletions": 10,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/images/01-menu.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guide/images/01-warn.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "docs/guide/images/02-commands.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guide/images/02-kick.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "docs/guide/images/03-ban.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "docs/guide/images/03-kickban.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guide/images/04-settings.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guide/images/04-wrong-channel.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "docs/guide/images/05-start-chat.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "docs/guide/images/05-update.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guide/images/06-commands.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "docs/guide/images/06-phone.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guide/images/07-mirc-line.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "DELETED"
+        },
+        {
+          "path": "docs/guide/images/07-settings.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "docs/guide/images/08-update.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "docs/guide/images/09-phone.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "docs/guide/images/10-mirc-line.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "docs/guide/no.md",
+          "additions": 28,
+          "deletions": 10,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "docs/guide/sv.md",
+          "additions": 28,
+          "deletions": 10,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "installer.yml",
+          "additions": 78,
+          "deletions": 10,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "installer/assets/scoutlink-logo-48.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "installer/assets/scoutlink-logo-96.png",
+          "additions": 0,
+          "deletions": 0,
+          "change": "ADDED"
+        },
+        {
+          "path": "installer/setup.py",
+          "additions": 55,
+          "deletions": 21,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "scripts.yaml",
+          "additions": 8,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "tools/build.py",
+          "additions": 18,
+          "deletions": 3,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "tools/build_installer.py",
+          "additions": 1,
+          "deletions": 0,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "tools/templates/hexchat_plugin.py",
+          "additions": 2,
+          "deletions": 2,
+          "change": "MODIFIED"
+        },
+        {
+          "path": "tools/testircd.py",
+          "additions": 442,
+          "deletions": 0,
+          "change": "ADDED"
+        }
+      ],
+      "checks": {
+        "state": "SUCCESS",
+        "items": [
+          {
+            "name": "scripts",
+            "result": "SUCCESS",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46132822686/job/140941541091"
+          },
+          {
+            "name": "installers",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46132822686/job/140941579952"
+          },
+          {
+            "name": "release",
+            "result": "SKIPPED",
+            "url": "https://github.com/WoggleSL/woggle-scripts/actions/runs/46132822686/job/140941580285"
+          }
+        ]
+      }
+    }
+  ]
+}

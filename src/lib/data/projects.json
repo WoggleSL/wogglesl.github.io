@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-02T13:17:10.339Z",
+  "generatedAt": "2026-12-02T15:45:59.727Z",
   "org": "WoggleSL",
   "repo": {
     "name": "WoggleSL/woggle",
     "url": "https://github.com/WoggleSL/woggle",
-    "description": "Private test build of Halloy with ScoutLink built in"
+    "description": "Moderation IRC client for ScoutLink chanops, based on Halloy"
   },
   "projects": [
     {
@@ -14,7 +14,7 @@
       "description": "Everything open in WoggleSL/woggle, by status, priority, area and target.",
       "readme": "Roadmap for Woggle, the moderation client for ScoutLink chanops.\n\n- **Status**: Todo, In progress, In review, Done\n- **Priority**: P0 blocks going public or a release, P1 should be fixed soon, P2 nice to have\n- **Area**: Publication, Release, Flags, Wiki, CI, Bugs\n- **Target**: v1.2.0, Go public, Later\n\nItems are issues in WoggleSL/woggle.",
       "url": "https://github.com/orgs/WoggleSL/projects/1",
-      "updatedAt": "2026-12-02T12:54:01Z",
+      "updatedAt": "2026-12-02T15:44:15Z",
       "fields": [
         {
           "name": "Title",
@@ -111,6 +111,38 @@
         {
           "name": "Target date",
           "type": "DATE"
+        },
+        {
+          "name": "Component",
+          "type": "SINGLE_SELECT",
+          "options": [
+            "Chatting",
+            "Moderation sidebar",
+            "Flagged messages",
+            "Quick chat",
+            "Moderator coordination",
+            "PM autoreply",
+            "Nick list",
+            "Notifications",
+            "Chat logs",
+            "Settings and config",
+            "Keyboard and panes",
+            "Updates and install",
+            "Packaging",
+            "Branding",
+            "Flag lists",
+            "Translations",
+            "Wiki and docs",
+            "Website",
+            "CI and release",
+            "Woggle Scripts installer",
+            "Client scripts",
+            "Security"
+          ]
+        },
+        {
+          "name": "Files",
+          "type": "TEXT"
         }
       ],
       "views": [
@@ -137,7 +169,7 @@
           "number": 9,
           "title": "Go public: README, description and vulnerability reporting",
           "body": null,
-          "state": "OPEN",
+          "state": "CLOSED",
           "url": "https://github.com/WoggleSL/woggle/issues/9",
           "repo": "WoggleSL/woggle",
           "labels": [
@@ -149,37 +181,7 @@
           "assignees": [],
           "fields": {
             "Title": "Go public: README, description and vulnerability reporting",
-            "Status": "In progress",
-            "Priority": "P0",
-            "Area": "Publication",
-            "Target": "Go public",
-            "Start date": "2026-12-02",
-            "Target date": "2026-12-06"
-          }
-        },
-        {
-          "id": "PVTI_lADOFbHDW84BuQM7zhNw5w0",
-          "kind": "issue",
-          "number": 10,
-          "title": "Downloads and updates without a GitHub login",
-          "body": null,
-          "state": "OPEN",
-          "url": "https://github.com/WoggleSL/woggle/issues/10",
-          "repo": "WoggleSL/woggle",
-          "labels": [
-            {
-              "name": "publication",
-              "color": "1d1756"
-            },
-            {
-              "name": "release",
-              "color": "ecac00"
-            }
-          ],
-          "assignees": [],
-          "fields": {
-            "Title": "Downloads and updates without a GitHub login",
-            "Status": "Todo",
+            "Status": "Done",
             "Priority": "P0",
             "Area": "Publication",
             "Target": "Go public",
@@ -202,7 +204,9 @@
               "color": "ecac00"
             }
           ],
-          "assignees": [],
+          "assignees": [
+            "R3disme"
+          ],
           "fields": {
             "Title": "Release v1.2.0",
             "Status": "Todo",
@@ -210,7 +214,9 @@
             "Area": "Release",
             "Target": "v1.2.0",
             "Start date": "2026-12-07",
-            "Target date": "2026-12-13"
+            "Target date": "2026-12-13",
+            "Component": "CI and release",
+            "Files": "VERSION, CHANGELOG.md, .github/workflows/scoutlink-build.yml"
           }
         },
         {
@@ -228,7 +234,9 @@
               "color": "1e73be"
             }
           ],
-          "assignees": [],
+          "assignees": [
+            "R3disme"
+          ],
           "fields": {
             "Title": "Clean up clippy findings and run clippy in CI",
             "Status": "Todo",
@@ -236,7 +244,9 @@
             "Area": "CI",
             "Target": "Later",
             "Start date": "2027-01-04",
-            "Target date": "2027-01-31"
+            "Target date": "2027-01-31",
+            "Component": "CI and release",
+            "Files": ".github/workflows/scoutlink-build.yml, src/, data/src/"
           }
         },
         {
@@ -250,8 +260,20 @@
           "repo": "WoggleSL/woggle",
           "labels": [
             {
+              "name": "help wanted",
+              "color": "008672"
+            },
+            {
               "name": "flags",
               "color": "e2007a"
+            },
+            {
+              "name": "lang:da",
+              "color": "C8102E"
+            },
+            {
+              "name": "lang:sv",
+              "color": "006AA7"
             }
           ],
           "assignees": [],
@@ -262,7 +284,9 @@
             "Area": "Flags",
             "Target": "v1.2.0",
             "Start date": "2026-12-07",
-            "Target date": "2026-12-13"
+            "Target date": "2026-12-13",
+            "Component": "Flag lists",
+            "Files": "flags/*-da.txt, flags/*-sv.txt, data/src/flags/lang.rs"
           }
         },
         {
@@ -280,7 +304,9 @@
               "color": "d73a4a"
             }
           ],
-          "assignees": [],
+          "assignees": [
+            "R3disme"
+          ],
           "fields": {
             "Title": "Escape does not close panels and dialogs",
             "Status": "Todo",
@@ -288,7 +314,9 @@
             "Area": "Bugs",
             "Target": "v1.2.0",
             "Start date": "2026-12-07",
-            "Target date": "2026-12-13"
+            "Target date": "2026-12-13",
+            "Component": "Keyboard and panes",
+            "Files": "src/event.rs, src/screen/dashboard.rs, src/widget/modal.rs, data/src/shortcut.rs"
           }
         },
         {
@@ -306,7 +334,9 @@
               "color": "d73a4a"
             }
           ],
-          "assignees": [],
+          "assignees": [
+            "R3disme"
+          ],
           "fields": {
             "Title": "Clicking a sidebar item from an internal pane opens a split",
             "Status": "Todo",
@@ -314,7 +344,9 @@
             "Area": "Bugs",
             "Target": "v1.2.0",
             "Start date": "2026-12-07",
-            "Target date": "2026-12-13"
+            "Target date": "2026-12-13",
+            "Component": "Keyboard and panes",
+            "Files": "src/screen/dashboard/sidebar.rs, src/screen/dashboard/pane.rs, data/src/pane.rs"
           }
         },
         {
@@ -330,17 +362,25 @@
             {
               "name": "publication",
               "color": "1d1756"
+            },
+            {
+              "name": "packaging",
+              "color": "5319E7"
             }
           ],
-          "assignees": [],
+          "assignees": [
+            "R3disme"
+          ],
           "fields": {
             "Title": "Remove leftover Halloy artwork",
-            "Status": "Todo",
+            "Status": "In progress",
             "Priority": "P0",
             "Area": "Publication",
             "Target": "Go public",
             "Start date": "2026-12-02",
-            "Target date": "2026-12-06"
+            "Target date": "2026-12-06",
+            "Component": "Branding",
+            "Files": "assets/banner.png, assets/animation.gif, assets/screenshot.png, assets/macos/, assets/windows/"
           }
         },
         {
@@ -358,7 +398,9 @@
               "color": "1e73be"
             }
           ],
-          "assignees": [],
+          "assignees": [
+            "R3disme"
+          ],
           "fields": {
             "Title": "Integration test for CTCP WOGGLE against the test IRC server",
             "Status": "Todo",
@@ -366,33 +408,9 @@
             "Area": "CI",
             "Target": "Later",
             "Start date": "2027-01-04",
-            "Target date": "2027-01-31"
-          }
-        },
-        {
-          "id": "PVTI_lADOFbHDW84BuQM7zhNw7Mk",
-          "kind": "issue",
-          "number": 18,
-          "title": "Keep wiki screenshots in sync with the interface",
-          "body": null,
-          "state": "OPEN",
-          "url": "https://github.com/WoggleSL/woggle/issues/18",
-          "repo": "WoggleSL/woggle",
-          "labels": [
-            {
-              "name": "wiki",
-              "color": "bed600"
-            }
-          ],
-          "assignees": [],
-          "fields": {
-            "Title": "Keep wiki screenshots in sync with the interface",
-            "Status": "Todo",
-            "Priority": "P2",
-            "Area": "Wiki",
-            "Target": "Later",
-            "Start date": "2027-01-04",
-            "Target date": "2027-01-31"
+            "Target date": "2027-01-31",
+            "Component": "Moderator coordination",
+            "Files": "data/src/woggle_ctcp.rs, data/src/woggle_mod.rs, data/src/ctcp.rs"
           }
         },
         {
@@ -408,9 +426,15 @@
             {
               "name": "release",
               "color": "ecac00"
+            },
+            {
+              "name": "packaging",
+              "color": "5319E7"
             }
           ],
-          "assignees": [],
+          "assignees": [
+            "R3disme"
+          ],
           "fields": {
             "Title": "Package for Flathub or the AUR",
             "Status": "Todo",
@@ -418,7 +442,9 @@
             "Area": "Release",
             "Target": "Later",
             "Start date": "2027-01-04",
-            "Target date": "2027-01-31"
+            "Target date": "2027-01-31",
+            "Component": "Packaging",
+            "Files": "assets/flatpak/io.github.WoggleSL.Woggle.json, assets/linux/"
           }
         },
         {
@@ -436,7 +462,9 @@
               "color": "ecac00"
             }
           ],
-          "assignees": [],
+          "assignees": [
+            "R3disme"
+          ],
           "fields": {
             "Title": "Follow upstream Halloy releases",
             "Status": "Todo",
@@ -444,7 +472,395 @@
             "Area": "Release",
             "Target": "Later",
             "Start date": "2027-01-04",
-            "Target date": "2027-01-31"
+            "Target date": "2027-01-31",
+            "Component": "CI and release",
+            "Files": "Cargo.toml, Cargo.lock, VERSION"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQM7zhNxpw4",
+          "kind": "issue",
+          "number": 23,
+          "title": "Rename the config, data and cache folders from halloy to woggle",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/23",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "enhancement",
+              "color": "a2eeef"
+            },
+            {
+              "name": "triage",
+              "color": "fbca04"
+            }
+          ],
+          "assignees": [
+            "R3disme"
+          ],
+          "fields": {
+            "Title": "Rename the config, data and cache folders from halloy to woggle",
+            "Status": "In review",
+            "Priority": "P0",
+            "Area": "Release",
+            "Target": "v1.2.0",
+            "Component": "Settings and config",
+            "Files": "data/src/environment.rs, src/main.rs, data/src/log.rs, PRIVACY.md"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQM7zhNxqMM",
+          "kind": "issue",
+          "number": 24,
+          "title": "Flatpak bundle and macOS build in CI",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/24",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "ci",
+              "color": "1e73be"
+            },
+            {
+              "name": "triage",
+              "color": "fbca04"
+            },
+            {
+              "name": "packaging",
+              "color": "5319E7"
+            },
+            {
+              "name": "macos",
+              "color": "D4C5F9"
+            }
+          ],
+          "assignees": [
+            "R3disme"
+          ],
+          "fields": {
+            "Title": "Flatpak bundle and macOS build in CI",
+            "Status": "In progress",
+            "Priority": "P1",
+            "Area": "Release",
+            "Target": "v1.2.0",
+            "Component": "Packaging",
+            "Files": ".github/workflows/scoutlink-build.yml, scripts/build-macos.sh, scripts/package-macos.sh, assets/macos/"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQM7zhNw5w0",
+          "kind": "issue",
+          "number": 10,
+          "title": "Downloads and updates without a GitHub login",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/10",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "publication",
+              "color": "1d1756"
+            },
+            {
+              "name": "release",
+              "color": "ecac00"
+            },
+            {
+              "name": "packaging",
+              "color": "5319E7"
+            }
+          ],
+          "assignees": [
+            "R3disme"
+          ],
+          "fields": {
+            "Title": "Downloads and updates without a GitHub login",
+            "Status": "In progress",
+            "Priority": "P0",
+            "Area": "Publication",
+            "Target": "Go public",
+            "Start date": "2026-12-02",
+            "Target date": "2026-12-06",
+            "Component": "Updates and install",
+            "Files": "data/src/woggle_update.rs, src/modal/update.rs, .github/workflows/scoutlink-build.yml"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQM7zhNw7Mk",
+          "kind": "issue",
+          "number": 18,
+          "title": "Keep wiki screenshots in sync with the interface",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/18",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "help wanted",
+              "color": "008672"
+            },
+            {
+              "name": "good first issue",
+              "color": "7057ff"
+            },
+            {
+              "name": "wiki",
+              "color": "bed600"
+            }
+          ],
+          "assignees": [],
+          "fields": {
+            "Title": "Keep wiki screenshots in sync with the interface",
+            "Status": "In progress",
+            "Priority": "P2",
+            "Area": "Wiki",
+            "Target": "Later",
+            "Start date": "2027-01-04",
+            "Target date": "2027-01-31",
+            "Component": "Wiki and docs",
+            "Files": "wiki: images/, Home.md, Features.md"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQM7zhNxsQY",
+          "kind": "issue",
+          "number": 13,
+          "title": "Protect main with a ruleset",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle-scripts/issues/13",
+          "repo": "WoggleSL/woggle-scripts",
+          "labels": [
+            {
+              "name": "ci",
+              "color": "EDEDED"
+            },
+            {
+              "name": "security",
+              "color": "B60205"
+            }
+          ],
+          "assignees": [
+            "R3disme"
+          ],
+          "fields": {
+            "Title": "Protect main with a ruleset",
+            "Status": "In progress",
+            "Priority": "P1",
+            "Area": "CI",
+            "Target": "Go public",
+            "Component": "Security",
+            "Files": ".github/workflows/release.yml"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQM7zhNxstY",
+          "kind": "issue",
+          "number": 2,
+          "title": "Language selector for the wiki",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/wogglesl.github.io/issues/2",
+          "repo": "WoggleSL/wogglesl.github.io",
+          "labels": [
+            {
+              "name": "enhancement",
+              "color": "a2eeef"
+            },
+            {
+              "name": "wiki",
+              "color": "0075CA"
+            }
+          ],
+          "assignees": [
+            "R3disme"
+          ],
+          "fields": {
+            "Title": "Language selector for the wiki",
+            "Status": "In progress",
+            "Priority": "P2",
+            "Area": "Wiki",
+            "Target": "v1.2.0",
+            "Component": "Website",
+            "Files": "src/routes/wiki/, scripts/prepare-wiki.mjs"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQM7zhNxsd8",
+          "kind": "issue",
+          "number": 1,
+          "title": "Add the PROJECTS_TOKEN secret so boards and issues stay current",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/wogglesl.github.io/issues/1",
+          "repo": "WoggleSL/wogglesl.github.io",
+          "labels": [
+            {
+              "name": "ci",
+              "color": "EDEDED"
+            }
+          ],
+          "assignees": [
+            "R3disme"
+          ],
+          "fields": {
+            "Title": "Add the PROJECTS_TOKEN secret so boards and issues stay current",
+            "Status": "In progress",
+            "Priority": "P1",
+            "Area": "Publication",
+            "Target": "Go public",
+            "Component": "Website",
+            "Files": ".github/workflows/deploy.yml, scripts/fetch-projects.mjs"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQM7zhNxqgw",
+          "kind": "issue",
+          "number": 25,
+          "title": "Test Woggle on macOS",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/25",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "help wanted",
+              "color": "008672"
+            },
+            {
+              "name": "triage",
+              "color": "fbca04"
+            },
+            {
+              "name": "macos",
+              "color": "D4C5F9"
+            }
+          ],
+          "assignees": [
+            "R3disme"
+          ],
+          "fields": {
+            "Title": "Test Woggle on macOS",
+            "Status": "Todo",
+            "Priority": "P2",
+            "Area": "Release",
+            "Target": "Later",
+            "Component": "Packaging",
+            "Files": "assets/macos/Woggle.app, assets/macos/Info.plist.in"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQM7zhNxrh8",
+          "kind": "issue",
+          "number": 30,
+          "title": "LOGO-USAGE.md links to the old R3disme/woggle repository",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/30",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "documentation",
+              "color": "0075ca"
+            },
+            {
+              "name": "good first issue",
+              "color": "7057ff"
+            },
+            {
+              "name": "triage",
+              "color": "fbca04"
+            }
+          ],
+          "assignees": [
+            "R3disme"
+          ],
+          "fields": {
+            "Title": "LOGO-USAGE.md links to the old R3disme/woggle repository",
+            "Status": "Todo",
+            "Priority": "P2",
+            "Area": "Publication",
+            "Target": "v1.2.0",
+            "Component": "Wiki and docs",
+            "Files": "LOGO-USAGE.md"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQM7zhNxrwA",
+          "kind": "issue",
+          "number": 31,
+          "title": "Wiki: Servers page links to a missing IRCv3 section",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/31",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "bug",
+              "color": "d73a4a"
+            },
+            {
+              "name": "good first issue",
+              "color": "7057ff"
+            },
+            {
+              "name": "wiki",
+              "color": "bed600"
+            },
+            {
+              "name": "triage",
+              "color": "fbca04"
+            }
+          ],
+          "assignees": [
+            "R3disme"
+          ],
+          "fields": {
+            "Title": "Wiki: Servers page links to a missing IRCv3 section",
+            "Status": "Todo",
+            "Priority": "P2",
+            "Area": "Wiki",
+            "Target": "Later",
+            "Component": "Wiki and docs",
+            "Files": "wiki: Servers.md"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQM7zhNxsBI",
+          "kind": "issue",
+          "number": 12,
+          "title": "Installer: write the Woggle config to the woggle folder",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle-scripts/issues/12",
+          "repo": "WoggleSL/woggle-scripts",
+          "labels": [
+            {
+              "name": "enhancement",
+              "color": "a2eeef"
+            },
+            {
+              "name": "installer",
+              "color": "5319E7"
+            },
+            {
+              "name": "halloy",
+              "color": "D93F0B"
+            }
+          ],
+          "assignees": [
+            "R3disme"
+          ],
+          "fields": {
+            "Title": "Installer: write the Woggle config to the woggle folder",
+            "Status": "Todo",
+            "Priority": "P0",
+            "Area": "Release",
+            "Target": "v1.2.0",
+            "Component": "Woggle Scripts installer",
+            "Files": "installer/setup.py, installer.yml, tools/test_clients.py"
           }
         }
       ]
@@ -456,7 +872,7 @@
       "description": "Review and maintenance of the flag word lists, per language team.",
       "readme": "Work on the flag lists Woggle uses to highlight risky phrasing.\n\nLanguage teams (norwegian, danish, swedish) review their own list: ordinary words wrongly flagged, missing phrasings, and severities. Each review is a draft item; findings go into issues in WoggleSL/woggle.",
       "url": "https://github.com/orgs/WoggleSL/projects/2",
-      "updatedAt": "2026-12-02T12:54:06Z",
+      "updatedAt": "2026-12-02T15:44:46Z",
       "fields": [
         {
           "name": "Title",
@@ -542,6 +958,38 @@
         {
           "name": "Target date",
           "type": "DATE"
+        },
+        {
+          "name": "Component",
+          "type": "SINGLE_SELECT",
+          "options": [
+            "Chatting",
+            "Moderation sidebar",
+            "Flagged messages",
+            "Quick chat",
+            "Moderator coordination",
+            "PM autoreply",
+            "Nick list",
+            "Notifications",
+            "Chat logs",
+            "Settings and config",
+            "Keyboard and panes",
+            "Updates and install",
+            "Packaging",
+            "Branding",
+            "Flag lists",
+            "Translations",
+            "Wiki and docs",
+            "Website",
+            "CI and release",
+            "Woggle Scripts installer",
+            "Client scripts",
+            "Security"
+          ]
+        },
+        {
+          "name": "Files",
+          "type": "TEXT"
         }
       ],
       "views": [
@@ -573,8 +1021,20 @@
           "repo": "WoggleSL/woggle",
           "labels": [
             {
+              "name": "help wanted",
+              "color": "008672"
+            },
+            {
               "name": "flags",
               "color": "e2007a"
+            },
+            {
+              "name": "lang:da",
+              "color": "C8102E"
+            },
+            {
+              "name": "lang:sv",
+              "color": "006AA7"
             }
           ],
           "assignees": [],
@@ -584,7 +1044,9 @@
             "Priority": "P1",
             "Language": "Danish",
             "Start date": "2026-12-07",
-            "Target date": "2026-12-13"
+            "Target date": "2026-12-13",
+            "Component": "Flag lists",
+            "Files": "flags/*-da.txt, flags/*-sv.txt, data/src/flags/lang.rs"
           }
         },
         {
@@ -604,7 +1066,9 @@
             "Priority": "P1",
             "Language": "Norwegian",
             "Start date": "2026-12-07",
-            "Target date": "2026-12-20"
+            "Target date": "2026-12-20",
+            "Component": "Flag lists",
+            "Files": "flags/*-no.txt"
           }
         },
         {
@@ -624,7 +1088,9 @@
             "Priority": "P1",
             "Language": "Danish",
             "Start date": "2026-12-07",
-            "Target date": "2026-12-20"
+            "Target date": "2026-12-20",
+            "Component": "Flag lists",
+            "Files": "flags/*-da.txt"
           }
         },
         {
@@ -644,7 +1110,9 @@
             "Priority": "P1",
             "Language": "Swedish",
             "Start date": "2026-12-07",
-            "Target date": "2026-12-20"
+            "Target date": "2026-12-20",
+            "Component": "Flag lists",
+            "Files": "flags/*-sv.txt"
           }
         },
         {
@@ -664,7 +1132,164 @@
             "Priority": "P2",
             "Language": "English",
             "Start date": "2027-01-04",
-            "Target date": "2027-01-31"
+            "Target date": "2027-01-31",
+            "Component": "Flag lists",
+            "Files": "flags/*-en.txt"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQNAzhNxqvY",
+          "kind": "issue",
+          "number": 26,
+          "title": "Review the Norwegian wiki translation",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/26",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "help wanted",
+              "color": "008672"
+            },
+            {
+              "name": "wiki",
+              "color": "bed600"
+            },
+            {
+              "name": "triage",
+              "color": "fbca04"
+            },
+            {
+              "name": "lang:no",
+              "color": "BA0C2F"
+            }
+          ],
+          "assignees": [
+            "R3disme"
+          ],
+          "fields": {
+            "Title": "Review the Norwegian wiki translation",
+            "Status": "Todo",
+            "Priority": "P2",
+            "Language": "Norwegian",
+            "Component": "Translations",
+            "Files": "wiki: no/*.md, no/_Sidebar.md"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQNAzhNxq70",
+          "kind": "issue",
+          "number": 27,
+          "title": "Review the Danish wiki translation",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/27",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "help wanted",
+              "color": "008672"
+            },
+            {
+              "name": "wiki",
+              "color": "bed600"
+            },
+            {
+              "name": "triage",
+              "color": "fbca04"
+            },
+            {
+              "name": "lang:da",
+              "color": "C8102E"
+            }
+          ],
+          "assignees": [
+            "R3disme"
+          ],
+          "fields": {
+            "Title": "Review the Danish wiki translation",
+            "Status": "Todo",
+            "Priority": "P2",
+            "Language": "Danish",
+            "Component": "Translations",
+            "Files": "wiki: da/*.md, da/_Sidebar.md"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQNAzhNxrIc",
+          "kind": "issue",
+          "number": 28,
+          "title": "Review the Swedish wiki translation",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/28",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "help wanted",
+              "color": "008672"
+            },
+            {
+              "name": "wiki",
+              "color": "bed600"
+            },
+            {
+              "name": "triage",
+              "color": "fbca04"
+            },
+            {
+              "name": "lang:sv",
+              "color": "006AA7"
+            }
+          ],
+          "assignees": [
+            "R3disme"
+          ],
+          "fields": {
+            "Title": "Review the Swedish wiki translation",
+            "Status": "Todo",
+            "Priority": "P2",
+            "Language": "Swedish",
+            "Component": "Translations",
+            "Files": "wiki: sv/*.md, sv/_Sidebar.md"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQNAzhNxrWQ",
+          "kind": "issue",
+          "number": 29,
+          "title": "Translate the remaining wiki pages",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/29",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "help wanted",
+              "color": "008672"
+            },
+            {
+              "name": "good first issue",
+              "color": "7057ff"
+            },
+            {
+              "name": "wiki",
+              "color": "bed600"
+            },
+            {
+              "name": "triage",
+              "color": "fbca04"
+            }
+          ],
+          "assignees": [
+            "R3disme"
+          ],
+          "fields": {
+            "Title": "Translate the remaining wiki pages",
+            "Status": "Todo",
+            "Priority": "P2",
+            "Component": "Translations",
+            "Files": "wiki: no/, da/, sv/"
           }
         }
       ]
@@ -676,7 +1301,7 @@
       "description": "Upcoming Woggle releases and what each one needs.",
       "readme": "One item per release. Open the linked issue for the checklist. Planned releases without an issue yet are draft items with their checklist in the body.",
       "url": "https://github.com/orgs/WoggleSL/projects/3",
-      "updatedAt": "2026-12-02T12:54:12Z",
+      "updatedAt": "2026-12-02T15:45:00Z",
       "fields": [
         {
           "name": "Title",
@@ -760,6 +1385,38 @@
         {
           "name": "Target date",
           "type": "DATE"
+        },
+        {
+          "name": "Component",
+          "type": "SINGLE_SELECT",
+          "options": [
+            "Chatting",
+            "Moderation sidebar",
+            "Flagged messages",
+            "Quick chat",
+            "Moderator coordination",
+            "PM autoreply",
+            "Nick list",
+            "Notifications",
+            "Chat logs",
+            "Settings and config",
+            "Keyboard and panes",
+            "Updates and install",
+            "Packaging",
+            "Branding",
+            "Flag lists",
+            "Translations",
+            "Wiki and docs",
+            "Website",
+            "CI and release",
+            "Woggle Scripts installer",
+            "Client scripts",
+            "Security"
+          ]
+        },
+        {
+          "name": "Files",
+          "type": "TEXT"
         }
       ],
       "views": [
@@ -795,14 +1452,18 @@
               "color": "ecac00"
             }
           ],
-          "assignees": [],
+          "assignees": [
+            "R3disme"
+          ],
           "fields": {
             "Title": "Release v1.2.0",
             "Status": "Todo",
             "Priority": "P0",
             "Release": "v1.2.0",
             "Start date": "2026-12-07",
-            "Target date": "2026-12-13"
+            "Target date": "2026-12-13",
+            "Component": "CI and release",
+            "Files": "VERSION, CHANGELOG.md, .github/workflows/scoutlink-build.yml"
           }
         },
         {
@@ -824,24 +1485,81 @@
             "Start date": "2026-12-14",
             "Target date": "2027-01-15"
           }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQNFzhNxp7k",
+          "kind": "issue",
+          "number": 23,
+          "title": "Rename the config, data and cache folders from halloy to woggle",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/23",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "enhancement",
+              "color": "a2eeef"
+            },
+            {
+              "name": "triage",
+              "color": "fbca04"
+            }
+          ],
+          "assignees": [
+            "R3disme"
+          ],
+          "fields": {
+            "Title": "Rename the config, data and cache folders from halloy to woggle",
+            "Status": "In review",
+            "Priority": "P0",
+            "Release": "v1.2.0",
+            "Component": "Settings and config",
+            "Files": "data/src/environment.rs, src/main.rs, data/src/log.rs, PRIVACY.md"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQNFzhNxqVE",
+          "kind": "issue",
+          "number": 24,
+          "title": "Flatpak bundle and macOS build in CI",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/24",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "ci",
+              "color": "1e73be"
+            },
+            {
+              "name": "triage",
+              "color": "fbca04"
+            },
+            {
+              "name": "packaging",
+              "color": "5319E7"
+            },
+            {
+              "name": "macos",
+              "color": "D4C5F9"
+            }
+          ],
+          "assignees": [
+            "R3disme"
+          ],
+          "fields": {
+            "Title": "Flatpak bundle and macOS build in CI",
+            "Status": "In progress",
+            "Priority": "P1",
+            "Release": "v1.2.0",
+            "Component": "Packaging",
+            "Files": ".github/workflows/scoutlink-build.yml, scripts/build-macos.sh, scripts/package-macos.sh, assets/macos/"
+          }
         }
       ]
     }
   ],
   "openIssues": [
-    {
-      "number": 9,
-      "title": "Go public: README, description and vulnerability reporting",
-      "url": "https://github.com/WoggleSL/woggle/issues/9",
-      "createdAt": "2026-12-02T12:32:42Z",
-      "labels": [
-        {
-          "name": "publication",
-          "color": "1d1756"
-        }
-      ],
-      "assignees": []
-    },
     {
       "number": 10,
       "title": "Downloads and updates without a GitHub login",
@@ -855,9 +1573,15 @@
         {
           "name": "release",
           "color": "ecac00"
+        },
+        {
+          "name": "packaging",
+          "color": "5319E7"
         }
       ],
-      "assignees": []
+      "assignees": [
+        "R3disme"
+      ]
     },
     {
       "number": 11,
@@ -870,7 +1594,9 @@
           "color": "ecac00"
         }
       ],
-      "assignees": []
+      "assignees": [
+        "R3disme"
+      ]
     },
     {
       "number": 12,
@@ -883,7 +1609,9 @@
           "color": "1e73be"
         }
       ],
-      "assignees": []
+      "assignees": [
+        "R3disme"
+      ]
     },
     {
       "number": 13,
@@ -892,8 +1620,20 @@
       "createdAt": "2026-12-02T12:32:51Z",
       "labels": [
         {
+          "name": "help wanted",
+          "color": "008672"
+        },
+        {
           "name": "flags",
           "color": "e2007a"
+        },
+        {
+          "name": "lang:da",
+          "color": "C8102E"
+        },
+        {
+          "name": "lang:sv",
+          "color": "006AA7"
         }
       ],
       "assignees": []
@@ -909,7 +1649,9 @@
           "color": "d73a4a"
         }
       ],
-      "assignees": []
+      "assignees": [
+        "R3disme"
+      ]
     },
     {
       "number": 15,
@@ -922,7 +1664,9 @@
           "color": "d73a4a"
         }
       ],
-      "assignees": []
+      "assignees": [
+        "R3disme"
+      ]
     },
     {
       "number": 16,
@@ -933,9 +1677,15 @@
         {
           "name": "publication",
           "color": "1d1756"
+        },
+        {
+          "name": "packaging",
+          "color": "5319E7"
         }
       ],
-      "assignees": []
+      "assignees": [
+        "R3disme"
+      ]
     },
     {
       "number": 17,
@@ -948,7 +1698,9 @@
           "color": "1e73be"
         }
       ],
-      "assignees": []
+      "assignees": [
+        "R3disme"
+      ]
     },
     {
       "number": 18,
@@ -956,6 +1708,14 @@
       "url": "https://github.com/WoggleSL/woggle/issues/18",
       "createdAt": "2026-12-02T12:33:01Z",
       "labels": [
+        {
+          "name": "help wanted",
+          "color": "008672"
+        },
+        {
+          "name": "good first issue",
+          "color": "7057ff"
+        },
         {
           "name": "wiki",
           "color": "bed600"
@@ -972,9 +1732,15 @@
         {
           "name": "release",
           "color": "ecac00"
+        },
+        {
+          "name": "packaging",
+          "color": "5319E7"
         }
       ],
-      "assignees": []
+      "assignees": [
+        "R3disme"
+      ]
     },
     {
       "number": 20,
@@ -987,7 +1753,236 @@
           "color": "ecac00"
         }
       ],
-      "assignees": []
+      "assignees": [
+        "R3disme"
+      ]
+    },
+    {
+      "number": 23,
+      "title": "Rename the config, data and cache folders from halloy to woggle",
+      "url": "https://github.com/WoggleSL/woggle/issues/23",
+      "createdAt": "2026-12-02T13:29:29Z",
+      "labels": [
+        {
+          "name": "enhancement",
+          "color": "a2eeef"
+        },
+        {
+          "name": "triage",
+          "color": "fbca04"
+        }
+      ],
+      "assignees": [
+        "R3disme"
+      ]
+    },
+    {
+      "number": 24,
+      "title": "Flatpak bundle and macOS build in CI",
+      "url": "https://github.com/WoggleSL/woggle/issues/24",
+      "createdAt": "2026-12-02T13:29:50Z",
+      "labels": [
+        {
+          "name": "ci",
+          "color": "1e73be"
+        },
+        {
+          "name": "triage",
+          "color": "fbca04"
+        },
+        {
+          "name": "packaging",
+          "color": "5319E7"
+        },
+        {
+          "name": "macos",
+          "color": "D4C5F9"
+        }
+      ],
+      "assignees": [
+        "R3disme"
+      ]
+    },
+    {
+      "number": 25,
+      "title": "Test Woggle on macOS",
+      "url": "https://github.com/WoggleSL/woggle/issues/25",
+      "createdAt": "2026-12-02T13:30:12Z",
+      "labels": [
+        {
+          "name": "help wanted",
+          "color": "008672"
+        },
+        {
+          "name": "triage",
+          "color": "fbca04"
+        },
+        {
+          "name": "macos",
+          "color": "D4C5F9"
+        }
+      ],
+      "assignees": [
+        "R3disme"
+      ]
+    },
+    {
+      "number": 26,
+      "title": "Review the Norwegian wiki translation",
+      "url": "https://github.com/WoggleSL/woggle/issues/26",
+      "createdAt": "2026-12-02T13:30:22Z",
+      "labels": [
+        {
+          "name": "help wanted",
+          "color": "008672"
+        },
+        {
+          "name": "wiki",
+          "color": "bed600"
+        },
+        {
+          "name": "triage",
+          "color": "fbca04"
+        },
+        {
+          "name": "lang:no",
+          "color": "BA0C2F"
+        }
+      ],
+      "assignees": [
+        "R3disme"
+      ]
+    },
+    {
+      "number": 27,
+      "title": "Review the Danish wiki translation",
+      "url": "https://github.com/WoggleSL/woggle/issues/27",
+      "createdAt": "2026-12-02T13:30:36Z",
+      "labels": [
+        {
+          "name": "help wanted",
+          "color": "008672"
+        },
+        {
+          "name": "wiki",
+          "color": "bed600"
+        },
+        {
+          "name": "triage",
+          "color": "fbca04"
+        },
+        {
+          "name": "lang:da",
+          "color": "C8102E"
+        }
+      ],
+      "assignees": [
+        "R3disme"
+      ]
+    },
+    {
+      "number": 28,
+      "title": "Review the Swedish wiki translation",
+      "url": "https://github.com/WoggleSL/woggle/issues/28",
+      "createdAt": "2026-12-02T13:30:47Z",
+      "labels": [
+        {
+          "name": "help wanted",
+          "color": "008672"
+        },
+        {
+          "name": "wiki",
+          "color": "bed600"
+        },
+        {
+          "name": "triage",
+          "color": "fbca04"
+        },
+        {
+          "name": "lang:sv",
+          "color": "006AA7"
+        }
+      ],
+      "assignees": [
+        "R3disme"
+      ]
+    },
+    {
+      "number": 29,
+      "title": "Translate the remaining wiki pages",
+      "url": "https://github.com/WoggleSL/woggle/issues/29",
+      "createdAt": "2026-12-02T13:30:57Z",
+      "labels": [
+        {
+          "name": "help wanted",
+          "color": "008672"
+        },
+        {
+          "name": "good first issue",
+          "color": "7057ff"
+        },
+        {
+          "name": "wiki",
+          "color": "bed600"
+        },
+        {
+          "name": "triage",
+          "color": "fbca04"
+        }
+      ],
+      "assignees": [
+        "R3disme"
+      ]
+    },
+    {
+      "number": 30,
+      "title": "LOGO-USAGE.md links to the old R3disme/woggle repository",
+      "url": "https://github.com/WoggleSL/woggle/issues/30",
+      "createdAt": "2026-12-02T13:31:05Z",
+      "labels": [
+        {
+          "name": "documentation",
+          "color": "0075ca"
+        },
+        {
+          "name": "good first issue",
+          "color": "7057ff"
+        },
+        {
+          "name": "triage",
+          "color": "fbca04"
+        }
+      ],
+      "assignees": [
+        "R3disme"
+      ]
+    },
+    {
+      "number": 31,
+      "title": "Wiki: Servers page links to a missing IRCv3 section",
+      "url": "https://github.com/WoggleSL/woggle/issues/31",
+      "createdAt": "2026-12-02T13:31:18Z",
+      "labels": [
+        {
+          "name": "bug",
+          "color": "d73a4a"
+        },
+        {
+          "name": "good first issue",
+          "color": "7057ff"
+        },
+        {
+          "name": "wiki",
+          "color": "bed600"
+        },
+        {
+          "name": "triage",
+          "color": "fbca04"
+        }
+      ],
+      "assignees": [
+        "R3disme"
+      ]
     }
   ],
   "releases": [
@@ -997,7 +1992,19 @@
       "url": "https://github.com/WoggleSL/woggle/releases/tag/v1.1.0",
       "prerelease": false,
       "publishedAt": "2026-12-01T11:52:28Z",
-      "body": "Woggle v1.1.0, the moderation IRC client for ScoutLink. See CHANGELOG.md for what changed."
+      "body": "Woggle v1.1.0, the moderation IRC client for ScoutLink. See CHANGELOG.md for what changed.",
+      "assets": [
+        {
+          "name": "woggle-linux-x86_64.tar.gz",
+          "size": 32360120,
+          "url": "https://github.com/WoggleSL/woggle/releases/download/v1.1.0/woggle-linux-x86_64.tar.gz"
+        },
+        {
+          "name": "woggle-windows-x86_64.zip",
+          "size": 24088677,
+          "url": "https://github.com/WoggleSL/woggle/releases/download/v1.1.0/woggle-windows-x86_64.zip"
+        }
+      ]
     },
     {
       "name": "Woggle v1.0.0",
@@ -1005,7 +2012,19 @@
       "url": "https://github.com/WoggleSL/woggle/releases/tag/v1.0.0",
       "prerelease": false,
       "publishedAt": "2026-12-01T10:02:23Z",
-      "body": "Woggle v1.0.0, the moderation IRC client for ScoutLink. See CHANGELOG.md for what changed."
+      "body": "Woggle v1.0.0, the moderation IRC client for ScoutLink. See CHANGELOG.md for what changed.",
+      "assets": [
+        {
+          "name": "woggle-linux-x86_64.tar.gz",
+          "size": 32333775,
+          "url": "https://github.com/WoggleSL/woggle/releases/download/v1.0.0/woggle-linux-x86_64.tar.gz"
+        },
+        {
+          "name": "woggle-windows-x86_64.zip",
+          "size": 24058754,
+          "url": "https://github.com/WoggleSL/woggle/releases/download/v1.0.0/woggle-windows-x86_64.zip"
+        }
+      ]
     },
     {
       "name": "Woggle v0.2.0",
@@ -1013,7 +2032,19 @@
       "url": "https://github.com/WoggleSL/woggle/releases/tag/v0.2.0",
       "prerelease": true,
       "publishedAt": "2026-11-30T10:53:00Z",
-      "body": "Private test build of Woggle (based on Halloy) for ScoutLink."
+      "body": "Private test build of Woggle (based on Halloy) for ScoutLink.",
+      "assets": [
+        {
+          "name": "woggle-windows-x86_64.zip",
+          "size": 23559071,
+          "url": "https://github.com/WoggleSL/woggle/releases/download/v0.2.0/woggle-windows-x86_64.zip"
+        },
+        {
+          "name": "woggle-linux-x86_64.tar.gz",
+          "size": 31329847,
+          "url": "https://github.com/WoggleSL/woggle/releases/download/v0.2.0/woggle-linux-x86_64.tar.gz"
+        }
+      ]
     },
     {
       "name": "halloy-scoutlink v0.1.0",
@@ -1021,7 +2052,19 @@
       "url": "https://github.com/WoggleSL/woggle/releases/tag/v0.1.0",
       "prerelease": true,
       "publishedAt": "2026-11-29T22:08:50Z",
-      "body": "Private test build for ScoutLink."
+      "body": "Private test build for ScoutLink.",
+      "assets": [
+        {
+          "name": "halloy-scoutlink-windows-x86_64.zip",
+          "size": 23883469,
+          "url": "https://github.com/WoggleSL/woggle/releases/download/v0.1.0/halloy-scoutlink-windows-x86_64.zip"
+        },
+        {
+          "name": "halloy-scoutlink-linux-x86_64.tar.gz",
+          "size": 31872330,
+          "url": "https://github.com/WoggleSL/woggle/releases/download/v0.1.0/halloy-scoutlink-linux-x86_64.tar.gz"
+        }
+      ]
     }
   ]
 }

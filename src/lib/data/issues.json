@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T13:17:10.339Z",
+  "generatedAt": "2026-12-02T15:45:59.727Z",
   "repos": [
     {
       "slug": "woggle",
@@ -8,9 +8,472 @@
     {
       "slug": "woggle-scripts",
       "name": "Woggle Scripts"
+    },
+    {
+      "slug": "wogglesl.github.io",
+      "name": "Website"
     }
   ],
   "issues": [
+    {
+      "repo": "woggle",
+      "number": 31,
+      "title": "Wiki: Servers page links to a missing IRCv3 section",
+      "state": "OPEN",
+      "stateReason": null,
+      "body": "The Servers page links to `Home#ircv3-capabilities`, but Home has no such heading (it came from Halloy's docs). The website build warns about it on every deploy.\n\n- [ ] Point the link to the IRCv3 page or section that exists, or remove it",
+      "url": "https://github.com/WoggleSL/woggle/issues/31",
+      "createdAt": "2026-12-02T13:31:18Z",
+      "updatedAt": "2026-12-02T13:31:28Z",
+      "closedAt": null,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [
+        {
+          "name": "bug",
+          "color": "d73a4a"
+        },
+        {
+          "name": "good first issue",
+          "color": "7057ff"
+        },
+        {
+          "name": "wiki",
+          "color": "bed600"
+        },
+        {
+          "name": "triage",
+          "color": "fbca04"
+        }
+      ],
+      "assignees": [
+        {
+          "login": "R3disme",
+          "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+        }
+      ],
+      "project": {
+        "Title": "Wiki: Servers page links to a missing IRCv3 section",
+        "Status": "Todo",
+        "Priority": "P2",
+        "Area": "Wiki",
+        "Target": "Later",
+        "Component": "Wiki and docs",
+        "Files": "wiki: Servers.md"
+      },
+      "linked": [],
+      "commentCount": 0,
+      "comments": []
+    },
+    {
+      "repo": "woggle",
+      "number": 30,
+      "title": "LOGO-USAGE.md links to the old R3disme/woggle repository",
+      "state": "OPEN",
+      "stateReason": null,
+      "body": "`LOGO-USAGE.md` still points people to `https://github.com/R3disme/woggle/issues/new` for questions. It redirects today, but it should say `https://github.com/WoggleSL/woggle/issues/new`. The website renders this file on `/logo-usage/`, so it shows there too.\n\n- [ ] Fix the link\n- [ ] `git grep -n R3disme/` for any other old links (keep author credits)",
+      "url": "https://github.com/WoggleSL/woggle/issues/30",
+      "createdAt": "2026-12-02T13:31:05Z",
+      "updatedAt": "2026-12-02T13:31:15Z",
+      "closedAt": null,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [
+        {
+          "name": "documentation",
+          "color": "0075ca"
+        },
+        {
+          "name": "good first issue",
+          "color": "7057ff"
+        },
+        {
+          "name": "triage",
+          "color": "fbca04"
+        }
+      ],
+      "assignees": [
+        {
+          "login": "R3disme",
+          "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+        }
+      ],
+      "project": {
+        "Title": "LOGO-USAGE.md links to the old R3disme/woggle repository",
+        "Status": "Todo",
+        "Priority": "P2",
+        "Area": "Publication",
+        "Target": "v1.2.0",
+        "Component": "Wiki and docs",
+        "Files": "LOGO-USAGE.md"
+      },
+      "linked": [],
+      "commentCount": 0,
+      "comments": []
+    },
+    {
+      "repo": "woggle",
+      "number": 29,
+      "title": "Translate the remaining wiki pages",
+      "state": "OPEN",
+      "stateReason": null,
+      "body": "Ten pages are translated into Norwegian, Danish and Swedish. The rest (configuration reference, guides, Stats, Commands and so on) are English only and the translated sidebars link to them with \"(engelsk)/(engelska)\".\n\nPick a page, copy it to `<lang>-<Page>.md` in the `no/`, `da/` or `sv/` folder of the wiki, translate it and add it to that language's `_Sidebar.md`. Keep code blocks, setting names and file paths in English.\n\nMost useful next: Commands, Keyboard, Notifications, Servers.",
+      "url": "https://github.com/WoggleSL/woggle/issues/29",
+      "createdAt": "2026-12-02T13:30:57Z",
+      "updatedAt": "2026-12-02T13:31:08Z",
+      "closedAt": null,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [
+        {
+          "name": "help wanted",
+          "color": "008672"
+        },
+        {
+          "name": "good first issue",
+          "color": "7057ff"
+        },
+        {
+          "name": "wiki",
+          "color": "bed600"
+        },
+        {
+          "name": "triage",
+          "color": "fbca04"
+        }
+      ],
+      "assignees": [
+        {
+          "login": "R3disme",
+          "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+        }
+      ],
+      "project": {
+        "Title": "Translate the remaining wiki pages",
+        "Status": "Todo",
+        "Priority": "P2",
+        "Component": "Translations",
+        "Files": "wiki: no/, da/, sv/"
+      },
+      "linked": [],
+      "commentCount": 0,
+      "comments": []
+    },
+    {
+      "repo": "woggle",
+      "number": 28,
+      "title": "Review the Swedish wiki translation",
+      "state": "OPEN",
+      "stateReason": null,
+      "body": "The wiki has Swedish versions of the main pages (`sv-Home`, `sv-Installation`, `sv-Getting-Started`, `sv-Features`, `sv-Windows-and-Menus`, `sv-Keybinds`, `sv-Flag-Lists`, `sv-Configuration`, `sv-Uninstallation`, `sv-Get-in-Touch`). They need a native read-through.\n\nWords that were guessed and need checking: ge ban, svordomar, nicklista, sidopanel, hamburgarmeny, kortkommandon, flagglistor, kanalmoder, borta-text, \"fingervisning\" (hint) and \"släpps\" (a flag being dropped). The \"klockan sex\" example on Flag Lists is explained a bit redundantly.\n\n- [ ] Read every page and fix wording directly in the wiki (anyone can edit)\n- [ ] Check which interface texts Woggle shows in Swedish and make the wiki match\n- [ ] Decide whether the sidebar should keep \"(engelska)\" after links to English-only pages\n\n@WoggleSL/swedish",
+      "url": "https://github.com/WoggleSL/woggle/issues/28",
+      "createdAt": "2026-12-02T13:30:47Z",
+      "updatedAt": "2026-12-02T13:30:58Z",
+      "closedAt": null,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [
+        {
+          "name": "help wanted",
+          "color": "008672"
+        },
+        {
+          "name": "wiki",
+          "color": "bed600"
+        },
+        {
+          "name": "triage",
+          "color": "fbca04"
+        },
+        {
+          "name": "lang:sv",
+          "color": "006AA7"
+        }
+      ],
+      "assignees": [
+        {
+          "login": "R3disme",
+          "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+        }
+      ],
+      "project": {
+        "Title": "Review the Swedish wiki translation",
+        "Status": "Todo",
+        "Priority": "P2",
+        "Language": "Swedish",
+        "Component": "Translations",
+        "Files": "wiki: sv/*.md, sv/_Sidebar.md"
+      },
+      "linked": [],
+      "commentCount": 0,
+      "comments": []
+    },
+    {
+      "repo": "woggle",
+      "number": 27,
+      "title": "Review the Danish wiki translation",
+      "state": "OPEN",
+      "stateReason": null,
+      "body": "The wiki has Danish versions of the main pages (`da-Home`, `da-Installation`, `da-Getting-Started`, `da-Features`, `da-Windows-and-Menus`, `da-Keybinds`, `da-Flag-Lists`, `da-Configuration`, `da-Uninstallation`, `da-Get-in-Touch`). They need a native read-through.\n\nWords that were guessed and need checking: giv ban, bandeord, nikliste, sidepanel, burgermenu, genveje, flaglister, væk-tekst, kanaltilstande.\n\n- [ ] Read every page and fix wording directly in the wiki (anyone can edit)\n- [ ] Check which interface texts Woggle shows in Danish and make the wiki match\n- [ ] Decide whether the sidebar should keep \"(engelsk)\" after links to English-only pages\n\n@WoggleSL/danish",
+      "url": "https://github.com/WoggleSL/woggle/issues/27",
+      "createdAt": "2026-12-02T13:30:36Z",
+      "updatedAt": "2026-12-02T13:30:47Z",
+      "closedAt": null,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [
+        {
+          "name": "help wanted",
+          "color": "008672"
+        },
+        {
+          "name": "wiki",
+          "color": "bed600"
+        },
+        {
+          "name": "triage",
+          "color": "fbca04"
+        },
+        {
+          "name": "lang:da",
+          "color": "C8102E"
+        }
+      ],
+      "assignees": [
+        {
+          "login": "R3disme",
+          "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+        }
+      ],
+      "project": {
+        "Title": "Review the Danish wiki translation",
+        "Status": "Todo",
+        "Priority": "P2",
+        "Language": "Danish",
+        "Component": "Translations",
+        "Files": "wiki: da/*.md, da/_Sidebar.md"
+      },
+      "linked": [],
+      "commentCount": 0,
+      "comments": []
+    },
+    {
+      "repo": "woggle",
+      "number": 26,
+      "title": "Review the Norwegian wiki translation",
+      "state": "OPEN",
+      "stateReason": null,
+      "body": "The wiki has Norwegian versions of the main pages (`no-Home`, `no-Installation`, `no-Getting-Started`, `no-Features`, `no-Windows-and-Menus`, `no-Keybinds`, `no-Flag-Lists`, `no-Configuration`, `no-Uninstallation`, `no-Get-in-Touch`). They were translated quickly and need a native read-through.\n\nWords that were guessed and need checking: kicke, gi ban, banning (for swearing), nikkliste, sidefelt, burgermeny, hurtigchat, hurtigtaster, flaggelister, borte-tekst.\n\n- [ ] Read every page and fix wording directly in the wiki (anyone can edit)\n- [ ] Check that interface names match what Woggle shows (Tastatur, Flagg, Forbindelse, Kanalmodus, Woglog)\n- [ ] Decide whether the sidebar should keep \"(engelsk)\" after links to pages that are only in English\n\n@WoggleSL/norwegian",
+      "url": "https://github.com/WoggleSL/woggle/issues/26",
+      "createdAt": "2026-12-02T13:30:22Z",
+      "updatedAt": "2026-12-02T13:30:34Z",
+      "closedAt": null,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [
+        {
+          "name": "help wanted",
+          "color": "008672"
+        },
+        {
+          "name": "wiki",
+          "color": "bed600"
+        },
+        {
+          "name": "triage",
+          "color": "fbca04"
+        },
+        {
+          "name": "lang:no",
+          "color": "BA0C2F"
+        }
+      ],
+      "assignees": [
+        {
+          "login": "R3disme",
+          "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+        }
+      ],
+      "project": {
+        "Title": "Review the Norwegian wiki translation",
+        "Status": "Todo",
+        "Priority": "P2",
+        "Language": "Norwegian",
+        "Component": "Translations",
+        "Files": "wiki: no/*.md, no/_Sidebar.md"
+      },
+      "linked": [],
+      "commentCount": 0,
+      "comments": []
+    },
+    {
+      "repo": "woggle",
+      "number": 25,
+      "title": "Test Woggle on macOS",
+      "state": "OPEN",
+      "stateReason": null,
+      "body": "Nobody on the team has tested Woggle on a Mac yet. Once the macOS build from the Flatpak/macOS CI issue is attached to a release, someone with a Mac needs to check:\n\n- [ ] The dmg opens and the app starts (unsigned: right-click → Open)\n- [ ] Connects to a server, the ScoutLink panel, quick chat and flagged messages work\n- [ ] Notifications and ntfy\n- [ ] Config, logs and data end up in `~/Library/Application Support/woggle`\n- [ ] Keyboard shortcuts use Cmd where expected\n\nComment with your macOS version and chip (Intel or Apple silicon). Test only against the local test IRC server, not the real ScoutLink network.",
+      "url": "https://github.com/WoggleSL/woggle/issues/25",
+      "createdAt": "2026-12-02T13:30:12Z",
+      "updatedAt": "2026-12-02T13:30:26Z",
+      "closedAt": null,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [
+        {
+          "name": "help wanted",
+          "color": "008672"
+        },
+        {
+          "name": "triage",
+          "color": "fbca04"
+        },
+        {
+          "name": "macos",
+          "color": "D4C5F9"
+        }
+      ],
+      "assignees": [
+        {
+          "login": "R3disme",
+          "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+        }
+      ],
+      "project": {
+        "Title": "Test Woggle on macOS",
+        "Status": "Todo",
+        "Priority": "P2",
+        "Area": "Release",
+        "Target": "Later",
+        "Component": "Packaging",
+        "Files": "assets/macos/Woggle.app, assets/macos/Info.plist.in"
+      },
+      "linked": [],
+      "commentCount": 0,
+      "comments": []
+    },
+    {
+      "repo": "woggle",
+      "number": 24,
+      "title": "Flatpak bundle and macOS build in CI",
+      "state": "OPEN",
+      "stateReason": null,
+      "body": "Releases only have Linux (tar.gz) and Windows (zip) builds. The `packaging` branch adds two jobs that run on tags and manual runs:\n\n- **macOS:** universal (Intel + Apple silicon) `Woggle.app` in `woggle-macos-universal.dmg`, with the Woggle icon. Not signed or notarised.\n- **Flatpak:** `woggle-linux-x86_64.flatpak` built from `assets/flatpak/io.github.WoggleSL.Woggle.json` with offline cargo sources.\n\n- [ ] Test run passes for all four builds\n- [ ] Open and merge the PR\n- [ ] Try the dmg on a real Mac (right-click → Open the first time, because it is unsigned)\n- [ ] Try the Flatpak: `flatpak install --user woggle-linux-x86_64.flatpak`\n- [ ] Wiki: installation steps for both, including the unsigned-app warning on macOS",
+      "url": "https://github.com/WoggleSL/woggle/issues/24",
+      "createdAt": "2026-12-02T13:29:50Z",
+      "updatedAt": "2026-12-02T13:30:01Z",
+      "closedAt": null,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [
+        {
+          "name": "ci",
+          "color": "1e73be"
+        },
+        {
+          "name": "triage",
+          "color": "fbca04"
+        },
+        {
+          "name": "packaging",
+          "color": "5319E7"
+        },
+        {
+          "name": "macos",
+          "color": "D4C5F9"
+        }
+      ],
+      "assignees": [
+        {
+          "login": "R3disme",
+          "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+        }
+      ],
+      "project": {
+        "Title": "Flatpak bundle and macOS build in CI",
+        "Status": "In progress",
+        "Priority": "P1",
+        "Area": "Release",
+        "Target": "v1.2.0",
+        "Component": "Packaging",
+        "Files": ".github/workflows/scoutlink-build.yml, scripts/build-macos.sh, scripts/package-macos.sh, assets/macos/",
+        "Release": "v1.2.0"
+      },
+      "linked": [],
+      "commentCount": 0,
+      "comments": []
+    },
+    {
+      "repo": "woggle",
+      "number": 23,
+      "title": "Rename the config, data and cache folders from halloy to woggle",
+      "state": "OPEN",
+      "stateReason": null,
+      "body": "Woggle still reads and writes `~/.config/halloy` (and the Windows and macOS equivalents), so it shares and can break a real Halloy install.\n\nPR #22 moves everything to `woggle` folders and copies over missing files from the old `halloy` folders once, with a marker so a later Halloy install is never copied.\n\n- [x] Folder rename and one-time migration (#22)\n- [x] Tests: copies only missing files, only once; fresh install is marked\n- [x] Merge #22\n- [ ] Woggle Scripts installer writes the config to the new folder (WoggleSL/woggle-scripts issue)\n- [ ] Update the folder paths in the wiki (Configuration, Installation, Uninstallation and the no/da/sv pages)\n- [ ] Mention the move in the v1.2.0 release notes",
+      "url": "https://github.com/WoggleSL/woggle/issues/23",
+      "createdAt": "2026-12-02T13:29:29Z",
+      "updatedAt": "2026-12-02T13:37:21Z",
+      "closedAt": null,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [
+        {
+          "name": "enhancement",
+          "color": "a2eeef"
+        },
+        {
+          "name": "triage",
+          "color": "fbca04"
+        }
+      ],
+      "assignees": [
+        {
+          "login": "R3disme",
+          "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+        }
+      ],
+      "project": {
+        "Title": "Rename the config, data and cache folders from halloy to woggle",
+        "Status": "In review",
+        "Priority": "P0",
+        "Area": "Release",
+        "Target": "v1.2.0",
+        "Component": "Settings and config",
+        "Files": "data/src/environment.rs, src/main.rs, data/src/log.rs, PRIVACY.md",
+        "Release": "v1.2.0"
+      },
+      "linked": [
+        {
+          "kind": "pr",
+          "repo": "woggle",
+          "number": 22,
+          "title": "Own folders for Woggle, copied once from the old halloy folders",
+          "state": "MERGED",
+          "url": "https://github.com/WoggleSL/woggle/pull/22",
+          "closes": true
+        }
+      ],
+      "commentCount": 0,
+      "comments": []
+    },
     {
       "repo": "woggle",
       "number": 20,
@@ -20,7 +483,7 @@
       "body": "Woggle is based on Halloy 2026.10. When Halloy makes a new release:\n\n- [ ] Read its changelog for security and IRC fixes\n- [ ] Merge it into a branch and resolve conflicts in the files Woggle changes (`data/src/client.rs`, the sidebar, settings)\n- [ ] Update the base version in `tools/stats.py` and `stats.yml`",
       "url": "https://github.com/WoggleSL/woggle/issues/20",
       "createdAt": "2026-12-02T12:33:05Z",
-      "updatedAt": "2026-12-02T12:33:05Z",
+      "updatedAt": "2026-12-02T13:29:09Z",
       "closedAt": null,
       "author": {
         "login": "R3disme",
@@ -32,15 +495,24 @@
           "color": "ecac00"
         }
       ],
-      "assignees": [],
+      "assignees": [
+        {
+          "login": "R3disme",
+          "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+        }
+      ],
       "project": {
+        "Title": "Follow upstream Halloy releases",
         "Status": "Todo",
         "Priority": "P2",
         "Area": "Release",
         "Target": "Later",
         "Start date": "2027-01-04",
-        "Target date": "2027-01-31"
+        "Target date": "2027-01-31",
+        "Component": "CI and release",
+        "Files": "Cargo.toml, Cargo.lock, VERSION"
       },
+      "linked": [],
       "commentCount": 0,
       "comments": []
     },
@@ -53,7 +525,7 @@
       "body": "Woggle now has its own app id and AppStream metadata (`assets/linux/io.github.R3disme.Woggle.metainfo.xml`), which Flathub needs.\n\n- [ ] Decide between Flathub, an AUR package, or both\n- [ ] Flathub: test `scripts/flatpak.sh`, add screenshots to the metainfo, open a submission\n- [ ] AUR: a `woggle-bin` package that installs the release binary, desktop file and icons",
       "url": "https://github.com/WoggleSL/woggle/issues/19",
       "createdAt": "2026-12-02T12:33:03Z",
-      "updatedAt": "2026-12-02T12:33:03Z",
+      "updatedAt": "2026-12-02T13:29:17Z",
       "closedAt": null,
       "author": {
         "login": "R3disme",
@@ -63,17 +535,30 @@
         {
           "name": "release",
           "color": "ecac00"
+        },
+        {
+          "name": "packaging",
+          "color": "5319E7"
         }
       ],
-      "assignees": [],
+      "assignees": [
+        {
+          "login": "R3disme",
+          "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+        }
+      ],
       "project": {
+        "Title": "Package for Flathub or the AUR",
         "Status": "Todo",
         "Priority": "P2",
         "Area": "Release",
         "Target": "Later",
         "Start date": "2027-01-04",
-        "Target date": "2027-01-31"
+        "Target date": "2027-01-31",
+        "Component": "Packaging",
+        "Files": "assets/flatpak/io.github.WoggleSL.Woggle.json, assets/linux/"
       },
+      "linked": [],
       "commentCount": 0,
       "comments": []
     },
@@ -86,7 +571,7 @@
       "body": "The screenshots in the wiki's `images/` folder show the interface from v1.1.0. Retake them on the test server after visible interface changes (ScoutLink panel, settings, quick chat, WHOIS card, chat logs, menus), using the same window size so the pages stay consistent.",
       "url": "https://github.com/WoggleSL/woggle/issues/18",
       "createdAt": "2026-12-02T12:33:01Z",
-      "updatedAt": "2026-12-02T12:33:01Z",
+      "updatedAt": "2026-12-02T13:29:15Z",
       "closedAt": null,
       "author": {
         "login": "R3disme",
@@ -94,19 +579,31 @@
       },
       "labels": [
         {
+          "name": "help wanted",
+          "color": "008672"
+        },
+        {
+          "name": "good first issue",
+          "color": "7057ff"
+        },
+        {
           "name": "wiki",
           "color": "bed600"
         }
       ],
       "assignees": [],
       "project": {
-        "Status": "Todo",
+        "Title": "Keep wiki screenshots in sync with the interface",
+        "Status": "In progress",
         "Priority": "P2",
         "Area": "Wiki",
         "Target": "Later",
         "Start date": "2027-01-04",
-        "Target date": "2027-01-31"
+        "Target date": "2027-01-31",
+        "Component": "Wiki and docs",
+        "Files": "wiki: images/, Home.md, Features.md"
       },
+      "linked": [],
       "commentCount": 0,
       "comments": []
     },
@@ -119,7 +616,7 @@
       "body": "`woggle_mod` has unit tests for the coordination rules, but nothing tests the wiring in `client.rs` (which messages reach `handle`, `observe_mode`, op checks).\n\nAdd a test that starts the local test IRC server, connects two clients and checks:\n\n- a non-op cannot get stats or announce bans\n- a shared ban is only taken over after its `MODE +b` was seen\n- an `UNBAN` message alone does not end a ban",
       "url": "https://github.com/WoggleSL/woggle/issues/17",
       "createdAt": "2026-12-02T12:32:59Z",
-      "updatedAt": "2026-12-02T12:32:59Z",
+      "updatedAt": "2026-12-02T13:29:03Z",
       "closedAt": null,
       "author": {
         "login": "R3disme",
@@ -131,15 +628,24 @@
           "color": "1e73be"
         }
       ],
-      "assignees": [],
+      "assignees": [
+        {
+          "login": "R3disme",
+          "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+        }
+      ],
       "project": {
+        "Title": "Integration test for CTCP WOGGLE against the test IRC server",
         "Status": "Todo",
         "Priority": "P2",
         "Area": "CI",
         "Target": "Later",
         "Start date": "2027-01-04",
-        "Target date": "2027-01-31"
+        "Target date": "2027-01-31",
+        "Component": "Moderator coordination",
+        "Files": "data/src/woggle_ctcp.rs, data/src/woggle_mod.rs, data/src/ctcp.rs"
       },
+      "linked": [],
       "commentCount": 0,
       "comments": []
     },
@@ -149,10 +655,10 @@
       "title": "Remove leftover Halloy artwork",
       "state": "OPEN",
       "stateReason": null,
-      "body": "`assets/banner.png` (Halloy's bird banner) and possibly `assets/screenshot.png` and `assets/logo-macos.png` are upstream Halloy artwork that Woggle does not use. They can confuse people about which project they are looking at.\n\n- [ ] Check which files are referenced by the build, packaging or docs\n- [ ] Remove the unused ones or replace them with Woggle artwork",
+      "body": "Upstream Halloy artwork is still in the repository. It confuses people about which project they are looking at.\n\nChecked on `main`: `assets/logo.png`, `logo-256.png` and `logo-macos.png` are already the Woggle logo (used by the window icon and notifications). These are still Halloy's:\n\n- [ ] `assets/banner.png`: Halloy's bird banner, not referenced by the build. Replace with the Woggle banner or delete\n- [ ] `assets/animation.gif` and `assets/screenshot.png`: Halloy screenshots, not referenced by the build. Delete (Woggle screenshots live on the website and wiki)\n- [ ] `assets/macos/Halloy.app/.../halloy.icns`: replaced by `Woggle.app/.../woggle.icns` in the `packaging` branch\n- [ ] `assets/windows/halloy.ico`, `halloy.rc`, `halloy.manifest`: check the icon is Woggle's and rename the files to `woggle.*` (update `scripts/build-windows*.sh`)\n- [ ] `assets/fontello/README.md` and `themes/`: keep, these are fonts and themes, not branding\n\nDone when `git grep -i halloy -- assets` only finds the credit in `LOGO-USAGE.md` and theme metadata.",
       "url": "https://github.com/WoggleSL/woggle/issues/16",
       "createdAt": "2026-12-02T12:32:57Z",
-      "updatedAt": "2026-12-02T12:32:57Z",
+      "updatedAt": "2026-12-02T13:29:19Z",
       "closedAt": null,
       "author": {
         "login": "R3disme",
@@ -162,17 +668,30 @@
         {
           "name": "publication",
           "color": "1d1756"
+        },
+        {
+          "name": "packaging",
+          "color": "5319E7"
         }
       ],
-      "assignees": [],
+      "assignees": [
+        {
+          "login": "R3disme",
+          "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+        }
+      ],
       "project": {
-        "Status": "Todo",
+        "Title": "Remove leftover Halloy artwork",
+        "Status": "In progress",
         "Priority": "P0",
         "Area": "Publication",
         "Target": "Go public",
         "Start date": "2026-12-02",
-        "Target date": "2026-12-06"
+        "Target date": "2026-12-06",
+        "Component": "Branding",
+        "Files": "assets/banner.png, assets/animation.gif, assets/screenshot.png, assets/macos/, assets/windows/"
       },
+      "linked": [],
       "commentCount": 0,
       "comments": []
     },
@@ -185,7 +704,7 @@
       "body": "When the focused pane is an internal buffer (for example the Moderation window or chat logs), clicking a channel in the sidebar opens it in a new split instead of replacing the focused pane. With a few clicks the window fills with small splits.\n\nExpected: the channel replaces the internal pane, like it does when a channel pane is focused.",
       "url": "https://github.com/WoggleSL/woggle/issues/15",
       "createdAt": "2026-12-02T12:32:55Z",
-      "updatedAt": "2026-12-02T12:32:55Z",
+      "updatedAt": "2026-12-02T13:28:56Z",
       "closedAt": null,
       "author": {
         "login": "R3disme",
@@ -197,15 +716,24 @@
           "color": "d73a4a"
         }
       ],
-      "assignees": [],
+      "assignees": [
+        {
+          "login": "R3disme",
+          "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+        }
+      ],
       "project": {
+        "Title": "Clicking a sidebar item from an internal pane opens a split",
         "Status": "Todo",
         "Priority": "P1",
         "Area": "Bugs",
         "Target": "v1.2.0",
         "Start date": "2026-12-07",
-        "Target date": "2026-12-13"
+        "Target date": "2026-12-13",
+        "Component": "Keyboard and panes",
+        "Files": "src/screen/dashboard/sidebar.rs, src/screen/dashboard/pane.rs, data/src/pane.rs"
       },
+      "linked": [],
       "commentCount": 0,
       "comments": []
     },
@@ -218,7 +746,7 @@
       "body": "Pressing Escape while the ScoutLink panel, the settings window or another dialog is open does nothing. Users expect Escape to close the topmost panel or dialog.\n\nSteps: right-click a nick to open the ScoutLink panel, press Escape. The panel stays open.",
       "url": "https://github.com/WoggleSL/woggle/issues/14",
       "createdAt": "2026-12-02T12:32:53Z",
-      "updatedAt": "2026-12-02T12:32:53Z",
+      "updatedAt": "2026-12-02T13:28:53Z",
       "closedAt": null,
       "author": {
         "login": "R3disme",
@@ -230,15 +758,24 @@
           "color": "d73a4a"
         }
       ],
-      "assignees": [],
+      "assignees": [
+        {
+          "login": "R3disme",
+          "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+        }
+      ],
       "project": {
+        "Title": "Escape does not close panels and dialogs",
         "Status": "Todo",
         "Priority": "P1",
         "Area": "Bugs",
         "Target": "v1.2.0",
         "Start date": "2026-12-07",
-        "Target date": "2026-12-13"
+        "Target date": "2026-12-13",
+        "Component": "Keyboard and panes",
+        "Files": "src/event.rs, src/screen/dashboard.rs, src/widget/modal.rs, data/src/shortcut.rs"
       },
+      "linked": [],
       "commentCount": 0,
       "comments": []
     },
@@ -251,7 +788,7 @@
       "body": "The Norwegian and English lists have had the most use. The Danish and Swedish lists were extended in #7 but have not been checked by native speakers.\n\nLook for:\n\n- ordinary words that get flagged (all lists apply to every message, so a Danish word can hit Norwegian chat too)\n- missing everyday phrasings of asking for age, location, photos or other apps\n- severities that are too high or too low",
       "url": "https://github.com/WoggleSL/woggle/issues/13",
       "createdAt": "2026-12-02T12:32:51Z",
-      "updatedAt": "2026-12-02T12:32:51Z",
+      "updatedAt": "2026-12-02T13:29:12Z",
       "closedAt": null,
       "author": {
         "login": "R3disme",
@@ -259,20 +796,36 @@
       },
       "labels": [
         {
+          "name": "help wanted",
+          "color": "008672"
+        },
+        {
           "name": "flags",
           "color": "e2007a"
+        },
+        {
+          "name": "lang:da",
+          "color": "C8102E"
+        },
+        {
+          "name": "lang:sv",
+          "color": "006AA7"
         }
       ],
       "assignees": [],
       "project": {
+        "Title": "Native-speaker review of the Danish and Swedish flag lists",
         "Status": "Todo",
         "Priority": "P1",
         "Area": "Flags",
         "Target": "v1.2.0",
         "Start date": "2026-12-07",
         "Target date": "2026-12-13",
+        "Component": "Flag lists",
+        "Files": "flags/*-da.txt, flags/*-sv.txt, data/src/flags/lang.rs",
         "Language": "Danish"
       },
+      "linked": [],
       "commentCount": 0,
       "comments": []
     },
@@ -285,7 +838,7 @@
       "body": "`cargo clippy -p data --all-targets` reports about 45 findings on `main`, mostly in upstream code and from newer lints (`map(..).unwrap_or_default()`, collapsible `if`, redundant closures, `to_string` on the server name).\n\n- [ ] Fix or allow them per lint\n- [ ] Add a clippy job to `scoutlink-build.yml` (Linux only is enough)\n- [ ] Make it a required check in the ruleset",
       "url": "https://github.com/WoggleSL/woggle/issues/12",
       "createdAt": "2026-12-02T12:32:49Z",
-      "updatedAt": "2026-12-02T12:32:49Z",
+      "updatedAt": "2026-12-02T13:28:50Z",
       "closedAt": null,
       "author": {
         "login": "R3disme",
@@ -297,15 +850,24 @@
           "color": "1e73be"
         }
       ],
-      "assignees": [],
+      "assignees": [
+        {
+          "login": "R3disme",
+          "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+        }
+      ],
       "project": {
+        "Title": "Clean up clippy findings and run clippy in CI",
         "Status": "Todo",
         "Priority": "P2",
         "Area": "CI",
         "Target": "Later",
         "Start date": "2027-01-04",
-        "Target date": "2027-01-31"
+        "Target date": "2027-01-31",
+        "Component": "CI and release",
+        "Files": ".github/workflows/scoutlink-build.yml, src/, data/src/"
       },
+      "linked": [],
       "commentCount": 0,
       "comments": []
     },
@@ -318,7 +880,7 @@
       "body": "Collects the work merged after v1.1.0:\n\n- CTCP WOGGLE coordination hardening (#6)\n- Flag list polish and allowed phrases (#7)\n- Own app id `io.github.R3disme.Woggle` (#8)\n\nRelease notes must say that Linux launchers made by hand need `StartupWMClass=io.github.R3disme.Woggle` (and `Icon=io.github.R3disme.Woggle` if they used the Halloy icon name) so the taskbar matches the window.",
       "url": "https://github.com/WoggleSL/woggle/issues/11",
       "createdAt": "2026-12-02T12:32:47Z",
-      "updatedAt": "2026-12-02T12:32:47Z",
+      "updatedAt": "2026-12-02T13:28:46Z",
       "closedAt": null,
       "author": {
         "login": "R3disme",
@@ -330,16 +892,25 @@
           "color": "ecac00"
         }
       ],
-      "assignees": [],
+      "assignees": [
+        {
+          "login": "R3disme",
+          "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+        }
+      ],
       "project": {
+        "Title": "Release v1.2.0",
         "Status": "Todo",
         "Priority": "P0",
         "Area": "Release",
         "Target": "v1.2.0",
         "Start date": "2026-12-07",
         "Target date": "2026-12-13",
+        "Component": "CI and release",
+        "Files": "VERSION, CHANGELOG.md, .github/workflows/scoutlink-build.yml",
         "Release": "v1.2.0"
       },
+      "linked": [],
       "commentCount": 0,
       "comments": []
     },
@@ -352,7 +923,7 @@
       "body": "While the repository is private, the update window and the Red Scripts installer need `gh` with a logged-in account to fetch releases.\n\nAfter going public:\n\n- [ ] The in-app update check and download work over plain HTTPS without `gh`\n- [ ] The Red Scripts installer downloads releases without `gh`\n- [ ] Test both on a machine without `gh` installed",
       "url": "https://github.com/WoggleSL/woggle/issues/10",
       "createdAt": "2026-12-02T12:32:44Z",
-      "updatedAt": "2026-12-02T12:32:44Z",
+      "updatedAt": "2026-12-02T13:29:21Z",
       "closedAt": null,
       "author": {
         "login": "R3disme",
@@ -366,17 +937,30 @@
         {
           "name": "release",
           "color": "ecac00"
+        },
+        {
+          "name": "packaging",
+          "color": "5319E7"
         }
       ],
-      "assignees": [],
+      "assignees": [
+        {
+          "login": "R3disme",
+          "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+        }
+      ],
       "project": {
-        "Status": "Todo",
+        "Title": "Downloads and updates without a GitHub login",
+        "Status": "In progress",
         "Priority": "P0",
         "Area": "Publication",
         "Target": "Go public",
         "Start date": "2026-12-02",
-        "Target date": "2026-12-06"
+        "Target date": "2026-12-06",
+        "Component": "Updates and install",
+        "Files": "data/src/woggle_update.rs, src/modal/update.rs, .github/workflows/scoutlink-build.yml"
       },
+      "linked": [],
       "commentCount": 0,
       "comments": []
     },
@@ -384,13 +968,13 @@
       "repo": "woggle",
       "number": 9,
       "title": "Go public: README, description and vulnerability reporting",
-      "state": "OPEN",
-      "stateReason": null,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "body": "Before switching the repository to public:\n\n- [ ] Replace the \"Woggle is private. If you want access, …\" line in `README.md` with how to download and how to report bugs\n- [ ] Change the repository description to \"Moderation IRC client for ScoutLink chanops, based on Halloy\"\n- [ ] Turn on private vulnerability reporting (`SECURITY.md` already points to it)\n- [ ] Switch the visibility to public\n- [ ] Add topics: `irc`, `irc-client`, `scoutlink`, `rust`, `iced`",
       "url": "https://github.com/WoggleSL/woggle/issues/9",
       "createdAt": "2026-12-02T12:32:42Z",
-      "updatedAt": "2026-12-02T12:32:42Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-02T13:28:35Z",
+      "closedAt": "2026-12-02T13:28:35Z",
       "author": {
         "login": "R3disme",
         "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
@@ -403,13 +987,202 @@
       ],
       "assignees": [],
       "project": {
-        "Status": "In progress",
+        "Title": "Go public: README, description and vulnerability reporting",
+        "Status": "Done",
         "Priority": "P0",
         "Area": "Publication",
         "Target": "Go public",
         "Start date": "2026-12-02",
         "Target date": "2026-12-06"
       },
+      "linked": [],
+      "commentCount": 1,
+      "comments": [
+        {
+          "id": "IC_kwDOWAn5Vs8AAAABtelm9g",
+          "body": "Done: the repository is public with the new README, description, homepage and topics, private vulnerability reporting is on, and `main` is protected by a ruleset (pull request, one approval, Linux and Windows builds).",
+          "createdAt": "2026-12-02T13:28:34Z",
+          "url": "https://github.com/WoggleSL/woggle/issues/9#issuecomment-7346939638",
+          "author": {
+            "login": "R3disme",
+            "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+          }
+        }
+      ]
+    },
+    {
+      "repo": "woggle-scripts",
+      "number": 13,
+      "title": "Protect main with a ruleset",
+      "state": "OPEN",
+      "stateReason": null,
+      "body": "Merging to `main` releases a new version to every user automatically, but `main` has no protection. A ruleset with the Actions bypass was refused by GitHub (\"GitHub Actions integration must be part of the ruleset source\"), because the release job pushes the version bump with `GITHUB_TOKEN`.\n\n- [ ] Create a deploy key with write access and store the private key as an Actions secret (`RELEASE_DEPLOY_KEY`)\n- [ ] Release job checks out and pushes with that key\n- [ ] Ruleset on `main`: pull request with one approval, required checks, deploy-key bypass, Maintainers bypass for pull requests only",
+      "url": "https://github.com/WoggleSL/woggle-scripts/issues/13",
+      "createdAt": "2026-12-02T13:31:43Z",
+      "updatedAt": "2026-12-02T13:31:45Z",
+      "closedAt": null,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [
+        {
+          "name": "ci",
+          "color": "EDEDED"
+        },
+        {
+          "name": "security",
+          "color": "B60205"
+        }
+      ],
+      "assignees": [
+        {
+          "login": "R3disme",
+          "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+        }
+      ],
+      "project": {
+        "Title": "Protect main with a ruleset",
+        "Status": "In progress",
+        "Priority": "P1",
+        "Area": "CI",
+        "Target": "Go public",
+        "Component": "Security",
+        "Files": ".github/workflows/release.yml"
+      },
+      "linked": [],
+      "commentCount": 0,
+      "comments": []
+    },
+    {
+      "repo": "woggle-scripts",
+      "number": 12,
+      "title": "Installer: write the Woggle config to the woggle folder",
+      "state": "OPEN",
+      "stateReason": null,
+      "body": "Woggle now uses its own folders (WoggleSL/woggle#22): `~/.config/woggle` on Linux, `%AppData%\\woggle` on Windows, `~/Library/Application Support/woggle` on macOS. The installer still writes Woggle's `config.toml` into the `halloy` folder.\n\n- [ ] When installing Woggle, write `config.toml` and the ScoutLink server block to the `woggle` folder\n- [ ] Keep writing to `halloy` only when the user chose the real Halloy client\n- [ ] Don't touch an existing `woggle/config.toml` beyond the ScoutLink block\n- [ ] `python tools/test_clients.py` covers both cases\n- [ ] Release only after a Woggle release that includes the folder change, so older Woggle builds still find their config",
+      "url": "https://github.com/WoggleSL/woggle-scripts/issues/12",
+      "createdAt": "2026-12-02T13:31:30Z",
+      "updatedAt": "2026-12-02T13:31:32Z",
+      "closedAt": null,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [
+        {
+          "name": "enhancement",
+          "color": "a2eeef"
+        },
+        {
+          "name": "installer",
+          "color": "5319E7"
+        },
+        {
+          "name": "halloy",
+          "color": "D93F0B"
+        }
+      ],
+      "assignees": [
+        {
+          "login": "R3disme",
+          "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+        }
+      ],
+      "project": {
+        "Title": "Installer: write the Woggle config to the woggle folder",
+        "Status": "Todo",
+        "Priority": "P0",
+        "Area": "Release",
+        "Target": "v1.2.0",
+        "Component": "Woggle Scripts installer",
+        "Files": "installer/setup.py, installer.yml, tools/test_clients.py"
+      },
+      "linked": [],
+      "commentCount": 0,
+      "comments": []
+    },
+    {
+      "repo": "wogglesl.github.io",
+      "number": 2,
+      "title": "Language selector for the wiki",
+      "state": "OPEN",
+      "stateReason": null,
+      "body": "The GitHub wiki now has Norwegian, Danish and Swedish pages (`no-*`, `da-*`, `sv-*` in folders `no/`, `da/`, `sv/`). The site's `/wiki/` only shows English.\n\n- [ ] Routes `/wiki/<lang>/<page>/`, falling back to the English page when there is no translation\n- [ ] Selector in the wiki sidebar (English · Norsk · Dansk · Svenska), remembered in localStorage\n- [ ] Use the language's `_Sidebar.md` for the sidebar",
+      "url": "https://github.com/WoggleSL/wogglesl.github.io/issues/2",
+      "createdAt": "2026-12-02T13:32:09Z",
+      "updatedAt": "2026-12-02T13:32:10Z",
+      "closedAt": null,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [
+        {
+          "name": "enhancement",
+          "color": "a2eeef"
+        },
+        {
+          "name": "wiki",
+          "color": "0075CA"
+        }
+      ],
+      "assignees": [
+        {
+          "login": "R3disme",
+          "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+        }
+      ],
+      "project": {
+        "Title": "Language selector for the wiki",
+        "Status": "In progress",
+        "Priority": "P2",
+        "Area": "Wiki",
+        "Target": "v1.2.0",
+        "Component": "Website",
+        "Files": "src/routes/wiki/, scripts/prepare-wiki.mjs"
+      },
+      "linked": [],
+      "commentCount": 0,
+      "comments": []
+    },
+    {
+      "repo": "wogglesl.github.io",
+      "number": 1,
+      "title": "Add the PROJECTS_TOKEN secret so boards and issues stay current",
+      "state": "OPEN",
+      "stateReason": null,
+      "body": "The site's deploy runs every 30 minutes but has no token, so it falls back to the committed JSON: project boards, issues and LOGO-USAGE go stale.\n\nCreate a fine-grained token with **WoggleSL** as resource owner:\n- Organization permissions: Projects, read\n- Repository permissions (woggle, woggle-scripts): Issues, read; Contents, read\n\nThen add it as the Actions secret `PROJECTS_TOKEN` on this repository and re-run the deploy.",
+      "url": "https://github.com/WoggleSL/wogglesl.github.io/issues/1",
+      "createdAt": "2026-12-02T13:31:55Z",
+      "updatedAt": "2026-12-02T13:31:57Z",
+      "closedAt": null,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [
+        {
+          "name": "ci",
+          "color": "EDEDED"
+        }
+      ],
+      "assignees": [
+        {
+          "login": "R3disme",
+          "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+        }
+      ],
+      "project": {
+        "Title": "Add the PROJECTS_TOKEN secret so boards and issues stay current",
+        "Status": "In progress",
+        "Priority": "P1",
+        "Area": "Publication",
+        "Target": "Go public",
+        "Component": "Website",
+        "Files": ".github/workflows/deploy.yml, scripts/fetch-projects.mjs"
+      },
+      "linked": [],
       "commentCount": 0,
       "comments": []
     }

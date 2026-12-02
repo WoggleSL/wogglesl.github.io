@@ -11,6 +11,7 @@
     { href: '/wiki/', label: 'Wiki' },
     { href: '/projects/', label: 'Projects' },
     { href: '/issues/', label: 'Issues' },
+    { href: '/pulls/', label: 'Pulls' },
     { href: '/releases/', label: 'Releases' }
   ];
   const active = (href: string) => (href === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(href));
@@ -25,7 +26,7 @@
     document.documentElement.dataset.theme = theme;
     document.querySelectorAll('meta[name=theme-color]').forEach((m) => {
       m.removeAttribute('media');
-      m.setAttribute('content', theme === 'light' ? '#f6f7fc' : '#0b0f2e');
+      m.setAttribute('content', theme === 'light' ? '#f7f7fb' : '#14103c');
     });
     try {
       localStorage.setItem('theme', theme);
@@ -69,7 +70,7 @@
 </footer>
 
 <style>
-  header { background: var(--bg); border-bottom: 1px solid var(--border-soft); }
+  header { background: var(--surface); border-bottom: 1px solid var(--border-soft); }
   .bar { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
   .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ink); text-decoration: none; margin-right: 4px; }
   .brand img { display: block; border-radius: 4px; }

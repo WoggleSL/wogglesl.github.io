@@ -13,8 +13,10 @@ export function load() {
       labels: i.labels,
       assignees: i.assignees,
       commentCount: i.commentCount,
+      component: i.project.Component ?? '',
+      files: i.project.Files ?? '',
       updatedAt: i.updatedAt,
-      search: `${i.title}\n${i.body}`.toLowerCase().slice(0, 4000)
+      search: `${i.title}\n${i.project.Component ?? ''}\n${i.project.Files ?? ''}\n${i.body}`.toLowerCase().slice(0, 4000)
     }))
   };
 }

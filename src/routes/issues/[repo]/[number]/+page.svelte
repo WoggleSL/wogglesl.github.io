@@ -2,6 +2,8 @@
   import { onMount } from 'svelte';
   import { ago, fmtDate, labelStyle } from '../../../../lib/data';
   import Prose from '../../../../lib/Prose.svelte';
+  import FileLinks from '../../../../lib/FileLinks.svelte';
+  import { parseFiles } from '../../../../lib/files';
 
   let { data } = $props();
   const i = $derived(data.issue);
@@ -9,6 +11,10 @@
   onMount(() => (now = Date.now()));
 
   const proj = $derived(i.project as Record<string, string>);
+  const prs = $derived(i.linked.filter((l) => l.kind === 'pr'));
+  const mentions = $derived(i.linked.filter((l) => l.kind === 'issue'));
+  const prState = (s: string) => s.toLowerCase();
+  const fileList = $derived(parseFiles(proj.Files, i.repo));
   const stateText = $derived(i.state === 'OPEN' ? 'Open' : i.stateReason === 'NOT_PLANNED' ? 'Closed as not planned' : 'Closed');
 </script>
 
@@ -26,6 +32,12 @@
     </span>
     <span class="muted fresh">Updated <time datetime={i.updatedAt} title={fmtDate(i.updatedAt)}>{ago(i.updatedAt, now)}</time></span>
   </div>
+  {#if prs.some((p) => p.closes)}
+    <p class="fixed">
+      Fixed by
+      {#each prs.filter((p) => p.closes) as p, n}{#if n > 0}, {/if}<a href={p.href}>#{p.number}</a> ({prState(p.state)}){/each}
+    </p>
+  {/if}
   <div class="actions">
     <a class="btn" href={i.url}>Comment on GitHub</a>
     <a class="btn ghost" href={i.url}>Edit on GitHub <span class="muted">(login required)</span></a>
@@ -71,6 +83,36 @@
         {#each i.assignees as a}<div class="who"><img src={a.avatar} alt="" width="22" height="22" />{a.login}</div>{/each}
       {:else}<p class="muted">No one assigned</p>{/if}
     </div>
+    {#if proj.Component}
+      <div class="blk">
+        <h2>Component</h2>
+        <p>{proj.Component}</p>
+      </div>
+    {/if}
+    {#if fileList.length}
+      <div class="blk">
+        <h2>Files</h2>
+        <ul class="files">
+          {#each fileList as f}<li>{#if f.href}<a href={f.href}><code>{f.label}</code></a>{:else}<code>{f.label}</code>{/if}</li>{/each}
+        </ul>
+      </div>
+    {/if}
+    {#if prs.length}
+      <div class="blk">
+        <h2>Pull requests</h2>
+        <ul class="files">
+          {#each prs as p}<li><a href={p.href}>#{p.number} {p.title}</a> <span class="muted">{p.closes ? 'fixes' : 'mentions'}, {prState(p.state)}</span></li>{/each}
+        </ul>
+      </div>
+    {/if}
+    {#if mentions.length}
+      <div class="blk">
+        <h2>Mentioned in</h2>
+        <ul class="files">
+          {#each mentions as p}<li><a href={p.href}>{p.repo !== i.repo ? `${p.repo}` : ''}#{p.number} {p.title}</a></li>{/each}
+        </ul>
+      </div>
+    {/if}
     <div class="blk">
       <h2>Project</h2>
       {#if proj.Status || proj.Priority || proj.Target}
@@ -116,6 +158,8 @@
   .blk { padding: 14px 0; border-bottom: 1px solid var(--border-soft); }
   .blk h2 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 0 0 10px; font-weight: 700; }
   .blk p { margin: 0; font-size: 0.9rem; }
+  .fixed { margin: 6px 0 0; font-size: 0.9rem; }
+  .files { list-style: none; margin: 0; padding: 0; font-size: 0.82rem; display: grid; gap: 4px; overflow-wrap: anywhere; }
   .stack { display: flex; flex-wrap: wrap; gap: 6px; }
   .who { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; margin: 4px 0; }
   .who img { border-radius: 50%; }

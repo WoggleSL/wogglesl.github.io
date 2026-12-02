@@ -1,4 +1,5 @@
 <script lang="ts">
+  import FileLinks from '../../../lib/FileLinks.svelte';
   import { data as site, fmtDate, statusColumns, filterFields, issueHref, type Item } from '../../../lib/data';
 
   let { data } = $props();
@@ -132,6 +133,7 @@
               <span class="muted"> {ref(i)}</span>
               {#if i.url && issueHref(i)}<a class="gh" href={i.url} aria-label="Open {ref(i)} on GitHub">GitHub</a>{/if}
               {@render chips(i)}
+              {#if i.fields.Files}<div class="files"><FileLinks files={i.fields.Files} repo={i.repo?.split('/')[1]} limit={3} /></div>{/if}
             </div>
           {/each}
         </section>
@@ -153,7 +155,7 @@
             {#each lane.items as i (i.id)}
               {@const a = pct(day(String(i.fields['Start date'] ?? i.fields['Target date'])))}
               {@const b = pct(day(String(i.fields['Target date'])) + DAY)}
-              <a class="bar" href={link(i)} style="left:{a}%;width:max({b - a}%, 6%)" title="{i.title} ({i.fields['Start date'] ?? ''} to {i.fields['Target date']})">{i.title}</a>
+              <a class="bar" href={link(i)} style="left:{a}%;width:max({b - a}%, 6%)" title="{i.title}{i.fields.Component ? ' · ' + i.fields.Component : ''} ({i.fields['Start date'] ?? ''} to {i.fields['Target date']})">{i.title}</a>
             {/each}
           </div>
         </section>
@@ -170,6 +172,7 @@
             <th>Item</th>
             <th>Status</th>
             {#each selects as f}<th>{f.name}</th>{/each}
+            <th>Files</th>
             <th>Labels</th>
             <th>Assignees</th>
           </tr>
@@ -180,11 +183,12 @@
               <td><a href={link(i)}>{i.title}</a> <span class="muted">{ref(i)}</span>{#if i.url && issueHref(i)} <a class="gh" href={i.url}>GitHub</a>{/if}</td>
               <td>{i.fields.Status ?? ''}</td>
               {#each selects as f}<td>{i.fields[f.name] ?? ''}</td>{/each}
+              <td class="files">{#if i.fields.Files}<FileLinks files={i.fields.Files} repo={i.repo?.split('/')[1]} />{/if}</td>
               <td>{#each i.labels as l}<span class="chip field">{l.name}</span>{/each}</td>
               <td>{i.assignees.join(', ')}</td>
             </tr>
           {:else}
-            <tr><td colspan={4 + selects.length}>No items match the filters.</td></tr>
+            <tr><td colspan={5 + selects.length}>No items match the filters.</td></tr>
           {/each}
         </tbody>
       </table>
@@ -193,6 +197,9 @@
 </div>
 
 <style>
+  .files { margin-top: 6px; font-size: 0.76rem; color: var(--muted); overflow-wrap: anywhere; }
+  .files :global(a) { color: var(--muted); }
+  td.files { font-size: 0.78rem; margin: 0; max-width: 280px; }
   .gh { font-size: 0.72rem; font-weight: 500 !important; color: var(--muted) !important; margin-left: 6px; }
   .road { padding: 16px 0; }
   .axis { position: relative; height: 1.4rem; font-size: 0.75rem; color: var(--muted); }

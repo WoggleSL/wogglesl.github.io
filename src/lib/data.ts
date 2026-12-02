@@ -34,6 +34,7 @@ export type Release = {
   prerelease: boolean;
   publishedAt: string | null;
   body: string | null;
+  assets: { name: string; size: number; url: string }[];
 };
 export type Data = {
   generatedAt: string;
