@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b0f2e" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f6f7fc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14103c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f7fb" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="%sveltekit.assets%/favicon.svg" />
     <script>
       (function () {
@@ -15,7 +15,7 @@
           if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
           d.dataset.theme = t;
           var m = document.querySelectorAll('meta[name=theme-color]');
-          for (var i = 0; i < m.length; i++) { m[i].removeAttribute('media'); m[i].content = t === 'light' ? '#f6f7fc' : '#0b0f2e'; }
+          for (var i = 0; i < m.length; i++) { m[i].removeAttribute('media'); m[i].content = t === 'light' ? '#f7f7fb' : '#14103c'; }
         } catch (e) {}
       })();
     </script>

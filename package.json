@@ -9,7 +9,8 @@
     "check": "svelte-kit sync && svelte-check",
     "fetch": "node scripts/fetch-projects.mjs",
     "prepare": "svelte-kit sync || echo \"\"",
-    "prepare-wiki": "node scripts/prepare-wiki.mjs"
+    "prepare-wiki": "node scripts/prepare-wiki.mjs",
+    "wiki": "node scripts/sync-wiki.mjs"
   },
   "packageManager": "pnpm@12.25.1",
   "type": "module",
@@ -25,8 +26,6 @@
   },
   "private": true,
   "dependencies": {
-    "@fontsource-variable/inter": "^5.3.0",
-    "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "marked": "^18.4.0",
     "marked-footnote": "^1.4.0",
     "shiki": "^4.6.0"
