@@ -21,7 +21,7 @@
 <p class="statusrow">
   <span class="badge {p.state.toLowerCase()}">{stateText}</span>
   <span class="muted">
-    {#if p.author}<strong>{p.author.login}</strong> wants to merge {/if}<code>{p.head}</code> into <code>{p.base}</code>
+    {#if p.author}<strong>{p.author.login}</strong> wants to merge{/if}{' '}<code>{p.head}</code> into <code>{p.base}</code>
     · +{p.additions} −{p.deletions} in {p.changedFiles} file{p.changedFiles === 1 ? '' : 's'}
     · updated <time datetime={p.updatedAt} title={fmtDate(p.updatedAt)}>{ago(p.updatedAt, now)}</time>
   </span>
