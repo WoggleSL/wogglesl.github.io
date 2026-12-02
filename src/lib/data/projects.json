@@ -1,0 +1,1027 @@
+{
+  "generatedAt": "2026-12-02T13:17:10.339Z",
+  "org": "WoggleSL",
+  "repo": {
+    "name": "WoggleSL/woggle",
+    "url": "https://github.com/WoggleSL/woggle",
+    "description": "Private test build of Halloy with ScoutLink built in"
+  },
+  "projects": [
+    {
+      "number": 1,
+      "slug": "woggle-roadmap",
+      "title": "Woggle Roadmap",
+      "description": "Everything open in WoggleSL/woggle, by status, priority, area and target.",
+      "readme": "Roadmap for Woggle, the moderation client for ScoutLink chanops.\n\n- **Status**: Todo, In progress, In review, Done\n- **Priority**: P0 blocks going public or a release, P1 should be fixed soon, P2 nice to have\n- **Area**: Publication, Release, Flags, Wiki, CI, Bugs\n- **Target**: v1.2.0, Go public, Later\n\nItems are issues in WoggleSL/woggle.",
+      "url": "https://github.com/orgs/WoggleSL/projects/1",
+      "updatedAt": "2026-12-02T12:54:01Z",
+      "fields": [
+        {
+          "name": "Title",
+          "type": "TITLE"
+        },
+        {
+          "name": "Assignees",
+          "type": "ASSIGNEES"
+        },
+        {
+          "name": "Status",
+          "type": "SINGLE_SELECT",
+          "options": [
+            "Todo",
+            "In progress",
+            "In review",
+            "Done"
+          ]
+        },
+        {
+          "name": "Labels",
+          "type": "LABELS"
+        },
+        {
+          "name": "Linked pull requests",
+          "type": "LINKED_PULL_REQUESTS"
+        },
+        {
+          "name": "Milestone",
+          "type": "MILESTONE"
+        },
+        {
+          "name": "Repository",
+          "type": "REPOSITORY"
+        },
+        {
+          "name": "Reviewers",
+          "type": "REVIEWERS"
+        },
+        {
+          "name": "Parent issue",
+          "type": "PARENT_ISSUE"
+        },
+        {
+          "name": "Sub-issues progress",
+          "type": "SUB_ISSUES_PROGRESS"
+        },
+        {
+          "name": "Created",
+          "type": "CREATED"
+        },
+        {
+          "name": "Updated",
+          "type": "UPDATED"
+        },
+        {
+          "name": "Closed",
+          "type": "CLOSED"
+        },
+        {
+          "name": "Priority",
+          "type": "SINGLE_SELECT",
+          "options": [
+            "P0",
+            "P1",
+            "P2"
+          ]
+        },
+        {
+          "name": "Area",
+          "type": "SINGLE_SELECT",
+          "options": [
+            "Publication",
+            "Release",
+            "Flags",
+            "Wiki",
+            "CI",
+            "Bugs"
+          ]
+        },
+        {
+          "name": "Target",
+          "type": "SINGLE_SELECT",
+          "options": [
+            "v1.2.0",
+            "Go public",
+            "Later"
+          ]
+        },
+        {
+          "name": "Start date",
+          "type": "DATE"
+        },
+        {
+          "name": "Target date",
+          "type": "DATE"
+        }
+      ],
+      "views": [
+        {
+          "name": "Board",
+          "layout": "BOARD_LAYOUT",
+          "filter": null
+        },
+        {
+          "name": "Roadmap",
+          "layout": "ROADMAP_LAYOUT",
+          "filter": null
+        },
+        {
+          "name": "Table",
+          "layout": "TABLE_LAYOUT",
+          "filter": null
+        }
+      ],
+      "items": [
+        {
+          "id": "PVTI_lADOFbHDW84BuQM7zhNw5kg",
+          "kind": "issue",
+          "number": 9,
+          "title": "Go public: README, description and vulnerability reporting",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/9",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "publication",
+              "color": "1d1756"
+            }
+          ],
+          "assignees": [],
+          "fields": {
+            "Title": "Go public: README, description and vulnerability reporting",
+            "Status": "In progress",
+            "Priority": "P0",
+            "Area": "Publication",
+            "Target": "Go public",
+            "Start date": "2026-12-02",
+            "Target date": "2026-12-06"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQM7zhNw5w0",
+          "kind": "issue",
+          "number": 10,
+          "title": "Downloads and updates without a GitHub login",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/10",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "publication",
+              "color": "1d1756"
+            },
+            {
+              "name": "release",
+              "color": "ecac00"
+            }
+          ],
+          "assignees": [],
+          "fields": {
+            "Title": "Downloads and updates without a GitHub login",
+            "Status": "Todo",
+            "Priority": "P0",
+            "Area": "Publication",
+            "Target": "Go public",
+            "Start date": "2026-12-02",
+            "Target date": "2026-12-06"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQM7zhNw5-g",
+          "kind": "issue",
+          "number": 11,
+          "title": "Release v1.2.0",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/11",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "release",
+              "color": "ecac00"
+            }
+          ],
+          "assignees": [],
+          "fields": {
+            "Title": "Release v1.2.0",
+            "Status": "Todo",
+            "Priority": "P0",
+            "Area": "Release",
+            "Target": "v1.2.0",
+            "Start date": "2026-12-07",
+            "Target date": "2026-12-13"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQM7zhNw6Kg",
+          "kind": "issue",
+          "number": 12,
+          "title": "Clean up clippy findings and run clippy in CI",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/12",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "ci",
+              "color": "1e73be"
+            }
+          ],
+          "assignees": [],
+          "fields": {
+            "Title": "Clean up clippy findings and run clippy in CI",
+            "Status": "Todo",
+            "Priority": "P2",
+            "Area": "CI",
+            "Target": "Later",
+            "Start date": "2027-01-04",
+            "Target date": "2027-01-31"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQM7zhNw6UA",
+          "kind": "issue",
+          "number": 13,
+          "title": "Native-speaker review of the Danish and Swedish flag lists",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/13",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "flags",
+              "color": "e2007a"
+            }
+          ],
+          "assignees": [],
+          "fields": {
+            "Title": "Native-speaker review of the Danish and Swedish flag lists",
+            "Status": "Todo",
+            "Priority": "P1",
+            "Area": "Flags",
+            "Target": "v1.2.0",
+            "Start date": "2026-12-07",
+            "Target date": "2026-12-13"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQM7zhNw6dc",
+          "kind": "issue",
+          "number": 14,
+          "title": "Escape does not close panels and dialogs",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/14",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "bug",
+              "color": "d73a4a"
+            }
+          ],
+          "assignees": [],
+          "fields": {
+            "Title": "Escape does not close panels and dialogs",
+            "Status": "Todo",
+            "Priority": "P1",
+            "Area": "Bugs",
+            "Target": "v1.2.0",
+            "Start date": "2026-12-07",
+            "Target date": "2026-12-13"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQM7zhNw6o8",
+          "kind": "issue",
+          "number": 15,
+          "title": "Clicking a sidebar item from an internal pane opens a split",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/15",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "bug",
+              "color": "d73a4a"
+            }
+          ],
+          "assignees": [],
+          "fields": {
+            "Title": "Clicking a sidebar item from an internal pane opens a split",
+            "Status": "Todo",
+            "Priority": "P1",
+            "Area": "Bugs",
+            "Target": "v1.2.0",
+            "Start date": "2026-12-07",
+            "Target date": "2026-12-13"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQM7zhNw63A",
+          "kind": "issue",
+          "number": 16,
+          "title": "Remove leftover Halloy artwork",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/16",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "publication",
+              "color": "1d1756"
+            }
+          ],
+          "assignees": [],
+          "fields": {
+            "Title": "Remove leftover Halloy artwork",
+            "Status": "Todo",
+            "Priority": "P0",
+            "Area": "Publication",
+            "Target": "Go public",
+            "Start date": "2026-12-02",
+            "Target date": "2026-12-06"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQM7zhNw7CA",
+          "kind": "issue",
+          "number": 17,
+          "title": "Integration test for CTCP WOGGLE against the test IRC server",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/17",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "ci",
+              "color": "1e73be"
+            }
+          ],
+          "assignees": [],
+          "fields": {
+            "Title": "Integration test for CTCP WOGGLE against the test IRC server",
+            "Status": "Todo",
+            "Priority": "P2",
+            "Area": "CI",
+            "Target": "Later",
+            "Start date": "2027-01-04",
+            "Target date": "2027-01-31"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQM7zhNw7Mk",
+          "kind": "issue",
+          "number": 18,
+          "title": "Keep wiki screenshots in sync with the interface",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/18",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "wiki",
+              "color": "bed600"
+            }
+          ],
+          "assignees": [],
+          "fields": {
+            "Title": "Keep wiki screenshots in sync with the interface",
+            "Status": "Todo",
+            "Priority": "P2",
+            "Area": "Wiki",
+            "Target": "Later",
+            "Start date": "2027-01-04",
+            "Target date": "2027-01-31"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQM7zhNw7Zs",
+          "kind": "issue",
+          "number": 19,
+          "title": "Package for Flathub or the AUR",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/19",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "release",
+              "color": "ecac00"
+            }
+          ],
+          "assignees": [],
+          "fields": {
+            "Title": "Package for Flathub or the AUR",
+            "Status": "Todo",
+            "Priority": "P2",
+            "Area": "Release",
+            "Target": "Later",
+            "Start date": "2027-01-04",
+            "Target date": "2027-01-31"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQM7zhNw7mw",
+          "kind": "issue",
+          "number": 20,
+          "title": "Follow upstream Halloy releases",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/20",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "release",
+              "color": "ecac00"
+            }
+          ],
+          "assignees": [],
+          "fields": {
+            "Title": "Follow upstream Halloy releases",
+            "Status": "Todo",
+            "Priority": "P2",
+            "Area": "Release",
+            "Target": "Later",
+            "Start date": "2027-01-04",
+            "Target date": "2027-01-31"
+          }
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "slug": "flag-lists",
+      "title": "Flag lists",
+      "description": "Review and maintenance of the flag word lists, per language team.",
+      "readme": "Work on the flag lists Woggle uses to highlight risky phrasing.\n\nLanguage teams (norwegian, danish, swedish) review their own list: ordinary words wrongly flagged, missing phrasings, and severities. Each review is a draft item; findings go into issues in WoggleSL/woggle.",
+      "url": "https://github.com/orgs/WoggleSL/projects/2",
+      "updatedAt": "2026-12-02T12:54:06Z",
+      "fields": [
+        {
+          "name": "Title",
+          "type": "TITLE"
+        },
+        {
+          "name": "Assignees",
+          "type": "ASSIGNEES"
+        },
+        {
+          "name": "Status",
+          "type": "SINGLE_SELECT",
+          "options": [
+            "Todo",
+            "In progress",
+            "In review",
+            "Done"
+          ]
+        },
+        {
+          "name": "Labels",
+          "type": "LABELS"
+        },
+        {
+          "name": "Linked pull requests",
+          "type": "LINKED_PULL_REQUESTS"
+        },
+        {
+          "name": "Milestone",
+          "type": "MILESTONE"
+        },
+        {
+          "name": "Repository",
+          "type": "REPOSITORY"
+        },
+        {
+          "name": "Reviewers",
+          "type": "REVIEWERS"
+        },
+        {
+          "name": "Parent issue",
+          "type": "PARENT_ISSUE"
+        },
+        {
+          "name": "Sub-issues progress",
+          "type": "SUB_ISSUES_PROGRESS"
+        },
+        {
+          "name": "Created",
+          "type": "CREATED"
+        },
+        {
+          "name": "Updated",
+          "type": "UPDATED"
+        },
+        {
+          "name": "Closed",
+          "type": "CLOSED"
+        },
+        {
+          "name": "Priority",
+          "type": "SINGLE_SELECT",
+          "options": [
+            "P0",
+            "P1",
+            "P2"
+          ]
+        },
+        {
+          "name": "Language",
+          "type": "SINGLE_SELECT",
+          "options": [
+            "Norwegian",
+            "Danish",
+            "Swedish",
+            "English"
+          ]
+        },
+        {
+          "name": "Start date",
+          "type": "DATE"
+        },
+        {
+          "name": "Target date",
+          "type": "DATE"
+        }
+      ],
+      "views": [
+        {
+          "name": "Board",
+          "layout": "BOARD_LAYOUT",
+          "filter": null
+        },
+        {
+          "name": "Roadmap",
+          "layout": "ROADMAP_LAYOUT",
+          "filter": null
+        },
+        {
+          "name": "Table",
+          "layout": "TABLE_LAYOUT",
+          "filter": null
+        }
+      ],
+      "items": [
+        {
+          "id": "PVTI_lADOFbHDW84BuQNAzhNw7ys",
+          "kind": "issue",
+          "number": 13,
+          "title": "Native-speaker review of the Danish and Swedish flag lists",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/13",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "flags",
+              "color": "e2007a"
+            }
+          ],
+          "assignees": [],
+          "fields": {
+            "Title": "Native-speaker review of the Danish and Swedish flag lists",
+            "Status": "Todo",
+            "Priority": "P1",
+            "Language": "Danish",
+            "Start date": "2026-12-07",
+            "Target date": "2026-12-13"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQNAzhNw76c",
+          "kind": "draft",
+          "number": null,
+          "title": "Norwegian list review",
+          "body": "Check the Norwegian flag list as a native speaker. Look for ordinary words that are flagged by mistake (remember every list applies to every message, so Danish and Swedish words can hit Norwegian chat too), everyday phrasings that are missing for asking about age, location, photos or moving to other apps, and severities that are too high or too low. Report findings in an issue in WoggleSL/woggle with the label flags.",
+          "state": null,
+          "url": null,
+          "repo": null,
+          "labels": [],
+          "assignees": [],
+          "fields": {
+            "Title": "Norwegian list review",
+            "Status": "Todo",
+            "Priority": "P1",
+            "Language": "Norwegian",
+            "Start date": "2026-12-07",
+            "Target date": "2026-12-20"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQNAzhNw8GE",
+          "kind": "draft",
+          "number": null,
+          "title": "Danish list review",
+          "body": "Check the Danish flag list as a native speaker. The list was extended in #7 but has not been reviewed. Look for ordinary words that are flagged by mistake, missing everyday phrasings for asking about age, location, photos or other apps, and wrong severities. See #13 for the full request.",
+          "state": null,
+          "url": null,
+          "repo": null,
+          "labels": [],
+          "assignees": [],
+          "fields": {
+            "Title": "Danish list review",
+            "Status": "Todo",
+            "Priority": "P1",
+            "Language": "Danish",
+            "Start date": "2026-12-07",
+            "Target date": "2026-12-20"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQNAzhNw8Os",
+          "kind": "draft",
+          "number": null,
+          "title": "Swedish list review",
+          "body": "Check the Swedish flag list as a native speaker. The list was extended in #7 but has not been reviewed. Look for ordinary words that are flagged by mistake, missing everyday phrasings for asking about age, location, photos or other apps, and wrong severities. See #13 for the full request.",
+          "state": null,
+          "url": null,
+          "repo": null,
+          "labels": [],
+          "assignees": [],
+          "fields": {
+            "Title": "Swedish list review",
+            "Status": "Todo",
+            "Priority": "P1",
+            "Language": "Swedish",
+            "Start date": "2026-12-07",
+            "Target date": "2026-12-20"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQNAzhNw8YQ",
+          "kind": "draft",
+          "number": null,
+          "title": "English list review",
+          "body": "Check the English flag list. Look for ordinary words that are flagged by mistake, missing phrasings for asking about age, location, photos or other apps (including slang and abbreviations), and severities that are too high or too low.",
+          "state": null,
+          "url": null,
+          "repo": null,
+          "labels": [],
+          "assignees": [],
+          "fields": {
+            "Title": "English list review",
+            "Status": "Todo",
+            "Priority": "P2",
+            "Language": "English",
+            "Start date": "2027-01-04",
+            "Target date": "2027-01-31"
+          }
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "slug": "releases",
+      "title": "Releases",
+      "description": "Upcoming Woggle releases and what each one needs.",
+      "readme": "One item per release. Open the linked issue for the checklist. Planned releases without an issue yet are draft items with their checklist in the body.",
+      "url": "https://github.com/orgs/WoggleSL/projects/3",
+      "updatedAt": "2026-12-02T12:54:12Z",
+      "fields": [
+        {
+          "name": "Title",
+          "type": "TITLE"
+        },
+        {
+          "name": "Assignees",
+          "type": "ASSIGNEES"
+        },
+        {
+          "name": "Status",
+          "type": "SINGLE_SELECT",
+          "options": [
+            "Todo",
+            "In progress",
+            "In review",
+            "Done"
+          ]
+        },
+        {
+          "name": "Labels",
+          "type": "LABELS"
+        },
+        {
+          "name": "Linked pull requests",
+          "type": "LINKED_PULL_REQUESTS"
+        },
+        {
+          "name": "Milestone",
+          "type": "MILESTONE"
+        },
+        {
+          "name": "Repository",
+          "type": "REPOSITORY"
+        },
+        {
+          "name": "Reviewers",
+          "type": "REVIEWERS"
+        },
+        {
+          "name": "Parent issue",
+          "type": "PARENT_ISSUE"
+        },
+        {
+          "name": "Sub-issues progress",
+          "type": "SUB_ISSUES_PROGRESS"
+        },
+        {
+          "name": "Created",
+          "type": "CREATED"
+        },
+        {
+          "name": "Updated",
+          "type": "UPDATED"
+        },
+        {
+          "name": "Closed",
+          "type": "CLOSED"
+        },
+        {
+          "name": "Priority",
+          "type": "SINGLE_SELECT",
+          "options": [
+            "P0",
+            "P1",
+            "P2"
+          ]
+        },
+        {
+          "name": "Release",
+          "type": "SINGLE_SELECT",
+          "options": [
+            "v1.2.0",
+            "v1.3.0"
+          ]
+        },
+        {
+          "name": "Start date",
+          "type": "DATE"
+        },
+        {
+          "name": "Target date",
+          "type": "DATE"
+        }
+      ],
+      "views": [
+        {
+          "name": "Board",
+          "layout": "BOARD_LAYOUT",
+          "filter": null
+        },
+        {
+          "name": "Roadmap",
+          "layout": "ROADMAP_LAYOUT",
+          "filter": null
+        },
+        {
+          "name": "Table",
+          "layout": "TABLE_LAYOUT",
+          "filter": null
+        }
+      ],
+      "items": [
+        {
+          "id": "PVTI_lADOFbHDW84BuQNFzhNw9Bo",
+          "kind": "issue",
+          "number": 11,
+          "title": "Release v1.2.0",
+          "body": null,
+          "state": "OPEN",
+          "url": "https://github.com/WoggleSL/woggle/issues/11",
+          "repo": "WoggleSL/woggle",
+          "labels": [
+            {
+              "name": "release",
+              "color": "ecac00"
+            }
+          ],
+          "assignees": [],
+          "fields": {
+            "Title": "Release v1.2.0",
+            "Status": "Todo",
+            "Priority": "P0",
+            "Release": "v1.2.0",
+            "Start date": "2026-12-07",
+            "Target date": "2026-12-13"
+          }
+        },
+        {
+          "id": "PVTI_lADOFbHDW84BuQNFzhNw9J8",
+          "kind": "draft",
+          "number": null,
+          "title": "v1.3.0",
+          "body": "Planned follow-up release. Scope is not fixed yet.\n\nChecklist:\n\n- [ ] Decide scope and open an issue per item\n- [ ] Native-speaker flag list reviews merged (#13)\n- [ ] Bug fixes for #14 and #15 verified, if not already in v1.2.0\n- [ ] Wiki screenshots up to date (#18)\n- [ ] Changelog and release notes written\n- [ ] Version bumped and tag pushed\n- [ ] Release artifacts built and checked on Linux\n- [ ] Upstream Halloy changes reviewed (#20)",
+          "state": null,
+          "url": null,
+          "repo": null,
+          "labels": [],
+          "assignees": [],
+          "fields": {
+            "Title": "v1.3.0",
+            "Status": "Todo",
+            "Priority": "P1",
+            "Release": "v1.3.0",
+            "Start date": "2026-12-14",
+            "Target date": "2027-01-15"
+          }
+        }
+      ]
+    }
+  ],
+  "openIssues": [
+    {
+      "number": 9,
+      "title": "Go public: README, description and vulnerability reporting",
+      "url": "https://github.com/WoggleSL/woggle/issues/9",
+      "createdAt": "2026-12-02T12:32:42Z",
+      "labels": [
+        {
+          "name": "publication",
+          "color": "1d1756"
+        }
+      ],
+      "assignees": []
+    },
+    {
+      "number": 10,
+      "title": "Downloads and updates without a GitHub login",
+      "url": "https://github.com/WoggleSL/woggle/issues/10",
+      "createdAt": "2026-12-02T12:32:44Z",
+      "labels": [
+        {
+          "name": "publication",
+          "color": "1d1756"
+        },
+        {
+          "name": "release",
+          "color": "ecac00"
+        }
+      ],
+      "assignees": []
+    },
+    {
+      "number": 11,
+      "title": "Release v1.2.0",
+      "url": "https://github.com/WoggleSL/woggle/issues/11",
+      "createdAt": "2026-12-02T12:32:47Z",
+      "labels": [
+        {
+          "name": "release",
+          "color": "ecac00"
+        }
+      ],
+      "assignees": []
+    },
+    {
+      "number": 12,
+      "title": "Clean up clippy findings and run clippy in CI",
+      "url": "https://github.com/WoggleSL/woggle/issues/12",
+      "createdAt": "2026-12-02T12:32:49Z",
+      "labels": [
+        {
+          "name": "ci",
+          "color": "1e73be"
+        }
+      ],
+      "assignees": []
+    },
+    {
+      "number": 13,
+      "title": "Native-speaker review of the Danish and Swedish flag lists",
+      "url": "https://github.com/WoggleSL/woggle/issues/13",
+      "createdAt": "2026-12-02T12:32:51Z",
+      "labels": [
+        {
+          "name": "flags",
+          "color": "e2007a"
+        }
+      ],
+      "assignees": []
+    },
+    {
+      "number": 14,
+      "title": "Escape does not close panels and dialogs",
+      "url": "https://github.com/WoggleSL/woggle/issues/14",
+      "createdAt": "2026-12-02T12:32:53Z",
+      "labels": [
+        {
+          "name": "bug",
+          "color": "d73a4a"
+        }
+      ],
+      "assignees": []
+    },
+    {
+      "number": 15,
+      "title": "Clicking a sidebar item from an internal pane opens a split",
+      "url": "https://github.com/WoggleSL/woggle/issues/15",
+      "createdAt": "2026-12-02T12:32:55Z",
+      "labels": [
+        {
+          "name": "bug",
+          "color": "d73a4a"
+        }
+      ],
+      "assignees": []
+    },
+    {
+      "number": 16,
+      "title": "Remove leftover Halloy artwork",
+      "url": "https://github.com/WoggleSL/woggle/issues/16",
+      "createdAt": "2026-12-02T12:32:57Z",
+      "labels": [
+        {
+          "name": "publication",
+          "color": "1d1756"
+        }
+      ],
+      "assignees": []
+    },
+    {
+      "number": 17,
+      "title": "Integration test for CTCP WOGGLE against the test IRC server",
+      "url": "https://github.com/WoggleSL/woggle/issues/17",
+      "createdAt": "2026-12-02T12:32:59Z",
+      "labels": [
+        {
+          "name": "ci",
+          "color": "1e73be"
+        }
+      ],
+      "assignees": []
+    },
+    {
+      "number": 18,
+      "title": "Keep wiki screenshots in sync with the interface",
+      "url": "https://github.com/WoggleSL/woggle/issues/18",
+      "createdAt": "2026-12-02T12:33:01Z",
+      "labels": [
+        {
+          "name": "wiki",
+          "color": "bed600"
+        }
+      ],
+      "assignees": []
+    },
+    {
+      "number": 19,
+      "title": "Package for Flathub or the AUR",
+      "url": "https://github.com/WoggleSL/woggle/issues/19",
+      "createdAt": "2026-12-02T12:33:03Z",
+      "labels": [
+        {
+          "name": "release",
+          "color": "ecac00"
+        }
+      ],
+      "assignees": []
+    },
+    {
+      "number": 20,
+      "title": "Follow upstream Halloy releases",
+      "url": "https://github.com/WoggleSL/woggle/issues/20",
+      "createdAt": "2026-12-02T12:33:05Z",
+      "labels": [
+        {
+          "name": "release",
+          "color": "ecac00"
+        }
+      ],
+      "assignees": []
+    }
+  ],
+  "releases": [
+    {
+      "name": "Woggle v1.1.0",
+      "tag": "v1.1.0",
+      "url": "https://github.com/WoggleSL/woggle/releases/tag/v1.1.0",
+      "prerelease": false,
+      "publishedAt": "2026-12-01T11:52:28Z",
+      "body": "Woggle v1.1.0, the moderation IRC client for ScoutLink. See CHANGELOG.md for what changed."
+    },
+    {
+      "name": "Woggle v1.0.0",
+      "tag": "v1.0.0",
+      "url": "https://github.com/WoggleSL/woggle/releases/tag/v1.0.0",
+      "prerelease": false,
+      "publishedAt": "2026-12-01T10:02:23Z",
+      "body": "Woggle v1.0.0, the moderation IRC client for ScoutLink. See CHANGELOG.md for what changed."
+    },
+    {
+      "name": "Woggle v0.2.0",
+      "tag": "v0.2.0",
+      "url": "https://github.com/WoggleSL/woggle/releases/tag/v0.2.0",
+      "prerelease": true,
+      "publishedAt": "2026-11-30T10:53:00Z",
+      "body": "Private test build of Woggle (based on Halloy) for ScoutLink."
+    },
+    {
+      "name": "halloy-scoutlink v0.1.0",
+      "tag": "v0.1.0",
+      "url": "https://github.com/WoggleSL/woggle/releases/tag/v0.1.0",
+      "prerelease": true,
+      "publishedAt": "2026-11-29T22:08:50Z",
+      "body": "Private test build for ScoutLink."
+    }
+  ]
+}
