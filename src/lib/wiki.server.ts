@@ -88,9 +88,9 @@ function rewriteHtml(html: string, pages: Map<string, string>): string {
 
 const CALLOUTS: Record<string, string> = { NOTE: 'Note', TIP: 'Tip', WARNING: 'Warning', CAUTION: 'Caution', IMPORTANT: 'Important' };
 
-export async function renderMarkdown(md: string): Promise<{ html: string; headings: { text: string; anchor: string }[] }> {
+export async function renderMarkdown(md: string): Promise<{ html: string; headings: { text: string; anchor: string; depth: number }[] }> {
   const pages = pageSet();
-  const headings: { text: string; anchor: string }[] = [];
+  const headings: { text: string; anchor: string; depth: number }[] = [];
   const used = new Map<string, number>();
   const marked = new Marked({ gfm: true, async: true });
   marked.use(markedFootnote());
@@ -115,7 +115,7 @@ export async function renderMarkdown(md: string): Promise<{ html: string; headin
         const inner = this.parser.parseInline(tokens);
         const text = inner.replace(/<[^>]+>/g, '');
         const anchor = ghSlug(text, used);
-        if (depth >= 2 && depth <= 4) headings.push({ text, anchor });
+        if (depth >= 2 && depth <= 4) headings.push({ text, anchor, depth });
         return `<h${depth} id="${anchor}">${inner}</h${depth}>\n`;
       },
       blockquote({ tokens }) {
@@ -147,7 +147,7 @@ async function loadPageUncached(name: string, lang: Lang | '') {
   const h1 = md.match(/^# (.+)$/m);
   const title = h1 ? h1[1].trim() : prettyName(name);
   const { html, headings } = await renderMarkdown(md);
-  const edit = lang && tr ? `${WIKI_REPO}/${lang}-${tr}` : `${WIKI_REPO}/${name}`;
+  const edit = `${lang && tr ? `${WIKI_REPO}/${lang}-${tr}` : `${WIKI_REPO}/${name}`}/_edit`;
   return { name, title, hasH1: !!h1 && md.trimStart().startsWith('# '), html, headings, edit, lang, fallback: !!lang && !tr };
 }
 
@@ -180,13 +180,15 @@ export async function loadLogoUsage() {
   const md = readFileSync(resolve(process.cwd(), 'content/LOGO-USAGE.md'), 'utf8');
   const h1 = md.match(/^# (.+)$/m);
   const { html, headings } = await renderMarkdown(md);
-  return { name: 'LOGO-USAGE', title: h1 ? h1[1].trim() : 'Logo usage', hasH1: true, html, headings, edit: `${REPO}/blob/main/LOGO-USAGE.md` };
+  return { name: 'LOGO-USAGE', title: h1 ? h1[1].trim() : 'Logo usage', hasH1: true, html, headings, edit: `${REPO}/edit/main/LOGO-USAGE.md` };
 }
 
 export async function loadFooter(lang: Lang | '' = ''): Promise<string> {
   const f = resolve(WIKI_DIR, lang, '_Footer.md');
   if (!existsSync(f)) return '';
-  return (await renderMarkdown(readFileSync(f, 'utf8'))).html;
+  const html = (await renderMarkdown(readFileSync(f, 'utf8'))).html;
+  // "edit the page" has no link in the wiki source; the layout fills in the current page's edit URL.
+  return html.replace(/\b(edit the page|rediger siden|redigera sidan)\b/i, '<a href="#edit-page">$1</a>');
 }
 
 const indexCache = new Map<string, Promise<SearchEntry[]>>();

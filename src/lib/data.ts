@@ -43,6 +43,8 @@ export type Data = {
   projects: Project[];
   openIssues: { number: number; title: string; url: string; createdAt: string; labels: Label[]; assignees: string[] }[];
   releases: Release[];
+  milestones: { number: number; title: string; description: string | null; dueOn: string | null; open: number; closed: number; url: string }[];
+  changelog: string;
 };
 
 export const data = raw as unknown as Data;
