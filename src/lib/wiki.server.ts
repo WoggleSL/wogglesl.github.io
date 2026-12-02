@@ -22,6 +22,22 @@ export function listPages(): string[] {
     .sort();
 }
 
+export const LANGS = ['no', 'da', 'sv'] as const;
+export type Lang = (typeof LANGS)[number];
+export const langHref = (lang: Lang, name: string) => (slugOf(name) === 'home' ? `/wiki/${lang}/` : `/wiki/${lang}/${slugOf(name)}/`);
+
+/** Translated pages of a language: lowercase name to real name, e.g. "features" to "Features". */
+export function langPages(lang: Lang): Map<string, string> {
+  const dir = resolve(WIKI_DIR, lang);
+  if (!existsSync(dir)) return new Map();
+  return new Map(
+    readdirSync(dir)
+      .filter((f) => f.startsWith(`${lang}-`) && f.endsWith('.md'))
+      .map((f) => basename(f, '.md').slice(lang.length + 1))
+      .map((n) => [n.toLowerCase(), n] as [string, string])
+  );
+}
+
 const pageSet = () => new Map(listPages().map((p) => [p.toLowerCase(), p]));
 
 export const prettyName = (name: string) => name.replace(/-/g, ' ');
@@ -48,10 +64,19 @@ function rewriteTarget(url: string, pages: Map<string, string>): string {
   if (/^(images|sounds)\//.test(path)) return `/wiki/${path}`;
   if (path.startsWith('assets/')) {
     const file = path.slice('assets/'.length);
-    if (!file.includes('/') && existsSync(resolve(WIKI_DIR, 'assets', file))) return `/wiki/assets/${file}`;
+    if (!file.includes('/') && existsSync(resolve(process.cwd(), 'content/wiki-assets', file))) return `/wiki/assets/${file}`;
     return `${REPO}/blob/main/${path}`;
   }
   if (path.startsWith('/') || path.includes('.') || path.includes('/')) return `${REPO}/blob/main/${path.replace(/^\/+/, '')}${frag}`;
+  const lm = path.match(/^(no|da|sv)-(.+)$/);
+  if (lm) {
+    const lang = lm[1] as Lang;
+    const key = lm[2].toLowerCase();
+    const tr = langPages(lang).get(key);
+    if (tr) return langHref(lang, tr) + frag;
+    const en = pages.get(key);
+    if (en) return pageHref(en) + frag;
+  }
   const real = pages.get(path.toLowerCase());
   if (real) return pageHref(real) + frag;
   return `${WIKI_REPO}/${path}${frag}`;
@@ -109,23 +134,26 @@ export async function renderMarkdown(md: string): Promise<{ html: string; headin
 }
 
 const pageCache = new Map<string, ReturnType<typeof loadPageUncached>>();
-export function loadPage(name: string) {
-  if (!pageCache.has(name)) pageCache.set(name, loadPageUncached(name));
-  return pageCache.get(name)!;
+export function loadPage(name: string, lang: Lang | '' = '') {
+  const key = `${lang}:${name}`;
+  if (!pageCache.has(key)) pageCache.set(key, loadPageUncached(name, lang));
+  return pageCache.get(key)!;
 }
 
-async function loadPageUncached(name: string) {
-  const file = resolve(WIKI_DIR, `${name}.md`);
+async function loadPageUncached(name: string, lang: Lang | '') {
+  const tr = lang ? langPages(lang).get(name.toLowerCase()) : undefined;
+  const file = lang && tr ? resolve(WIKI_DIR, lang, `${lang}-${tr}.md`) : resolve(WIKI_DIR, `${name}.md`);
   const md = readFileSync(file, 'utf8');
   const h1 = md.match(/^# (.+)$/m);
   const title = h1 ? h1[1].trim() : prettyName(name);
   const { html, headings } = await renderMarkdown(md);
-  return { name, title, hasH1: !!h1 && md.trimStart().startsWith('# '), html, headings };
+  const edit = lang && tr ? `${WIKI_REPO}/${lang}-${tr}` : `${WIKI_REPO}/${name}`;
+  return { name, title, hasH1: !!h1 && md.trimStart().startsWith('# '), html, headings, edit, lang, fallback: !!lang && !tr };
 }
 
-export function loadSidebar(): SidebarSection[] {
+export function loadSidebar(lang: Lang | '' = ''): SidebarSection[] {
   const pages = pageSet();
-  const lines = readFileSync(resolve(WIKI_DIR, '_Sidebar.md'), 'utf8').split('\n');
+  const lines = readFileSync(resolve(WIKI_DIR, lang, '_Sidebar.md'), 'utf8').split('\n');
   const sections: SidebarSection[] = [{ title: '', links: [] }];
   const seen = new Set<string>();
   for (const line of lines) {
@@ -134,9 +162,12 @@ export function loadSidebar(): SidebarSection[] {
       sections.push({ title: bold[1], links: [] });
       continue;
     }
-    const link = line.match(/\[([^\]]+)\]\(([^)]+)\)/);
-    if (!link || line.startsWith('<img')) continue;
-    const [, text, target] = link;
+    if (line.startsWith('[English]') || line.startsWith('<img')) continue;
+    const link = line.match(/\[([^\]]+)\]\(([^)]+)\)(.*)$/);
+    if (!link) continue;
+    const [, text0, target, rest] = link;
+    const tail = rest.replace(/\*+/g, '').trim();
+    const text = text0 + (tail && !tail.includes('[') ? ' ' + tail : '');
     const href = rewriteTarget(target, pages);
     if (seen.has(href)) continue;
     seen.add(href);
@@ -152,26 +183,33 @@ export async function loadLogoUsage() {
   return { name: 'LOGO-USAGE', title: h1 ? h1[1].trim() : 'Logo usage', hasH1: true, html, headings, edit: `${REPO}/blob/main/LOGO-USAGE.md` };
 }
 
-export async function loadFooter(): Promise<string> {
-  const f = resolve(WIKI_DIR, '_Footer.md');
+export async function loadFooter(lang: Lang | '' = ''): Promise<string> {
+  const f = resolve(WIKI_DIR, lang, '_Footer.md');
   if (!existsSync(f)) return '';
   return (await renderMarkdown(readFileSync(f, 'utf8'))).html;
 }
 
-let indexCache: Promise<SearchEntry[]> | undefined;
-export function buildSearchIndex(): Promise<SearchEntry[]> {
-  indexCache ??= buildSearchIndexUncached();
-  return indexCache;
+const indexCache = new Map<string, Promise<SearchEntry[]>>();
+export function buildSearchIndex(lang: Lang | '' = ''): Promise<SearchEntry[]> {
+  if (!indexCache.has(lang)) indexCache.set(lang, buildSearchIndexUncached(lang));
+  return indexCache.get(lang)!;
 }
 
-async function buildSearchIndexUncached(): Promise<SearchEntry[]> {
+async function buildSearchIndexUncached(lang: Lang | ''): Promise<SearchEntry[]> {
   const out: SearchEntry[] = [];
-  for (const name of listPages()) {
-    const p = await loadPage(name);
-    out.push({ page: name, title: p.title, heading: '', anchor: '', href: pageHref(name) });
-    for (const h of p.headings) out.push({ page: name, title: p.title, heading: h.text, anchor: h.anchor, href: `${pageHref(name)}#${h.anchor}` });
+  const names = lang ? [...langPages(lang).values()].sort() : listPages();
+  for (const name of names) {
+    const p = await loadPage(name, lang);
+    const href = lang ? langHref(lang, name) : pageHref(name);
+    out.push({ page: name, title: p.title, heading: '', anchor: '', href });
+    for (const h of p.headings) out.push({ page: name, title: p.title, heading: h.text, anchor: h.anchor, href: `${href}#${h.anchor}` });
   }
   return out;
+}
+
+/** Slugs of pages that exist in each language, so the selector can send people to the right page. */
+export function translatedSlugs(): Record<string, string[]> {
+  return Object.fromEntries(LANGS.map((l) => [l, [...langPages(l).keys()]]));
 }
 
 /** Turns "#12" in rendered HTML text into links to the site's issue pages. */

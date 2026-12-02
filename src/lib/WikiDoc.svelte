@@ -7,6 +7,7 @@
     html: string;
     headings?: { text: string; anchor: string }[];
     edit?: string;
+    fallback?: boolean;
   };
   let { doc, toc = true }: { doc: Doc; toc?: boolean } = $props();
   const edit = $derived(doc.edit ?? `https://github.com/WoggleSL/woggle/wiki/${doc.name}`);
@@ -23,6 +24,7 @@
         Edit on GitHub <span class="muted">(login required)</span>
       </a>
     </div>
+    {#if doc.fallback}<p class="note">This page is not translated yet. Showing the English version.</p>{/if}
     {#if !doc.hasH1}<h1>{doc.title}</h1>{/if}
     <Prose html={doc.html} />
   </article>
@@ -44,6 +46,8 @@
   .edit-link:hover { border-color: var(--lime); color: var(--ink); }
   .edit-link .muted { font-weight: 450; }
   article { min-width: 0; max-width: 46rem; }
+
+  .note { margin: 0 0 16px; padding: 8px 12px; border: 1px solid var(--border); border-left: 3px solid var(--yellow); border-radius: 4px; font-size: 0.9rem; color: var(--muted); }
 
   .toc { display: none; }
   @media (min-width: 1240px) {

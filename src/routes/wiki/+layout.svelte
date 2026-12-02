@@ -1,6 +1,8 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { afterNavigate } from '$app/navigation';
+  import { afterNavigate, goto } from '$app/navigation';
+  import { onMount } from 'svelte';
+  import { LANG_LIST, rememberLang, storedLang } from '../../lib/lang';
 
   let { data, children } = $props();
 
@@ -25,6 +27,24 @@
   });
 
   const here = $derived(page.url.pathname);
+  const slug = $derived(
+    here
+      .replace(/^\/wiki\//, '')
+      .replace(/\/$/, '')
+      .replace(/^(no|da|sv)(\/|$)/, '')
+  );
+  const langHref = (code: string) => {
+    const base = code ? `/wiki/${code}/` : '/wiki/';
+    return slug ? `${base}${slug}/` : base;
+  };
+
+  onMount(() => {
+    const want = storedLang();
+    if (want && !data.lang) {
+      const has = slug === '' || (data.translated[want] ?? []).includes(slug);
+      if (has) goto(langHref(want), { replaceState: true });
+    }
+  });
   afterNavigate(() => (open = false));
 
   function key(e: KeyboardEvent) {
@@ -47,6 +67,9 @@
         <kbd aria-hidden="true">/</kbd>
       </div>
     </form>
+    <p class="langs" aria-label="Language">
+      {#each LANG_LIST as l, n}{#if n > 0}{' '}·{' '}{/if}<a href={langHref(l.code)} aria-current={data.lang === l.code ? 'true' : undefined} onclick={() => rememberLang(l.code)}>{l.label}</a>{/each}
+    </p>
     {#if q.trim()}
       <ul class="results" aria-live="polite">
         {#each results as r}
@@ -86,6 +109,9 @@
   .field input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 0.9rem; padding: 9px 0; outline: none; }
   .field input::-webkit-search-cancel-button { display: none; }
   .field kbd { font-size: 0.7rem; border: 1px solid var(--border); border-radius: 5px; padding: 0 5px; }
+  .langs { margin: 10px 0 0; font-size: 0.88rem; color: var(--muted); }
+  .langs a { color: var(--text); }
+  .langs a[aria-current='true'] { font-weight: 700; color: var(--ink); text-decoration: none; }
   .results { list-style: none; padding: 6px; margin: 8px 0 0; font-size: 0.86rem; border: 1px solid var(--border); border-radius: 10px; background: var(--solid); }
   .results li { padding: 0; }
   .results a { display: block; padding: 6px 8px; border-radius: 6px; text-decoration: none; color: var(--ink); }

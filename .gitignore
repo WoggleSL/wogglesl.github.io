@@ -3,4 +3,4 @@ node_modules
 build
 .DS_Store
 static/wiki
-woggle-wiki
+/wiki

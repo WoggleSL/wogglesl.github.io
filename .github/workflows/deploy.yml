@@ -41,15 +41,7 @@ jobs:
           GH_TOKEN: ${{ secrets.PROJECTS_TOKEN }}
         run: node scripts/fetch-logo-usage.mjs
       - name: Fetch wiki
-        run: |
-          if git clone --depth 1 https://github.com/WoggleSL/woggle.wiki.git woggle-wiki && [ -f woggle-wiki/Home.md ]; then
-            rm -rf woggle-wiki/.git
-            cp -r woggle-wiki/. wiki/
-            echo "Using the live wiki"
-          else
-            echo "::warning::Wiki not available, using the committed copy"
-          fi
-          rm -rf woggle-wiki
+        run: pnpm wiki
       - run: pnpm build
       - uses: actions/upload-pages-artifact@v3
         with:
