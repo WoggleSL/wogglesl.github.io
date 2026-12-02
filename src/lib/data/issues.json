@@ -1,0 +1,417 @@
+{
+  "generatedAt": "2026-12-02T13:17:10.339Z",
+  "repos": [
+    {
+      "slug": "woggle",
+      "name": "Woggle"
+    },
+    {
+      "slug": "woggle-scripts",
+      "name": "Woggle Scripts"
+    }
+  ],
+  "issues": [
+    {
+      "repo": "woggle",
+      "number": 20,
+      "title": "Follow upstream Halloy releases",
+      "state": "OPEN",
+      "stateReason": null,
+      "body": "Woggle is based on Halloy 2026.10. When Halloy makes a new release:\n\n- [ ] Read its changelog for security and IRC fixes\n- [ ] Merge it into a branch and resolve conflicts in the files Woggle changes (`data/src/client.rs`, the sidebar, settings)\n- [ ] Update the base version in `tools/stats.py` and `stats.yml`",
+      "url": "https://github.com/WoggleSL/woggle/issues/20",
+      "createdAt": "2026-12-02T12:33:05Z",
+      "updatedAt": "2026-12-02T12:33:05Z",
+      "closedAt": null,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [
+        {
+          "name": "release",
+          "color": "ecac00"
+        }
+      ],
+      "assignees": [],
+      "project": {
+        "Status": "Todo",
+        "Priority": "P2",
+        "Area": "Release",
+        "Target": "Later",
+        "Start date": "2027-01-04",
+        "Target date": "2027-01-31"
+      },
+      "commentCount": 0,
+      "comments": []
+    },
+    {
+      "repo": "woggle",
+      "number": 19,
+      "title": "Package for Flathub or the AUR",
+      "state": "OPEN",
+      "stateReason": null,
+      "body": "Woggle now has its own app id and AppStream metadata (`assets/linux/io.github.R3disme.Woggle.metainfo.xml`), which Flathub needs.\n\n- [ ] Decide between Flathub, an AUR package, or both\n- [ ] Flathub: test `scripts/flatpak.sh`, add screenshots to the metainfo, open a submission\n- [ ] AUR: a `woggle-bin` package that installs the release binary, desktop file and icons",
+      "url": "https://github.com/WoggleSL/woggle/issues/19",
+      "createdAt": "2026-12-02T12:33:03Z",
+      "updatedAt": "2026-12-02T12:33:03Z",
+      "closedAt": null,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [
+        {
+          "name": "release",
+          "color": "ecac00"
+        }
+      ],
+      "assignees": [],
+      "project": {
+        "Status": "Todo",
+        "Priority": "P2",
+        "Area": "Release",
+        "Target": "Later",
+        "Start date": "2027-01-04",
+        "Target date": "2027-01-31"
+      },
+      "commentCount": 0,
+      "comments": []
+    },
+    {
+      "repo": "woggle",
+      "number": 18,
+      "title": "Keep wiki screenshots in sync with the interface",
+      "state": "OPEN",
+      "stateReason": null,
+      "body": "The screenshots in the wiki's `images/` folder show the interface from v1.1.0. Retake them on the test server after visible interface changes (ScoutLink panel, settings, quick chat, WHOIS card, chat logs, menus), using the same window size so the pages stay consistent.",
+      "url": "https://github.com/WoggleSL/woggle/issues/18",
+      "createdAt": "2026-12-02T12:33:01Z",
+      "updatedAt": "2026-12-02T12:33:01Z",
+      "closedAt": null,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [
+        {
+          "name": "wiki",
+          "color": "bed600"
+        }
+      ],
+      "assignees": [],
+      "project": {
+        "Status": "Todo",
+        "Priority": "P2",
+        "Area": "Wiki",
+        "Target": "Later",
+        "Start date": "2027-01-04",
+        "Target date": "2027-01-31"
+      },
+      "commentCount": 0,
+      "comments": []
+    },
+    {
+      "repo": "woggle",
+      "number": 17,
+      "title": "Integration test for CTCP WOGGLE against the test IRC server",
+      "state": "OPEN",
+      "stateReason": null,
+      "body": "`woggle_mod` has unit tests for the coordination rules, but nothing tests the wiring in `client.rs` (which messages reach `handle`, `observe_mode`, op checks).\n\nAdd a test that starts the local test IRC server, connects two clients and checks:\n\n- a non-op cannot get stats or announce bans\n- a shared ban is only taken over after its `MODE +b` was seen\n- an `UNBAN` message alone does not end a ban",
+      "url": "https://github.com/WoggleSL/woggle/issues/17",
+      "createdAt": "2026-12-02T12:32:59Z",
+      "updatedAt": "2026-12-02T12:32:59Z",
+      "closedAt": null,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [
+        {
+          "name": "ci",
+          "color": "1e73be"
+        }
+      ],
+      "assignees": [],
+      "project": {
+        "Status": "Todo",
+        "Priority": "P2",
+        "Area": "CI",
+        "Target": "Later",
+        "Start date": "2027-01-04",
+        "Target date": "2027-01-31"
+      },
+      "commentCount": 0,
+      "comments": []
+    },
+    {
+      "repo": "woggle",
+      "number": 16,
+      "title": "Remove leftover Halloy artwork",
+      "state": "OPEN",
+      "stateReason": null,
+      "body": "`assets/banner.png` (Halloy's bird banner) and possibly `assets/screenshot.png` and `assets/logo-macos.png` are upstream Halloy artwork that Woggle does not use. They can confuse people about which project they are looking at.\n\n- [ ] Check which files are referenced by the build, packaging or docs\n- [ ] Remove the unused ones or replace them with Woggle artwork",
+      "url": "https://github.com/WoggleSL/woggle/issues/16",
+      "createdAt": "2026-12-02T12:32:57Z",
+      "updatedAt": "2026-12-02T12:32:57Z",
+      "closedAt": null,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [
+        {
+          "name": "publication",
+          "color": "1d1756"
+        }
+      ],
+      "assignees": [],
+      "project": {
+        "Status": "Todo",
+        "Priority": "P0",
+        "Area": "Publication",
+        "Target": "Go public",
+        "Start date": "2026-12-02",
+        "Target date": "2026-12-06"
+      },
+      "commentCount": 0,
+      "comments": []
+    },
+    {
+      "repo": "woggle",
+      "number": 15,
+      "title": "Clicking a sidebar item from an internal pane opens a split",
+      "state": "OPEN",
+      "stateReason": null,
+      "body": "When the focused pane is an internal buffer (for example the Moderation window or chat logs), clicking a channel in the sidebar opens it in a new split instead of replacing the focused pane. With a few clicks the window fills with small splits.\n\nExpected: the channel replaces the internal pane, like it does when a channel pane is focused.",
+      "url": "https://github.com/WoggleSL/woggle/issues/15",
+      "createdAt": "2026-12-02T12:32:55Z",
+      "updatedAt": "2026-12-02T12:32:55Z",
+      "closedAt": null,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [
+        {
+          "name": "bug",
+          "color": "d73a4a"
+        }
+      ],
+      "assignees": [],
+      "project": {
+        "Status": "Todo",
+        "Priority": "P1",
+        "Area": "Bugs",
+        "Target": "v1.2.0",
+        "Start date": "2026-12-07",
+        "Target date": "2026-12-13"
+      },
+      "commentCount": 0,
+      "comments": []
+    },
+    {
+      "repo": "woggle",
+      "number": 14,
+      "title": "Escape does not close panels and dialogs",
+      "state": "OPEN",
+      "stateReason": null,
+      "body": "Pressing Escape while the ScoutLink panel, the settings window or another dialog is open does nothing. Users expect Escape to close the topmost panel or dialog.\n\nSteps: right-click a nick to open the ScoutLink panel, press Escape. The panel stays open.",
+      "url": "https://github.com/WoggleSL/woggle/issues/14",
+      "createdAt": "2026-12-02T12:32:53Z",
+      "updatedAt": "2026-12-02T12:32:53Z",
+      "closedAt": null,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [
+        {
+          "name": "bug",
+          "color": "d73a4a"
+        }
+      ],
+      "assignees": [],
+      "project": {
+        "Status": "Todo",
+        "Priority": "P1",
+        "Area": "Bugs",
+        "Target": "v1.2.0",
+        "Start date": "2026-12-07",
+        "Target date": "2026-12-13"
+      },
+      "commentCount": 0,
+      "comments": []
+    },
+    {
+      "repo": "woggle",
+      "number": 13,
+      "title": "Native-speaker review of the Danish and Swedish flag lists",
+      "state": "OPEN",
+      "stateReason": null,
+      "body": "The Norwegian and English lists have had the most use. The Danish and Swedish lists were extended in #7 but have not been checked by native speakers.\n\nLook for:\n\n- ordinary words that get flagged (all lists apply to every message, so a Danish word can hit Norwegian chat too)\n- missing everyday phrasings of asking for age, location, photos or other apps\n- severities that are too high or too low",
+      "url": "https://github.com/WoggleSL/woggle/issues/13",
+      "createdAt": "2026-12-02T12:32:51Z",
+      "updatedAt": "2026-12-02T12:32:51Z",
+      "closedAt": null,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [
+        {
+          "name": "flags",
+          "color": "e2007a"
+        }
+      ],
+      "assignees": [],
+      "project": {
+        "Status": "Todo",
+        "Priority": "P1",
+        "Area": "Flags",
+        "Target": "v1.2.0",
+        "Start date": "2026-12-07",
+        "Target date": "2026-12-13",
+        "Language": "Danish"
+      },
+      "commentCount": 0,
+      "comments": []
+    },
+    {
+      "repo": "woggle",
+      "number": 12,
+      "title": "Clean up clippy findings and run clippy in CI",
+      "state": "OPEN",
+      "stateReason": null,
+      "body": "`cargo clippy -p data --all-targets` reports about 45 findings on `main`, mostly in upstream code and from newer lints (`map(..).unwrap_or_default()`, collapsible `if`, redundant closures, `to_string` on the server name).\n\n- [ ] Fix or allow them per lint\n- [ ] Add a clippy job to `scoutlink-build.yml` (Linux only is enough)\n- [ ] Make it a required check in the ruleset",
+      "url": "https://github.com/WoggleSL/woggle/issues/12",
+      "createdAt": "2026-12-02T12:32:49Z",
+      "updatedAt": "2026-12-02T12:32:49Z",
+      "closedAt": null,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [
+        {
+          "name": "ci",
+          "color": "1e73be"
+        }
+      ],
+      "assignees": [],
+      "project": {
+        "Status": "Todo",
+        "Priority": "P2",
+        "Area": "CI",
+        "Target": "Later",
+        "Start date": "2027-01-04",
+        "Target date": "2027-01-31"
+      },
+      "commentCount": 0,
+      "comments": []
+    },
+    {
+      "repo": "woggle",
+      "number": 11,
+      "title": "Release v1.2.0",
+      "state": "OPEN",
+      "stateReason": null,
+      "body": "Collects the work merged after v1.1.0:\n\n- CTCP WOGGLE coordination hardening (#6)\n- Flag list polish and allowed phrases (#7)\n- Own app id `io.github.R3disme.Woggle` (#8)\n\nRelease notes must say that Linux launchers made by hand need `StartupWMClass=io.github.R3disme.Woggle` (and `Icon=io.github.R3disme.Woggle` if they used the Halloy icon name) so the taskbar matches the window.",
+      "url": "https://github.com/WoggleSL/woggle/issues/11",
+      "createdAt": "2026-12-02T12:32:47Z",
+      "updatedAt": "2026-12-02T12:32:47Z",
+      "closedAt": null,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [
+        {
+          "name": "release",
+          "color": "ecac00"
+        }
+      ],
+      "assignees": [],
+      "project": {
+        "Status": "Todo",
+        "Priority": "P0",
+        "Area": "Release",
+        "Target": "v1.2.0",
+        "Start date": "2026-12-07",
+        "Target date": "2026-12-13",
+        "Release": "v1.2.0"
+      },
+      "commentCount": 0,
+      "comments": []
+    },
+    {
+      "repo": "woggle",
+      "number": 10,
+      "title": "Downloads and updates without a GitHub login",
+      "state": "OPEN",
+      "stateReason": null,
+      "body": "While the repository is private, the update window and the Red Scripts installer need `gh` with a logged-in account to fetch releases.\n\nAfter going public:\n\n- [ ] The in-app update check and download work over plain HTTPS without `gh`\n- [ ] The Red Scripts installer downloads releases without `gh`\n- [ ] Test both on a machine without `gh` installed",
+      "url": "https://github.com/WoggleSL/woggle/issues/10",
+      "createdAt": "2026-12-02T12:32:44Z",
+      "updatedAt": "2026-12-02T12:32:44Z",
+      "closedAt": null,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [
+        {
+          "name": "publication",
+          "color": "1d1756"
+        },
+        {
+          "name": "release",
+          "color": "ecac00"
+        }
+      ],
+      "assignees": [],
+      "project": {
+        "Status": "Todo",
+        "Priority": "P0",
+        "Area": "Publication",
+        "Target": "Go public",
+        "Start date": "2026-12-02",
+        "Target date": "2026-12-06"
+      },
+      "commentCount": 0,
+      "comments": []
+    },
+    {
+      "repo": "woggle",
+      "number": 9,
+      "title": "Go public: README, description and vulnerability reporting",
+      "state": "OPEN",
+      "stateReason": null,
+      "body": "Before switching the repository to public:\n\n- [ ] Replace the \"Woggle is private. If you want access, …\" line in `README.md` with how to download and how to report bugs\n- [ ] Change the repository description to \"Moderation IRC client for ScoutLink chanops, based on Halloy\"\n- [ ] Turn on private vulnerability reporting (`SECURITY.md` already points to it)\n- [ ] Switch the visibility to public\n- [ ] Add topics: `irc`, `irc-client`, `scoutlink`, `rust`, `iced`",
+      "url": "https://github.com/WoggleSL/woggle/issues/9",
+      "createdAt": "2026-12-02T12:32:42Z",
+      "updatedAt": "2026-12-02T12:32:42Z",
+      "closedAt": null,
+      "author": {
+        "login": "R3disme",
+        "avatar": "https://avatars.githubusercontent.com/u/134622364?s=64&u=16ee27a99013acfc00cb328d4b9771affb69dbfc&v=4"
+      },
+      "labels": [
+        {
+          "name": "publication",
+          "color": "1d1756"
+        }
+      ],
+      "assignees": [],
+      "project": {
+        "Status": "In progress",
+        "Priority": "P0",
+        "Area": "Publication",
+        "Target": "Go public",
+        "Start date": "2026-12-02",
+        "Target date": "2026-12-06"
+      },
+      "commentCount": 0,
+      "comments": []
+    }
+  ]
+}
