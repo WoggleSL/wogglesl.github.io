@@ -161,12 +161,30 @@ for (const p of projectsRaw) {
   console.log(`project ${p.number} ${p.title}: ${items.length} items`);
 }
 
+async function rest(path, accept = 'application/vnd.github+json') {
+  const res = await fetch(`https://api.github.com/${path}`, { headers: { Authorization: `Bearer ${token}`, Accept: accept, 'User-Agent': 'wogglesl-site' } });
+  if (!res.ok) throw new Error(`${path}: ${res.status}`);
+  return accept.includes('raw') ? res.text() : res.json();
+}
+const milestones = (await rest(`repos/${ORG}/${REPO}/milestones?state=open&sort=due_on&direction=asc`)).map((m) => ({
+  number: m.number,
+  title: m.title,
+  description: m.description,
+  dueOn: m.due_on,
+  open: m.open_issues,
+  closed: m.closed_issues,
+  url: m.html_url
+}));
+const changelog = await rest(`repos/${ORG}/${REPO}/contents/CHANGELOG.md?ref=main`, 'application/vnd.github.raw+json');
+
 const r = (await gql(REPO_Q, { owner: ORG, name: REPO })).repository;
 const out = {
   generatedAt: new Date().toISOString(),
   org: ORG,
   repo: { name: `${ORG}/${REPO}`, url: r.url, description: r.description },
   projects,
+  milestones,
+  changelog,
   openIssues: r.issues.nodes.map((i) => ({
     number: i.number,
     title: i.title,

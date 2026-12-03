@@ -2,7 +2,7 @@
   import { page } from '$app/state';
   import { afterNavigate, goto } from '$app/navigation';
   import { onMount } from 'svelte';
-  import { LANG_LIST, rememberLang, storedLang } from '../../lib/lang';
+  import { LANG_LIST, rememberLang, storedLang, ui, langHome } from '../../lib/lang';
 
   let { data, children } = $props();
 
@@ -38,6 +38,12 @@
     return slug ? `${base}${slug}/` : base;
   };
 
+  const t = $derived(ui(data.lang));
+  const docTitle = $derived(data.sidebar.flatMap((s) => s.links).find((l) => l.href === here)?.text ?? (page.data.doc?.title as string | undefined) ?? '');
+  const isHome = $derived(here === langHome(data.lang));
+  const editHref = $derived((page.data.doc?.edit as string | undefined) ?? 'https://github.com/WoggleSL/woggle/wiki');
+  const footer = $derived(data.footer.replaceAll('#edit-page', editHref));
+
   onMount(() => {
     const want = storedLang();
     if (want && !data.lang) {
@@ -67,9 +73,6 @@
         <kbd aria-hidden="true">/</kbd>
       </div>
     </form>
-    <p class="langs" aria-label="Language">
-      {#each LANG_LIST as l, n}{#if n > 0}{' '}·{' '}{/if}<a href={langHref(l.code)} aria-current={data.lang === l.code ? 'true' : undefined} onclick={() => rememberLang(l.code)}>{l.label}</a>{/each}
-    </p>
     {#if q.trim()}
       <ul class="results" aria-live="polite">
         {#each results as r}
@@ -80,7 +83,7 @@
       </ul>
     {/if}
     <button class="toggle" aria-expanded={open} aria-controls="wiki-nav" onclick={() => (open = !open)}>
-      {open ? 'Hide pages' : 'Browse pages'}
+      {open ? t.hide : t.browse}
     </button>
     <nav id="wiki-nav" class:open aria-label="Wiki pages">
       {#each data.sidebar as s}
@@ -95,22 +98,39 @@
   </aside>
 
   <div class="content">
+    <div class="crumbbar">
+      <nav class="crumbs linkish" aria-label="Breadcrumb">
+        {#if isHome}
+          <span aria-current="page">{t.docs}</span>
+        {:else}
+          <a href={langHome(data.lang)}>{t.docs}</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">{docTitle}</span>
+        {/if}
+      </nav>
+      <p class="langs" aria-label={t.language}>
+        {#each LANG_LIST as l, n}{#if n > 0}<span class="dot" aria-hidden="true">·</span>{/if}<a href={langHref(l.code)} hreflang={l.code || 'en'} aria-current={data.lang === l.code ? 'true' : undefined} onclick={() => rememberLang(l.code)}>{l.label}</a>{/each}
+      </p>
+    </div>
     {@render children()}
-    <footer class="wikifoot">{@html data.footer}</footer>
+    <footer class="wikifoot linkish">{@html footer}</footer>
   </div>
 </div>
 
 <style>
-  .wikiwrap { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 48px; align-items: start; }
+  .wikiwrap { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 44px; align-items: start; }
   .side { position: sticky; top: 84px; max-height: calc(100vh - 104px); overflow-y: auto; padding-right: 8px; scrollbar-width: thin; }
   .search label { display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 6px; }
   .field { display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--muted); }
-  .field:focus-within { border-color: var(--lime); }
+  .field:focus-within { border-color: var(--gold); }
   .field input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 0.9rem; padding: 9px 0; outline: none; }
   .field input::-webkit-search-cancel-button { display: none; }
   .field kbd { font-size: 0.7rem; border: 1px solid var(--border); border-radius: 5px; padding: 0 5px; }
-  .langs { margin: 10px 0 0; font-size: 0.88rem; color: var(--muted); }
-  .langs a { color: var(--text); }
+  .crumbbar { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 20px; flex-wrap: wrap; margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border-soft); font-size: 0.88rem; }
+  .crumbs { color: var(--muted); }
+  .crumbs .sep { margin: 0 8px; }
+  .crumbs [aria-current='page'] { color: var(--ink); font-weight: 600; }
+  .langs { margin: 0; display: flex; gap: 8px; color: var(--muted); }
+  .langs a { color: var(--link-c); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--link-u); text-underline-offset: 3px; }
+  .langs a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
   .langs a[aria-current='true'] { font-weight: 700; color: var(--ink); text-decoration: none; }
   .results { list-style: none; padding: 6px; margin: 8px 0 0; font-size: 0.86rem; border: 1px solid var(--border); border-radius: 10px; background: var(--solid); }
   .results li { padding: 0; }
@@ -118,22 +138,21 @@
   .results a:hover { background: var(--surface-2); }
   .results small { color: var(--muted); }
   .results .muted { padding: 6px 8px; }
-  nav { margin-top: 18px; }
-  nav h2 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 22px 0 6px; padding: 0 8px; font-weight: 700; }
-  nav ul { list-style: none; padding: 0; margin: 0; font-size: 0.9rem; }
-  nav li a { display: block; padding: 5px 10px; border-radius: 8px; text-decoration: none; color: var(--text); line-height: 1.35; }
-  nav li a:hover { background: var(--surface-2); color: var(--ink); }
-  nav li a[aria-current='page'] { background: color-mix(in srgb, var(--lime) 14%, transparent); color: var(--ink); font-weight: 600; box-shadow: inset 2px 0 0 var(--lime); }
+  #wiki-nav { margin-top: 18px; }
+  #wiki-nav h2 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 22px 0 6px; padding: 0 8px; font-weight: 700; }
+  #wiki-nav ul { list-style: none; padding: 0; margin: 0; font-size: 0.9rem; }
+  #wiki-nav li a { display: block; padding: 5px 10px; border-radius: 8px; text-decoration: none; color: var(--text); line-height: 1.35; }
+  #wiki-nav li a:hover { background: var(--surface-2); color: var(--ink); }
+  #wiki-nav li a[aria-current='page'] { background: color-mix(in srgb, var(--gold) 16%, transparent); color: var(--ink); font-weight: 600; box-shadow: inset 3px 0 0 var(--gold); }
   .toggle { display: none; margin-top: 10px; width: 100%; padding: 10px; font: inherit; font-weight: 600; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; cursor: pointer; }
-  .wikifoot { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--border-soft); font-size: 0.84rem; color: var(--muted); max-width: 46rem; }
+  .wikifoot { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border-soft); font-size: 1.0625rem; color: var(--muted); max-width: 72ch; }
+  .wikifoot :global(p) { font-size: 0.85rem; line-height: 1.6; }
   .wikifoot :global(p) { margin: 6px 0; }
-  .wikifoot :global(a) { color: var(--muted); }
-  .wikifoot :global(a:hover) { color: var(--ink); }
   @media (max-width: 860px) {
-    .wikiwrap { grid-template-columns: 1fr; gap: 24px; }
+    .wikiwrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
     .side { position: static; max-height: none; padding: 0; }
     .toggle { display: block; }
-    nav { display: none; }
-    nav.open { display: block; }
+    #wiki-nav { display: none; }
+    #wiki-nav.open { display: block; }
   }
 </style>

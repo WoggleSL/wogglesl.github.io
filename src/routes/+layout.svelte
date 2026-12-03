@@ -97,8 +97,6 @@
 
   footer { margin-top: 112px; padding: 0 0 48px; font-size: 0.85rem; color: var(--muted); text-align: center; }
   footer p { margin: 6px 0; }
-  footer a { color: var(--muted); text-decoration: none; }
-  footer a:hover { color: var(--accent-ink); text-decoration: underline; }
 
   @media (max-width: 640px) {
     .bar { height: auto; flex-wrap: wrap; gap: 0 16px; padding-top: 10px; padding-bottom: 8px; }
