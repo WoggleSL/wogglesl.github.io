@@ -31,18 +31,31 @@
   const results = $derived.by(() => {
     const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
     if (!terms.length) return [];
-    return index
-      .map((e) => {
-        const title = `${e.title} ${e.alias}`.toLowerCase();
-        const head = e.heading.toLowerCase();
-        const hay = `${title} ${head}`;
-        if (!terms.every((t) => hay.includes(t))) return null;
-        let score = e.heading ? 4 : 0;
-        if (terms.every((t) => (e.heading ? head : title).includes(t))) score -= 2;
-        if ((e.heading ? head : title).startsWith(terms[0])) score -= 2;
-        return { e, score };
-      })
-      .filter((x) => x !== null)
+    // Words split on anything that is not a letter or digit, so topic_banner is "topic" + "banner".
+    const words = (s: string) => s.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    // A whole word, or the word with a common ending either way: ban <-> bans, banned, banning.
+    const ENDINGS = ['', 's', 'es', 'ed', 'ing', 'ned', 'ning', 'er', 'en', 'ene', 'ar', 'na', 'et'];
+    const inflected = (a: string, b: string) => a.startsWith(b) && ENDINGS.includes(a.slice(b.length));
+    const whole = (t: string, ws: string[]) => ws.some((w) => inflected(w, t) || inflected(t, w));
+    const prefix = (t: string, ws: string[]) => ws.some((w) => w.startsWith(t));
+    const rank = (match: (t: string, ws: string[]) => boolean) =>
+      index
+        .map((e) => {
+          const title = words(`${e.title} ${e.alias}`);
+          const head = words(e.heading);
+          const all = [...title, ...head];
+          if (!terms.every((t) => match(t, all))) return null;
+          const own = e.heading ? head : title;
+          let score = e.heading ? 4 : 0;
+          if (terms.every((t) => match(t, own))) score -= 2;
+          if (own[0]?.startsWith(terms[0])) score -= 2;
+          return { e, score };
+        })
+        .filter((x) => x !== null);
+    // Partial words (while typing "insta") only count when nothing matches a whole word.
+    let found = rank(whole);
+    if (!found.length) found = rank(prefix);
+    return found
       .sort((a, b) => a.score - b.score)
       .slice(0, 12)
       .map((x) => x.e);
