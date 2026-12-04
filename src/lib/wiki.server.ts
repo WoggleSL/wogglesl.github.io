@@ -10,7 +10,7 @@ const REPO = 'https://github.com/WoggleSL/woggle';
 const WIKI_REPO = `${REPO}/wiki`;
 
 export type SidebarSection = { title: string; links: { text: string; href: string; external: boolean }[] };
-export type SearchEntry = { page: string; title: string; heading: string; anchor: string; href: string };
+export type SearchEntry = { page: string; title: string; alias: string; group: string; heading: string; anchor: string; href: string };
 
 const slugOf = (name: string) => name.toLowerCase();
 export const pageHref = (name: string) => (slugOf(name) === 'home' ? '/wiki/' : `/wiki/${slugOf(name)}/`);
@@ -116,7 +116,8 @@ export async function renderMarkdown(md: string): Promise<{ html: string; headin
         const text = inner.replace(/<[^>]+>/g, '');
         const anchor = ghSlug(text, used);
         if (depth >= 2 && depth <= 4) headings.push({ text, anchor, depth });
-        return `<h${depth} id="${anchor}">${inner}</h${depth}>\n`;
+        const link = depth >= 2 && depth <= 4 ? `<a class="anchor" href="#${anchor}" aria-label="Link to this section">#</a>` : '';
+        return `<h${depth} id="${anchor}">${inner}${link}</h${depth}>\n`;
       },
       blockquote({ tokens }) {
         const inner = this.parser.parse(tokens);
@@ -130,7 +131,8 @@ export async function renderMarkdown(md: string): Promise<{ html: string; headin
     }
   });
   const raw = (await marked.parse(md)) as string;
-  return { html: rewriteHtml(raw, pages), headings };
+  const wrapped = raw.replace(/<table>/g, '<div class="tablewrap"><table>').replace(/<\/table>/g, '</table></div>');
+  return { html: rewriteHtml(wrapped, pages), headings };
 }
 
 const pageCache = new Map<string, ReturnType<typeof loadPageUncached>>();
@@ -143,7 +145,9 @@ export function loadPage(name: string, lang: Lang | '' = '') {
 async function loadPageUncached(name: string, lang: Lang | '') {
   const tr = lang ? langPages(lang).get(name.toLowerCase()) : undefined;
   const file = lang && tr ? resolve(WIKI_DIR, lang, `${lang}-${tr}.md`) : resolve(WIKI_DIR, `${name}.md`);
-  const md = readFileSync(file, 'utf8');
+  let md = readFileSync(file, 'utf8');
+  // The language line on the home page is raw markdown inside an HTML block and renders as literal text; the site has its own switch.
+  if (name === 'Home') md = md.replace(/^.*\[English\]\(Home\).*$/m, '');
   const h1 = md.match(/^# (.+)$/m);
   const title = h1 ? h1[1].trim() : prettyName(name);
   const { html, headings } = await renderMarkdown(md);
@@ -200,11 +204,21 @@ export function buildSearchIndex(lang: Lang | '' = ''): Promise<SearchEntry[]> {
 async function buildSearchIndexUncached(lang: Lang | ''): Promise<SearchEntry[]> {
   const out: SearchEntry[] = [];
   const names = lang ? [...langPages(lang).values()].sort() : listPages();
+  const nav = new Map<string, { text: string; group: string }>();
+  for (const sec of loadSidebar(lang)) for (const l of sec.links) nav.set(l.href, { text: l.text, group: sec.title });
   for (const name of names) {
     const p = await loadPage(name, lang);
     const href = lang ? langHref(lang, name) : pageHref(name);
-    out.push({ page: name, title: p.title, heading: '', anchor: '', href });
-    for (const h of p.headings) out.push({ page: name, title: p.title, heading: h.text, anchor: h.anchor, href: `${href}#${h.anchor}` });
+    const n = nav.get(href);
+    const title = n?.text ?? p.title;
+    const alias = p.title !== title ? p.title : '';
+    const group = n?.group ?? '';
+    out.push({ page: name, title, alias, group, heading: '', anchor: '', href });
+    for (const h of p.headings) out.push({ page: name, title, alias, group, heading: h.text, anchor: h.anchor, href: `${href}#${h.anchor}` });
+  }
+  // The task list on the home page doubles as search keywords ("ban", "keybind", "install").
+  for (const k of loadTasks(lang)) {
+    out.push({ page: '', title: k.text, alias: '', group: '', heading: '', anchor: k.href.split('#')[1] ?? '', href: k.href });
   }
   return out;
 }
@@ -239,4 +253,28 @@ export async function renderIssueMarkdown(md: string, repo: string): Promise<str
   if (!md.trim()) return '';
   const { html } = await renderMarkdown(md);
   return linkRefs(html, repo);
+}
+
+export type Task = { text: string; href: string };
+
+const TASKS: { key: string; page: string; anchor?: string; text: Record<string, string> }[] = [
+  { key: 'install', page: 'Installation', text: { '': 'Install Woggle', no: 'Installer Woggle', da: 'Installér Woggle', sv: 'Installera Woggle' } },
+  { key: 'connect', page: 'Getting-Started', text: { '': 'Connect to ScoutLink', no: 'Koble til ScoutLink', da: 'Opret forbindelse til ScoutLink', sv: 'Anslut till ScoutLink' } },
+  { key: 'ban', page: 'Windows-and-Menus', anchor: 'scoutlink-panel', text: { '': 'Warn, kick or ban someone', no: 'Advar, kick eller ban noen', da: 'Advar, kick eller ban nogen', sv: 'Varna, kicka eller banna någon' } },
+  { key: 'flags', page: 'Flag-Lists', text: { '': 'Edit the flag lists', no: 'Rediger flaggelistene', da: 'Rediger flaglisterne', sv: 'Redigera flagglistorna' } },
+  { key: 'keys', page: 'Keybinds', text: { '': 'Change a keybind', no: 'Endre en hurtigtast', da: 'Skift en genvejstast', sv: 'Ändra ett kortkommando' } },
+  { key: 'config', page: 'Configuration', text: { '': 'Edit the config file', no: 'Rediger konfigurasjonsfilen', da: 'Rediger konfigurationsfilen', sv: 'Redigera konfigurationsfilen' } },
+  { key: 'servers', page: 'Servers', text: { '': 'Add or change a server', no: 'Legg til eller endre en server', da: 'Tilføj eller ændr en server', sv: 'Lägg till eller ändra en server' } },
+  { key: 'uninstall', page: 'Uninstallation', text: { '': 'Uninstall', no: 'Avinstaller', da: 'Afinstallér', sv: 'Avinstallera' } }
+];
+
+export function loadTasks(lang: Lang | ''): Task[] {
+  const pages = pageSet();
+  return TASKS.flatMap((t) => {
+    const real = pages.get(t.page.toLowerCase());
+    if (!real) return [];
+    const tr = lang ? langPages(lang).get(t.page.toLowerCase()) : undefined;
+    const href = lang && tr ? langHref(lang, tr) : lang ? langHref(lang, real) : pageHref(real);
+    return [{ text: t.text[lang] ?? t.text[''], href: tr || !lang ? href + (t.anchor && !lang ? `#${t.anchor}` : '') : href }];
+  });
 }
